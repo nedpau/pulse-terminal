@@ -1,0 +1,15 @@
+{
+  "name": "PULSE TERMINAL // IA",
+  "short_name": "Pulse IA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090b0f",
+  "theme_color": "#090b0f",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2910/2910312.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
