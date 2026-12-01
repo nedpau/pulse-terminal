@@ -1,0 +1,39 @@
+name: Daily Finance Briefing
+
+on:
+  schedule:
+    - cron: '0 5 * * *' # Tous les jours à 05h00 UTC (06h00/07h00 Paris)
+  workflow_dispatch:     # Permet de le lancer manuellement en 1 clic
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install yfinance google-genai
+
+      - name: Run briefing generator
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python build_briefing.py
+
+      - name: Commit and push briefing.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add briefing.json
+          git commit -m "Update daily briefing" || exit 0
+          git push
