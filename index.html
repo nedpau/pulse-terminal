@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PULSE TERMINAL // IA</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#090b0f" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #090b0f; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="pb-24">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#090b0f]/95 backdrop-blur border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <h1 class="mono text-sm font-bold tracking-wider text-amber-400">PULSE TERMINAL // IA</h1>
+      </div>
+      <p id="briefing-date" class="mono text-xs text-slate-400 mt-0.5">Chargement...</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="toggleAudio()" id="audio-btn" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+        <span>▶</span> <span id="audio-label">Écouter</span>
+      </button>
+      <button onclick="openSettings()" class="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-xs">⚙️</button>
+    </div>
+  </header>
+
+  <!-- Bandeau Marchés -->
+  <section class="border-b border-slate-800/80 bg-[#0d1017] py-3">
+    <div id="markets-strip" class="flex gap-2.5 overflow-x-auto px-4 no-scrollbar"></div>
+  </section>
+
+  <!-- Contenu Principal -->
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-5">
+
+    <!-- Synthèse Macro & Taux -->
+    <section id="sec-macro" class="bg-[#11151f] border border-slate-800 rounded-xl p-4">
+      <div class="flex items-center justify-between mb-2">
+        <span class="mono text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Macro, Taux & Valorisations</span>
+      </div>
+      <p id="macro-text" class="text-sm text-slate-200 leading-relaxed"></p>
+    </section>
+
+    <!-- Top 2 Picks Newsletters -->
+    <section id="sec-picks" class="space-y-2.5">
+      <h2 class="mono text-[11px] uppercase tracking-wider text-slate-400 px-1">Top 2 Sélection IA (veilles & deals)</h2>
+      <div id="top-picks-list" class="space-y-3"></div>
+    </section>
+
+    <!-- Flash Entretien (Marchés + M&A/PE) -->
+    <section id="sec-interview" class="space-y-2.5">
+      <h2 class="mono text-[11px] uppercase tracking-wider text-amber-400 px-1">Flash Entretien — Concepts du jour</h2>
+      <div id="interview-cards" class="space-y-3"></div>
+    </section>
+
+    <!-- Digest de toutes les newsletters -->
+    <section class="space-y-2.5">
+      <h2 class="mono text-[11px] uppercase tracking-wider text-slate-400 px-1">Radar Newsletters (Toutes les réceptions)</h2>
+      <div id="digest-list" class="bg-[#11151f] border border-slate-800 rounded-xl divide-y divide-slate-800/80"></div>
+    </section>
+
+  </main>
+
+  <!-- Modale Réglages / Onboarding -->
+  <div id="settings-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-[#11151f] border border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-4">
+      <h3 class="mono text-sm font-bold text-amber-400">CONFIGURATION DU FLUX</h3>
+      <div class="space-y-2">
+        <p class="text-xs text-slate-400 font-semibold">Verticales suivies :</p>
+        <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pref-markets" checked class="accent-amber-400"> Finance de Marché (Taux, FX, Indices)</label>
+        <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pref-mape" checked class="accent-amber-400"> M&A / Private Equity / Corporate</label>
+      </div>
+      <div class="space-y-2">
+        <p class="text-xs text-slate-400 font-semibold">Zones géographiques :</p>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <label class="flex items-center gap-2 bg-slate-900 p-2 rounded border border-slate-800"><input type="checkbox" value="Europe" class="reg-cb accent-amber-400" checked> Europe (EU/DACH)</label>
+          <label class="flex items-center gap-2 bg-slate-900 p-2 rounded border border-slate-800"><input type="checkbox" value="North_America" class="reg-cb accent-amber-400" checked> Amérique du Nord</label>
+          <label class="flex items-center gap-2 bg-slate-900 p-2 rounded border border-slate-800"><input type="checkbox" value="Asia" class="reg-cb accent-amber-400"> Asie-Pacifique</label>
+          <label class="flex items-center gap-2 bg-slate-900 p-2 rounded border border-slate-800"><input type="checkbox" value="MENA" class="reg-cb accent-amber-400"> Moyen-Orient</label>
+        </div>
+      </div>
+      <button onclick="saveSettings()" class="w-full bg-amber-500 text-slate-950 font-bold text-sm py-2.5 rounded-xl">Enregistrer</button>
+    </div>
+  </div>
+
+  <script>
+    let currentData = null;
+    let isSpeaking = false;
+
+    const fallbackData = {
+      date: "En attente du 1er run GitHub",
+      audio_script: "Bienvenue sur Pulse Terminal. Lance ton premier workflow dans GitHub Actions pour charger tes vraies données de marché et tes newsletters.",
+      macro_takeaway: "Dès que le script Python aura tourné, cette section analysera automatiquement les mouvements de taux US et européens et leur impact sur le coût de la dette LBO.",
+      markets: [
+        { label: "US 10Y", price: 4.25, change_pct: 0.4 },
+        { label: "DAX", price: 19450, change_pct: 0.65 },
+        { label: "EUR/USD", price: 1.082, change_pct: -0.12 },
+        { label: "BTC", price: 96500, change_pct: 2.1 }
+      ],
+      top_2_picks: [
+        { source: "Setup en cours", region: "Europe", headline: "Connecte ton workflow GitHub Actions", why_it_matters: "Va dans l'onglet Actions de ton dépôt GitHub et clique sur Run workflow pour générer ton premier briefing réel." }
+      ],
+      all_newsletters_digest: [
+        { source: "Gmail veille-finance", subject: "Prêt à analyser tes newsletters", region: "Europe", mini_summary: "Toutes les newsletters reçues sous le libellé veille-finance apparaîtront ici avec un résumé de 2 lignes." }
+      ],
+      interview_concepts: {
+        market_finance: {
+          title: "Convexité obligataire (Bond Convexity)",
+          definition: "Mesure de la courbure de la relation entre le prix d'une obligation et son rendement, complétant la duration.",
+          mechanics: "La duration estime linéairement la variation de prix pour un choc de taux. En réalité, quand les taux baissent, le prix monte plus vite que prévu par la duration, et quand les taux montent, il baisse moins vite : c'est la convexité positive.",
+          interview_trap: "Oublier que les obligations avec option de remboursement anticipé (callable bonds, fréquentes en High Yield) ont une convexité négative."
+        },
+        ma_pe: {
+          title: "Locked Box vs. Completion Accounts",
+          definition: "Deux mécanismes d'ajustement du prix d'acquisition entre la signature (signing) et la réalisation (closing) d'un deal M&A.",
+          mechanics: "En Locked Box, le prix est fixé définitivement sur la base d'un bilan historique arrêté ; le risque économique est transféré à l'acheteur dès cette date, protégé par une clause anti-fuite (No Leakage). En Completion Accounts, le prix final est ajusté après le closing selon la dette nette et le BFR réels.",
+          interview_trap: "Croire que le vendeur garde le cash généré entre la Locked Box et le closing : ce cash appartient à l'acheteur (d'où le ticker / intérêt compensatoire)."
+        }
+      }
+    };
+
+    function getPrefs() {
+      const saved = localStorage.getItem("pulse_prefs");
+      if (!saved) return { markets: true, mape: true, regions: ["Europe", "North_America", "Asia", "MENA"], firstTime: true };
+      return JSON.parse(saved);
+    }
+
+    function openSettings() {
+      const p = getPrefs();
+      document.getElementById("pref-markets").checked = p.markets;
+      document.getElementById("pref-mape").checked = p.mape;
+      document.querySelectorAll(".reg-cb").forEach(cb => cb.checked = p.regions.includes(cb.value));
+      document.getElementById("settings-modal").classList.remove("hidden");
+    }
+
+    function saveSettings() {
+      const regions = Array.from(document.querySelectorAll(".reg-cb:checked")).map(cb => cb.value);
+      const prefs = {
+        markets: document.getElementById("pref-markets").checked,
+        mape: document.getElementById("pref-mape").checked,
+        regions: regions.length ? regions : ["Europe"],
+        firstTime: false
+      };
+      localStorage.setItem("pulse_prefs", JSON.stringify(prefs));
+      document.getElementById("settings-modal").classList.add("hidden");
+      renderApp(currentData);
+    }
+
+    function toggleAudio() {
+      if (!currentData) return;
+      if (isSpeaking) {
+        window.speechSynthesis.cancel();
+        isSpeaking = false;
+        document.getElementById("audio-label").textContent = "Écouter";
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(currentData.audio_script);
+      utter.lang = "fr-FR";
+      utter.rate = 1.05;
+      utter.onend = () => { isSpeaking = false; document.getElementById("audio-label").textContent = "Écouter"; };
+      window.speechSynthesis.speak(utter);
+      isSpeaking = true;
+      document.getElementById("audio-label").textContent = "Stop";
+    }
+
+    function copyCasePrompt(conceptTitle) {
+      const text = `Donne-moi un mini-cas pratique chiffré sur "${conceptTitle}" et pose-moi une question d'entretien pour me tester.`;
+      navigator.clipboard.writeText(text);
+      alert("Prompt copié ! Colle-le dans Gemini pour lancer le cas pratique.");
+    }
+
+    function renderApp(data) {
+      currentData = data;
+      const prefs = getPrefs();
+      document.getElementById("briefing-date").textContent = data.date;
+      document.getElementById("macro-text").textContent = data.macro_takeaway;
+      document.getElementById("sec-macro").style.display = prefs.markets ? "block" : "none";
+
+      // Marchés
+      document.getElementById("markets-strip").innerHTML = (data.markets || []).map(m => {
+        const up = m.change_pct >= 0;
+        return `
+          <div class="shrink-0 bg-[#131824] border border-slate-800 rounded-lg px-3 py-2 min-w-[105px]">
+            <div class="mono text-[10px] text-slate-400">${m.label}</div>
+            <div class="mono text-sm font-bold text-white mt-0.5">${m.price}</div>
+            <div class="mono text-[11px] ${up ? 'text-emerald-400' : 'text-rose-400'}">${up ? '+' : ''}${m.change_pct}%</div>
+          </div>`;
+      }).join("");
+
+      // Top 2 Picks filtrés par région
+      const filteredPicks = (data.top_2_picks || []).filter(p => !p.region || prefs.regions.includes(p.region));
+      document.getElementById("top-picks-list").innerHTML = (filteredPicks.length ? filteredPicks : data.top_2_picks).map(p => `
+        <div class="bg-[#11151f] border border-amber-500/30 rounded-xl p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-semibold">${p.source}</span>
+            <span class="mono text-[10px] text-slate-500">${p.region || 'Global'}</span>
+          </div>
+          <h3 class="font-semibold text-sm text-white">${p.headline}</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">${p.why_it_matters}</p>
+        </div>`).join("");
+
+      // Flash Entretien
+      let cardsHtml = "";
+      if (prefs.markets && data.interview_concepts?.market_finance) {
+        cardsHtml += renderConceptCard("FINANCE DE MARCHÉ", data.interview_concepts.market_finance);
+      }
+      if (prefs.mape && data.interview_concepts?.ma_pe) {
+        cardsHtml += renderConceptCard("M&A / PRIVATE EQUITY", data.interview_concepts.ma_pe);
+      }
+      document.getElementById("interview-cards").innerHTML = cardsHtml;
+
+      // Digest toutes newsletters
+      const filteredDigest = (data.all_newsletters_digest || []).filter(d => !d.region || prefs.regions.includes(d.region));
+      document.getElementById("digest-list").innerHTML = (filteredDigest.length ? filteredDigest : data.all_newsletters_digest).map(d => `
+        <div class="p-3.5 space-y-1">
+          <div class="flex justify-between items-center gap-2">
+            <span class="mono text-[11px] font-semibold text-amber-400 truncate">${d.source}</span>
+            <span class="mono text-[10px] text-slate-500 shrink-0">${d.region || ''}</span>
+          </div>
+          <div class="text-xs font-medium text-slate-200">${d.subject}</div>
+          <p class="text-xs text-slate-400 leading-relaxed">${d.mini_summary}</p>
+        </div>`).join("");
+    }
+
+    function renderConceptCard(tag, c) {
+      return `
+        <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="mono text-[10px] text-sky-400 font-semibold">${tag}</span>
+            <button onclick="copyCasePrompt('${c.title.replace(/'/g, "\\'")}')" class="mono text-[10px] bg-slate-800 hover:bg-slate-700 text-amber-400 px-2.5 py-1 rounded">
+              Cas pratique ↗
+            </button>
+          </div>
+          <h3 class="font-bold text-sm text-white">${c.title}</h3>
+          <p class="text-xs text-slate-200"><strong class="text-slate-400">Définition :</strong> ${c.definition}</p>
+          <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-slate-400">Mécanique :</strong> ${c.mechanics}</p>
+          <div class="bg-rose-950/30 border border-rose-900/50 rounded-lg p-2.5 text-xs text-rose-200">
+            <strong>Piège entretien :</strong> ${c.interview_trap}
+          </div>
+        </div>`;
+    }
+
+    async function init() {
+      const prefs = getPrefs();
+      if (prefs.firstTime) openSettings();
+      try {
+        const res = await fetch("./briefing.json?t=" + Date.now());
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        renderApp(data);
+      } catch {
+        renderApp(fallbackData);
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
