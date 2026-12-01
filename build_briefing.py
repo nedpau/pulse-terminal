@@ -16,11 +16,13 @@ GMAIL_USER = os.environ["GMAIL_USER"]
 GMAIL_APP_PASSWORD = os.environ["GMAIL_APP_PASSWORD"]
 GMAIL_LABEL = "veille-finance"
 
+
 def clean_html(raw_html):
     text = re.sub(r"<(script|style).*?>.*?</\1>", "", raw_html, flags=re.DOTALL | re.IGNORECASE)
     text = re.sub(r"<[^>]+>", " ", text)
     text = unescape(text)
     return re.sub(r"\s+", " ", text).strip()
+
 
 def fetch_market_data():
     tickers = {
@@ -50,6 +52,7 @@ def fetch_market_data():
             continue
     return markets
 
+
 def fetch_recent_newsletters():
     mail = imaplib.IMAP4_SSL("imap.gmail.com")
     mail.login(GMAIL_USER, GMAIL_APP_PASSWORD)
@@ -62,7 +65,7 @@ def fetch_recent_newsletters():
     _, msg_nums = mail.search(None, f'(SINCE "{since_date}")')
 
     newsletters = []
-    for num in msg_nums[0].split()[-12:]:  # Max 12 dernières newsletters
+    for num in msg_nums[0].split()[-12:]:
         _, msg_data = mail.fetch(num, "(RFC822)")
         msg = email.message_from_bytes(msg_data[0][1])
 
@@ -97,6 +100,7 @@ def fetch_recent_newsletters():
 
     mail.logout()
     return newsletters
+
 
 def generate_briefing(markets, newsletters):
     client = genai.Client(api_key=GEMINI_API_KEY)
@@ -150,7 +154,7 @@ def generate_briefing(markets, newsletters):
     }}
     """
 
-models_to_try = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3-flash-preview"]
+    models_to_try = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3-flash-preview"]
     response = None
     last_error = None
 
@@ -184,6 +188,7 @@ models_to_try = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3-flash-pr
     data = json.loads(response.text)
     data["markets"] = markets
     return data
+
 
 if __name__ == "__main__":
     markets_data = fetch_market_data()
