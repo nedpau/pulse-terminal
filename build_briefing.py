@@ -1,4 +1,5 @@
 import os
+import time
 import re
 import json
 import imaplib
@@ -149,14 +150,37 @@ def generate_briefing(markets, newsletters):
     }}
     """
 
-    response = client.models.generate_content(
-        model="gemini-3.8-flash",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            temperature=0.25
-        )
-    )
+models_to_try = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3-flash-preview"]
+    response = None
+    last_error = None
+
+    for model_name in models_to_try:
+        max_attempts = 3 if model_name == "gemini-3.8-flash" else 1
+
+        for attempt in range(1, max_attempts + 1):
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        temperature=0.25
+                    )
+                )
+                break
+            except Exception as e:
+                last_error = e
+                print(f"[{model_name}] Tentative {attempt}/{max_attempts} échouée : {e}")
+                if attempt < max_attempts:
+                    print("Nouvelle tentative dans 2 minutes...")
+                    time.sleep(120)
+
+        if response is not None:
+            break
+
+    if response is None:
+        raise last_error
+
     data = json.loads(response.text)
     data["markets"] = markets
     return data
