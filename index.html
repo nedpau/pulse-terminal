@@ -206,24 +206,44 @@
       renderBriefingSection();
     }
 
+      let audioPlayer = null;
+
     function toggleAudio() {
       if (!currentData) return;
-      if (isSpeaking) { window.speechSynthesis.cancel(); stopAudioUI(); return; }
+      if (isSpeaking) {
+        if (audioPlayer) { audioPlayer.pause(); audioPlayer.currentTime = 0; }
+        window.speechSynthesis.cancel();
+        stopAudioUI();
+        return;
+      }
+      isSpeaking = true;
+      document.getElementById("audio-icon").textContent = "⏹";
+      document.getElementById("audio-label").textContent = "Stop";
+      document.getElementById("audio-progress-wrap").classList.remove("hidden");
+
+      if (timeframe === "daily") {
+        audioPlayer = new Audio("./briefing.wav?t=" + Date.now());
+        audioPlayer.ontimeupdate = () => {
+          if (audioPlayer.duration) {
+            const pct = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+            document.getElementById("audio-progress-bar").style.width = pct + "%";
+          }
+        };
+        audioPlayer.onended = stopAudioUI;
+        audioPlayer.onerror = () => fallbackTTS();
+        audioPlayer.play().catch(() => fallbackTTS());
+      } else {
+        fallbackTTS();
+      }
+    }
+
+    function fallbackTTS() {
       const block = currentData[timeframe] || currentData.daily || currentData;
       const utter = new SpeechSynthesisUtterance(block.audio_script || "");
       utter.lang = "en-US";
       utter.rate = 1.05;
       utter.onend = stopAudioUI;
       window.speechSynthesis.speak(utter);
-      isSpeaking = true;
-      document.getElementById("audio-icon").textContent = "⏹";
-      document.getElementById("audio-label").textContent = "Stop";
-      document.getElementById("audio-progress-wrap").classList.remove("hidden");
-      let pct = 0;
-      progressTimer = setInterval(() => {
-        pct = Math.min(pct + 1.2, 98);
-        document.getElementById("audio-progress-bar").style.width = pct + "%";
-      }, 1000);
     }
 
     function stopAudioUI() {
@@ -234,6 +254,7 @@
       document.getElementById("audio-progress-bar").style.width = "0%";
       document.getElementById("audio-progress-wrap").classList.add("hidden");
     }
+
 
     function openAssetModal(index) {
       const m = (currentData.markets || [])[index];
