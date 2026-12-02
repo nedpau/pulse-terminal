@@ -21,7 +21,8 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install yfinance google-genai
+        run: pip install yfinance google-genai edge-tts
+
 
       - name: Run briefing generator
         env:
@@ -34,6 +35,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add briefing.json briefing.wav
+          git add briefing.json
+          [ -f briefing.wav ] && git add briefing.wav || true
+          git commit -m "Update daily briefing" || exit 0
+          git push
           git commit -m "Update daily briefing" || exit 0
           git push
