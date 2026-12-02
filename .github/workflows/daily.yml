@@ -39,5 +39,4 @@ jobs:
           [ -f briefing.wav ] && git add briefing.wav || true
           git commit -m "Update daily briefing" || exit 0
           git push
-          git commit -m "Update daily briefing" || exit 0
-          git push
+          
