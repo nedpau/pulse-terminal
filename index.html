@@ -13,131 +13,189 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
   </style>
 </head>
-<body class="pb-24">
+<body class="pb-36">
 
   <!-- Header -->
-  <header class="sticky top-0 z-30 bg-[#090b0f]/95 backdrop-blur border-b border-slate-800 px-4 py-3 flex items-center justify-between">
-    <div>
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-        <h1 class="mono text-sm font-bold tracking-wider text-amber-400">PULSE TERMINAL // IA</h1>
+  <header class="sticky top-0 z-30 bg-[#090b0f]/95 backdrop-blur border-b border-slate-800 px-4 py-3">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <h1 class="mono text-sm font-bold tracking-wider text-amber-400">PULSE TERMINAL // IA</h1>
+        </div>
+        <p id="briefing-date" class="mono text-xs text-slate-400 mt-0.5">Chargement...</p>
       </div>
-      <p id="briefing-date" class="mono text-xs text-slate-400 mt-0.5">Chargement...</p>
+      <div class="flex items-center gap-2">
+        <!-- Toggle Quotidien / Hebdo -->
+        <div class="bg-slate-900 border border-slate-800 rounded-lg p-0.5 flex text-[11px] mono">
+          <button id="btn-daily" onclick="setTimeframe('daily')" class="px-2 py-1 rounded-md bg-amber-500 text-slate-950 font-bold">Jour</button>
+          <button id="btn-weekly" onclick="setTimeframe('weekly')" class="px-2 py-1 rounded-md text-slate-400">Hebdo</button>
+        </div>
+        <!-- Audio -->
+        <button onclick="toggleAudio()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1 transition">
+          <span id="audio-icon">▶</span> <span id="audio-label">Audio</span>
+        </button>
+      </div>
     </div>
-    <div class="flex items-center gap-2">
-      <button onclick="toggleAudio()" id="audio-btn" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
-        <span>▶</span> <span id="audio-label">Écouter</span>
-      </button>
-      <button onclick="openSettings()" class="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-xs">⚙️</button>
+    <!-- Barre de progression Audio -->
+    <div id="audio-progress-wrap" class="hidden mt-2.5 bg-slate-900 rounded-full h-1.5 overflow-hidden">
+      <div id="audio-progress-bar" class="bg-amber-400 h-full w-0 transition-all duration-300"></div>
     </div>
   </header>
 
-  <!-- Bandeau Marchés -->
+  <!-- Bandeau Marchés Cliquable -->
   <section class="border-b border-slate-800/80 bg-[#0d1017] py-3">
     <div id="markets-strip" class="flex gap-2.5 overflow-x-auto px-4 no-scrollbar"></div>
   </section>
 
-  <!-- Contenu Principal -->
-  <main class="max-w-xl mx-auto px-4 pt-4 space-y-5">
+  <!-- CONTENU DES 4 ONGLETS -->
+  <main class="max-w-xl mx-auto px-4 pt-4">
 
-    <!-- Synthèse Macro & Taux -->
-    <section id="sec-macro" class="bg-[#11151f] border border-slate-800 rounded-xl p-4">
-      <div class="flex items-center justify-between mb-2">
-        <span class="mono text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Macro, Taux & Valorisations</span>
+    <!-- ONGLET 1 : BRIEFING IA -->
+    <div id="tab-briefing" class="space-y-5">
+      <section id="sec-macro" class="bg-[#11151f] border border-slate-800 rounded-xl p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="mono text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Macro, Taux & Valorisations</span>
+          <span id="tf-badge" class="mono text-[10px] text-slate-500">QUOTIDIEN</span>
+        </div>
+        <p id="macro-text" class="text-sm text-slate-200 leading-relaxed"></p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="mono text-[11px] uppercase tracking-wider text-slate-400 px-1">Top 2 Sélection IA (Veilles & Deals)</h2>
+        <div id="top-picks-list" class="space-y-3"></div>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="mono text-[11px] uppercase tracking-wider text-amber-400 px-1">Flash Entretien — Concepts du jour</h2>
+        <div id="interview-cards" class="space-y-3"></div>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="mono text-[11px] uppercase tracking-wider text-slate-400 px-1">Radar Newsletters (Toutes les réceptions)</h2>
+        <div id="digest-list" class="bg-[#11151f] border border-slate-800 rounded-xl divide-y divide-slate-800/80"></div>
+      </section>
+    </div>
+
+    <!-- ONGLET 2 : COURBE & TAUX -->
+    <div id="tab-rates" class="hidden space-y-4">
+      <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="mono text-xs font-bold text-amber-400">COURBE DES TAUX SOUVERAINS</span>
+          <div class="flex items-center gap-3 mono text-[10px]">
+            <span class="flex items-center gap-1 text-amber-400"><span class="w-2 h-2 rounded-full bg-amber-400"></span> US Treasuries</span>
+            <span class="flex items-center gap-1 text-sky-400"><span class="w-2 h-2 rounded-full bg-sky-400"></span> Bund DE</span>
+          </div>
+        </div>
+        <div id="yield-svg-box" class="w-full pt-2"></div>
+        <div id="spreads-box" class="grid grid-cols-2 gap-2.5 pt-1"></div>
       </div>
-      <p id="macro-text" class="text-sm text-slate-200 leading-relaxed"></p>
-    </section>
 
-    <!-- Top 2 Picks Newsletters -->
-    <section id="sec-picks" class="space-y-2.5">
-      <h2 class="mono text-[11px] uppercase tracking-wider text-slate-400 px-1">Top 2 Sélection IA (veilles & deals)</h2>
-      <div id="top-picks-list" class="space-y-3"></div>
-    </section>
+      <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-2">
+        <span class="mono text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Lecture Stratégique & Dette LBO</span>
+        <p id="curve-commentary" class="text-xs text-slate-300 leading-relaxed"></p>
+      </div>
+    </div>
 
-    <!-- Flash Entretien (Marchés + M&A/PE) -->
-    <section id="sec-interview" class="space-y-2.5">
-      <h2 class="mono text-[11px] uppercase tracking-wider text-amber-400 px-1">Flash Entretien — Concepts du jour</h2>
-      <div id="interview-cards" class="space-y-3"></div>
-    </section>
+    <!-- ONGLET 3 : RADAR DEALS -->
+    <div id="tab-deals" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="mono text-xs font-bold text-amber-400">DEAL FLOW & TRANSACTIONS</span>
+        <div class="flex gap-1.5 mono text-[11px]">
+          <button onclick="filterDeals('ALL')" class="deal-filter px-2.5 py-1 rounded bg-amber-500 text-slate-950 font-bold" data-type="ALL">Tous</button>
+          <button onclick="filterDeals('PE')" class="deal-filter px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800" data-type="PE">PE</button>
+          <button onclick="filterDeals('Growth')" class="deal-filter px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800" data-type="Growth">Growth</button>
+          <button onclick="filterDeals('M&A')" class="deal-filter px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800" data-type="M&A">M&A</button>
+        </div>
+      </div>
+      <div id="deals-list" class="space-y-3"></div>
+    </div>
 
-    <!-- Digest de toutes les newsletters -->
-    <section class="space-y-2.5">
-      <h2 class="mono text-[11px] uppercase tracking-wider text-slate-400 px-1">Radar Newsletters (Toutes les réceptions)</h2>
-      <div id="digest-list" class="bg-[#11151f] border border-slate-800 rounded-xl divide-y divide-slate-800/80"></div>
-    </section>
+    <!-- ONGLET 4 : STUDIO & RÉGLAGES -->
+    <div id="tab-studio" class="hidden space-y-4">
+      <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-4">
+        <h2 class="mono text-xs font-bold text-amber-400">FILTRES DE VEILLE & PÉRIMÈTRE</h2>
+        <div class="space-y-2">
+          <p class="text-xs text-slate-400 font-semibold">Verticales actives :</p>
+          <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pref-markets" checked class="accent-amber-400"> Finance de Marché (Taux, FX, Indices)</label>
+          <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pref-mape" checked class="accent-amber-400"> M&A / Private Equity / Corporate</label>
+        </div>
+        <div class="space-y-2">
+          <p class="text-xs text-slate-400 font-semibold">Zones géographiques :</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label class="flex items-center gap-2 bg-slate-900 p-2.5 rounded-lg border border-slate-800"><input type="checkbox" value="Europe" class="reg-cb accent-amber-400" checked> Europe (EU/DACH)</label>
+            <label class="flex items-center gap-2 bg-slate-900 p-2.5 rounded-lg border border-slate-800"><input type="checkbox" value="North_America" class="reg-cb accent-amber-400" checked> Amérique du Nord</label>
+            <label class="flex items-center gap-2 bg-slate-900 p-2.5 rounded-lg border border-slate-800"><input type="checkbox" value="Asia" class="reg-cb accent-amber-400"> Asie-Pacifique</label>
+            <label class="flex items-center gap-2 bg-slate-900 p-2.5 rounded-lg border border-slate-800"><input type="checkbox" value="MENA" class="reg-cb accent-amber-400"> Moyen-Orient</label>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <p class="text-xs text-slate-400 font-semibold">Thèse personnelle (injectée dans tes requêtes IA) :</p>
+          <textarea id="pref-thesis" rows="2" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200" placeholder="Ex: Focus multiples e-commerce/retail DACH, coût dette LBO..."></textarea>
+        </div>
+        <button onclick="saveSettings()" class="w-full bg-amber-500 text-slate-950 font-bold text-sm py-2.5 rounded-xl">Enregistrer les préférences</button>
+      </div>
+    </div>
 
   </main>
 
-  <!-- Modale Réglages / Onboarding -->
-  <div id="settings-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <!-- Modale Détail Actif + Sparkline 7J -->
+  <div id="asset-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-4" onclick="if(event.target===this) closeAssetModal()">
     <div class="bg-[#11151f] border border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-4">
-      <h3 class="mono text-sm font-bold text-amber-400">CONFIGURATION DU FLUX</h3>
-      <div class="space-y-2">
-        <p class="text-xs text-slate-400 font-semibold">Verticales suivies :</p>
-        <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pref-markets" checked class="accent-amber-400"> Finance de Marché (Taux, FX, Indices)</label>
-        <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pref-mape" checked class="accent-amber-400"> M&A / Private Equity / Corporate</label>
-      </div>
-      <div class="space-y-2">
-        <p class="text-xs text-slate-400 font-semibold">Zones géographiques :</p>
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <label class="flex items-center gap-2 bg-slate-900 p-2 rounded border border-slate-800"><input type="checkbox" value="Europe" class="reg-cb accent-amber-400" checked> Europe (EU/DACH)</label>
-          <label class="flex items-center gap-2 bg-slate-900 p-2 rounded border border-slate-800"><input type="checkbox" value="North_America" class="reg-cb accent-amber-400" checked> Amérique du Nord</label>
-          <label class="flex items-center gap-2 bg-slate-900 p-2 rounded border border-slate-800"><input type="checkbox" value="Asia" class="reg-cb accent-amber-400"> Asie-Pacifique</label>
-          <label class="flex items-center gap-2 bg-slate-900 p-2 rounded border border-slate-800"><input type="checkbox" value="MENA" class="reg-cb accent-amber-400"> Moyen-Orient</label>
+      <div class="flex items-center justify-between">
+        <div>
+          <span id="modal-asset-label" class="mono text-xs text-amber-400 font-bold"></span>
+          <div class="flex items-baseline gap-2 mt-0.5">
+            <span id="modal-asset-price" class="mono text-xl font-bold text-white"></span>
+            <span id="modal-asset-chg" class="mono text-xs font-semibold"></span>
+          </div>
         </div>
+        <button onclick="closeAssetModal()" class="text-slate-400 hover:text-white text-lg px-2">✕</button>
       </div>
-      <button onclick="saveSettings()" class="w-full bg-amber-500 text-slate-950 font-bold text-sm py-2.5 rounded-xl">Enregistrer</button>
+      <div id="modal-sparkline" class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3"></div>
+      <p id="modal-asset-analysis" class="text-xs text-slate-300 leading-relaxed"></p>
     </div>
   </div>
 
+  <!-- Barre Flottante Interroger l'Analyste IA -->
+  <div class="fixed bottom-14 left-0 right-0 z-30 px-3 pointer-events-none">
+    <div class="max-w-xl mx-auto pointer-events-auto">
+      <form onsubmit="askAnalyst(event)" class="bg-[#151a26]/95 backdrop-blur border border-amber-500/40 rounded-xl p-1.5 flex items-center gap-2 shadow-xl">
+        <input id="analyst-input" type="text" placeholder="Interroger l'Analyste IA sur le briefing du jour..." class="bg-transparent text-xs text-white placeholder-slate-400 px-2.5 py-1.5 flex-1 focus:outline-none" />
+        <button type="submit" class="mono text-[11px] bg-amber-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg shrink-0">Copier prompt ↗</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Navigation Basse 4 Onglets -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#090b0f]/95 backdrop-blur border-t border-slate-800">
+    <div class="max-w-xl mx-auto grid grid-cols-4 text-[11px] mono">
+      <button onclick="switchTab('briefing')" id="nav-briefing" class="py-2.5 flex flex-col items-center gap-0.5 text-amber-400 font-bold">
+        <span>⚡</span><span>Briefing</span>
+      </button>
+      <button onclick="switchTab('rates')" id="nav-rates" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
+        <span>📈</span><span>Courbe</span>
+      </button>
+      <button onclick="switchTab('deals')" id="nav-deals" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
+        <span>🎯</span><span>Deals</span>
+      </button>
+      <button onclick="switchTab('studio')" id="nav-studio" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
+        <span>⚙️</span><span>Studio</span>
+      </button>
+    </div>
+  </nav>
+
   <script>
     let currentData = null;
+    let timeframe = "daily";
+    let dealTypeFilter = "ALL";
     let isSpeaking = false;
-
-    const fallbackData = {
-      date: "En attente du 1er run GitHub",
-      audio_script: "Bienvenue sur Pulse Terminal. Lance ton premier workflow dans GitHub Actions pour charger tes vraies données de marché et tes newsletters.",
-      macro_takeaway: "Dès que le script Python aura tourné, cette section analysera automatiquement les mouvements de taux US et européens et leur impact sur le coût de la dette LBO.",
-      markets: [
-        { label: "US 10Y", price: 4.25, change_pct: 0.4 },
-        { label: "DAX", price: 19450, change_pct: 0.65 },
-        { label: "EUR/USD", price: 1.082, change_pct: -0.12 },
-        { label: "BTC", price: 96500, change_pct: 2.1 }
-      ],
-      top_2_picks: [
-        { source: "Setup en cours", region: "Europe", headline: "Connecte ton workflow GitHub Actions", why_it_matters: "Va dans l'onglet Actions de ton dépôt GitHub et clique sur Run workflow pour générer ton premier briefing réel." }
-      ],
-      all_newsletters_digest: [
-        { source: "Gmail veille-finance", subject: "Prêt à analyser tes newsletters", region: "Europe", mini_summary: "Toutes les newsletters reçues sous le libellé veille-finance apparaîtront ici avec un résumé de 2 lignes." }
-      ],
-      interview_concepts: {
-        market_finance: {
-          title: "Convexité obligataire (Bond Convexity)",
-          definition: "Mesure de la courbure de la relation entre le prix d'une obligation et son rendement, complétant la duration.",
-          mechanics: "La duration estime linéairement la variation de prix pour un choc de taux. En réalité, quand les taux baissent, le prix monte plus vite que prévu par la duration, et quand les taux montent, il baisse moins vite : c'est la convexité positive.",
-          interview_trap: "Oublier que les obligations avec option de remboursement anticipé (callable bonds, fréquentes en High Yield) ont une convexité négative."
-        },
-        ma_pe: {
-          title: "Locked Box vs. Completion Accounts",
-          definition: "Deux mécanismes d'ajustement du prix d'acquisition entre la signature (signing) et la réalisation (closing) d'un deal M&A.",
-          mechanics: "En Locked Box, le prix est fixé définitivement sur la base d'un bilan historique arrêté ; le risque économique est transféré à l'acheteur dès cette date, protégé par une clause anti-fuite (No Leakage). En Completion Accounts, le prix final est ajusté après le closing selon la dette nette et le BFR réels.",
-          interview_trap: "Croire que le vendeur garde le cash généré entre la Locked Box et le closing : ce cash appartient à l'acheteur (d'où le ticker / intérêt compensatoire)."
-        }
-      }
-    };
+    let progressTimer = null;
 
     function getPrefs() {
       const saved = localStorage.getItem("pulse_prefs");
-      if (!saved) return { markets: true, mape: true, regions: ["Europe", "North_America", "Asia", "MENA"], firstTime: true };
+      if (!saved) return { markets: true, mape: true, regions: ["Europe", "North_America", "Asia", "MENA"], thesis: "Focus multiples e-commerce/retail DACH et financement LBO." };
       return JSON.parse(saved);
-    }
-
-    function openSettings() {
-      const p = getPrefs();
-      document.getElementById("pref-markets").checked = p.markets;
-      document.getElementById("pref-mape").checked = p.mape;
-      document.querySelectorAll(".reg-cb").forEach(cb => cb.checked = p.regions.includes(cb.value));
-      document.getElementById("settings-modal").classList.remove("hidden");
     }
 
     function saveSettings() {
@@ -146,28 +204,190 @@
         markets: document.getElementById("pref-markets").checked,
         mape: document.getElementById("pref-mape").checked,
         regions: regions.length ? regions : ["Europe"],
-        firstTime: false
+        thesis: document.getElementById("pref-thesis").value
       };
       localStorage.setItem("pulse_prefs", JSON.stringify(prefs));
-      document.getElementById("settings-modal").classList.add("hidden");
-      renderApp(currentData);
+      renderAll();
+      switchTab("briefing");
+    }
+
+    function switchTab(tab) {
+      ["briefing", "rates", "deals", "studio"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+        const nav = document.getElementById("nav-" + t);
+        nav.classList.toggle("text-amber-400", t === tab);
+        nav.classList.toggle("font-bold", t === tab);
+        nav.classList.toggle("text-slate-400", t !== tab);
+      });
+    }
+
+    function setTimeframe(tf) {
+      timeframe = tf;
+      document.getElementById("btn-daily").className = tf === "daily" ? "px-2 py-1 rounded-md bg-amber-500 text-slate-950 font-bold" : "px-2 py-1 rounded-md text-slate-400";
+      document.getElementById("btn-weekly").className = tf === "weekly" ? "px-2 py-1 rounded-md bg-amber-500 text-slate-950 font-bold" : "px-2 py-1 rounded-md text-slate-400";
+      document.getElementById("tf-badge").textContent = tf === "daily" ? "QUOTIDIEN" : "HEBDOMADAIRE";
+      renderBriefingSection();
     }
 
     function toggleAudio() {
       if (!currentData) return;
       if (isSpeaking) {
         window.speechSynthesis.cancel();
-        isSpeaking = false;
-        document.getElementById("audio-label").textContent = "Écouter";
+        stopAudioUI();
         return;
       }
-      const utter = new SpeechSynthesisUtterance(currentData.audio_script);
+      const block = currentData[timeframe] || currentData.daily || currentData;
+      const script = block.audio_script || "";
+      const utter = new SpeechSynthesisUtterance(script);
       utter.lang = "fr-FR";
       utter.rate = 1.05;
-      utter.onend = () => { isSpeaking = false; document.getElementById("audio-label").textContent = "Écouter"; };
+      utter.onend = stopAudioUI;
       window.speechSynthesis.speak(utter);
       isSpeaking = true;
+      document.getElementById("audio-icon").textContent = "⏹";
       document.getElementById("audio-label").textContent = "Stop";
+      document.getElementById("audio-progress-wrap").classList.remove("hidden");
+      let pct = 0;
+      progressTimer = setInterval(() => {
+        pct = Math.min(pct + 1.2, 98);
+        document.getElementById("audio-progress-bar").style.width = pct + "%";
+      }, 1000);
+    }
+
+    function stopAudioUI() {
+      isSpeaking = false;
+      clearInterval(progressTimer);
+      document.getElementById("audio-icon").textContent = "▶";
+      document.getElementById("audio-label").textContent = "Audio";
+      document.getElementById("audio-progress-bar").style.width = "0%";
+      document.getElementById("audio-progress-wrap").classList.add("hidden");
+    }
+
+    function openAssetModal(index) {
+      const m = currentData.markets[index];
+      if (!m) return;
+      const up = m.change_pct >= 0;
+      document.getElementById("modal-asset-label").textContent = m.label;
+      document.getElementById("modal-asset-price").textContent = m.price;
+      const chgEl = document.getElementById("modal-asset-chg");
+      chgEl.textContent = `${up ? "+" : ""}${m.change_pct}%`;
+      chgEl.className = `mono text-xs font-semibold ${up ? "text-emerald-400" : "text-rose-400"}`;
+      document.getElementById("modal-asset-analysis").textContent = m.analysis || "";
+
+      const pts = m.history_7d && m.history_7d.length > 1 ? m.history_7d : [m.price * 0.99, m.price];
+      const min = Math.min(...pts), max = Math.max(...pts), span = (max - min) || 1;
+      const coords = pts.map((v, i) => {
+        const x = (i / (pts.length - 1)) * 280 + 10;
+        const y = 65 - ((v - min) / span) * 50;
+        return `${x},${y}`;
+      }).join(" ");
+      const stroke = up ? "#34d399" : "#fb7185";
+      document.getElementById("modal-sparkline").innerHTML = `
+        <div class="mono text-[10px] text-slate-400 mb-1">ÉVOLUTION 7 DERNIÈRES SÉANCES</div>
+        <svg viewBox="0 0 300 75" class="w-full h-20">
+          <polyline fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${coords}" />
+        </svg>`;
+      document.getElementById("asset-modal").classList.remove("hidden");
+    }
+
+    function closeAssetModal() {
+      document.getElementById("asset-modal").classList.add("hidden");
+    }
+
+    function renderYieldCurve() {
+      const yc = currentData.yield_curve || {
+        maturities: ["3M", "2Y", "5Y", "10Y", "30Y"],
+        us_rates: [4.3, 4.15, 4.18, 4.28, 4.48],
+        de_rates: [2.75, 2.15, 2.22, 2.40, 2.62],
+        commentary: "Courbes souveraines en phase de repentification progressive."
+      };
+      const all = [...yc.us_rates, ...yc.de_rates];
+      const min = Math.min(...all) - 0.2, max = Math.max(...all) + 0.2, span = (max - min) || 1;
+      const toPts = arr => arr.map((r, i) => {
+        const x = 35 + (i / (arr.length - 1)) * 250;
+        const y = 115 - ((r - min) / span) * 90;
+        return { x, y, val: r };
+      });
+      const usPts = toPts(yc.us_rates);
+      const dePts = toPts(yc.de_rates);
+
+      const svg = `
+        <svg viewBox="0 0 310 140" class="w-full h-44">
+          <line x1="30" y1="115" x2="295" y2="115" stroke="#1e293b" stroke-width="1" />
+          <polyline fill="none" stroke="#f59e0b" stroke-width="2.5" points="${usPts.map(p => `${p.x},${p.y}`).join(" ")}" />
+          <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="${dePts.map(p => `${p.x},${p.y}`).join(" ")}" />
+          ${usPts.map((p, i) => `
+            <circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#f59e0b" />
+            <text x="${p.x}" y="${p.y - 7}" text-anchor="middle" fill="#fbbf24" font-size="8.5" font-family="monospace">${p.val}%</text>
+            <text x="${p.x}" y="132" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">${yc.maturities[i]}</text>
+          `).join("")}
+          ${dePts.map(p => `
+            <circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#38bdf8" />
+            <text x="${p.x}" y="${p.y + 13}" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="monospace">${p.val}%</text>
+          `).join("")}
+        </svg>`;
+      document.getElementById("yield-svg-box").innerHTML = svg;
+
+      const spUS = Math.round((yc.us_rates[3] - yc.us_rates[1]) * 100);
+      const spDE = Math.round((yc.de_rates[3] - yc.de_rates[1]) * 100);
+      document.getElementById("spreads-box").innerHTML = `
+        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
+          <div class="mono text-[10px] text-slate-400">SPREAD US 2s10s</div>
+          <div class="mono text-sm font-bold text-amber-400 mt-0.5">${spUS >= 0 ? "+" : ""}${spUS} bps</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
+          <div class="mono text-[10px] text-slate-400">SPREAD BUND 2s10s</div>
+          <div class="mono text-sm font-bold text-sky-400 mt-0.5">${spDE >= 0 ? "+" : ""}${spDE} bps</div>
+        </div>`;
+      document.getElementById("curve-commentary").textContent = yc.commentary;
+    }
+
+    function filterDeals(type) {
+      dealTypeFilter = type;
+      document.querySelectorAll(".deal-filter").forEach(btn => {
+        const active = btn.dataset.type === type;
+        btn.className = active
+          ? "deal-filter px-2.5 py-1 rounded bg-amber-500 text-slate-950 font-bold"
+          : "deal-filter px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800";
+      });
+      renderDealsSection();
+    }
+
+    function renderDealsSection() {
+      const prefs = getPrefs();
+      const deals = (currentData.radar_deals || []).filter(d => {
+        const matchType = dealTypeFilter === "ALL" || d.deal_type === dealTypeFilter;
+        const matchReg = !d.region || prefs.regions.includes(d.region);
+        return matchType && matchReg;
+      });
+      document.getElementById("deals-list").innerHTML = deals.length ? deals.map(d => `
+        <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-bold">${d.deal_type}</span>
+            <span class="mono text-[11px] font-semibold text-emerald-400">${d.metric}</span>
+          </div>
+          <h3 class="text-sm font-bold text-white">${d.target} <span class="text-slate-400 font-normal">← ${d.acquirer}</span></h3>
+          <p class="text-xs text-slate-300 leading-relaxed">${d.thesis}</p>
+          <div class="mono text-[10px] text-slate-500">Zone : ${d.region}</div>
+        </div>`).join("") : `<p class="text-xs text-slate-400">Aucune transaction pour ce filtre aujourd'hui.</p>`;
+    }
+
+    function renderBriefingSection() {
+      const prefs = getPrefs();
+      const block = currentData[timeframe] || currentData.daily || currentData;
+      document.getElementById("macro-text").textContent = block.macro_takeaway || "";
+      document.getElementById("sec-macro").style.display = prefs.markets ? "block" : "none";
+
+      const picks = (block.top_2_picks || []).filter(p => !p.region || prefs.regions.includes(p.region));
+      document.getElementById("top-picks-list").innerHTML = (picks.length ? picks : (block.top_2_picks || [])).map(p => `
+        <div class="bg-[#11151f] border border-amber-500/30 rounded-xl p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-semibold">${p.source}</span>
+            <span class="mono text-[10px] text-slate-500">${p.region || "Global"}</span>
+          </div>
+          <h3 class="font-semibold text-sm text-white">${p.headline}</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">${p.why_it_matters}</p>
+        </div>`).join("");
     }
 
     function copyCasePrompt(conceptTitle) {
@@ -176,53 +396,61 @@
       alert("Prompt copié ! Colle-le dans Gemini pour lancer le cas pratique.");
     }
 
-    function renderApp(data) {
-      currentData = data;
+    function askAnalyst(e) {
+      e.preventDefault();
+      const q = document.getElementById("analyst-input").value.trim();
+      if (!q || !currentData) return;
       const prefs = getPrefs();
-      document.getElementById("briefing-date").textContent = data.date;
-      document.getElementById("macro-text").textContent = data.macro_takeaway;
-      document.getElementById("sec-macro").style.display = prefs.markets ? "block" : "none";
+      const mktStr = (currentData.markets || []).slice(0, 5).map(m => `${m.label}: ${m.price} (${m.change_pct}%)`).join(", ");
+      const contextPrompt = `Contexte marché du ${currentData.date} (${mktStr}). Thèse utilisateur : ${prefs.thesis}. Question : ${q}`;
+      navigator.clipboard.writeText(contextPrompt);
+      document.getElementById("analyst-input").value = "";
+      alert("Question enrichie avec les données du jour copiée ! Colle-la dans Gemini.");
+    }
 
-      // Marchés
-      document.getElementById("markets-strip").innerHTML = (data.markets || []).map(m => {
+    function renderAll() {
+      const prefs = getPrefs();
+      document.getElementById("pref-markets").checked = prefs.markets;
+      document.getElementById("pref-mape").checked = prefs.mape;
+      document.getElementById("pref-thesis").value = prefs.thesis || "";
+      document.querySelectorAll(".reg-cb").forEach(cb => cb.checked = prefs.regions.includes(cb.value));
+
+      document.getElementById("briefing-date").textContent = currentData.date;
+
+      // Bandeau Marchés
+      document.getElementById("markets-strip").innerHTML = (currentData.markets || []).map((m, idx) => {
         const up = m.change_pct >= 0;
         return `
-          <div class="shrink-0 bg-[#131824] border border-slate-800 rounded-lg px-3 py-2 min-w-[105px]">
-            <div class="mono text-[10px] text-slate-400">${m.label}</div>
+          <button onclick="openAssetModal(${idx})" class="text-left shrink-0 bg-[#131824] hover:border-amber-500/50 border border-slate-800 rounded-lg px-3 py-2 min-w-[105px] transition">
+            <div class="mono text-[10px] text-slate-400 flex justify-between"><span>${m.label}</span><span>↗</span></div>
             <div class="mono text-sm font-bold text-white mt-0.5">${m.price}</div>
-            <div class="mono text-[11px] ${up ? 'text-emerald-400' : 'text-rose-400'}">${up ? '+' : ''}${m.change_pct}%</div>
-          </div>`;
+            <div class="mono text-[11px] ${up ? "text-emerald-400" : "text-rose-400"}">${up ? "+" : ""}${m.change_pct}%</div>
+          </button>`;
       }).join("");
 
-      // Top 2 Picks filtrés par région
-      const filteredPicks = (data.top_2_picks || []).filter(p => !p.region || prefs.regions.includes(p.region));
-      document.getElementById("top-picks-list").innerHTML = (filteredPicks.length ? filteredPicks : data.top_2_picks).map(p => `
-        <div class="bg-[#11151f] border border-amber-500/30 rounded-xl p-4 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-semibold">${p.source}</span>
-            <span class="mono text-[10px] text-slate-500">${p.region || 'Global'}</span>
-          </div>
-          <h3 class="font-semibold text-sm text-white">${p.headline}</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">${p.why_it_matters}</p>
-        </div>`).join("");
+      renderBriefingSection();
+      renderYieldCurve();
+      renderDealsSection();
 
       // Flash Entretien
       let cardsHtml = "";
-      if (prefs.markets && data.interview_concepts?.market_finance) {
-        cardsHtml += renderConceptCard("FINANCE DE MARCHÉ", data.interview_concepts.market_finance);
+      if (prefs.markets && currentData.interview_concepts?.market_finance) {
+        const c = currentData.interview_concepts.market_finance;
+        cardsHtml += renderConceptCard("FINANCE DE MARCHÉ", c);
       }
-      if (prefs.mape && data.interview_concepts?.ma_pe) {
-        cardsHtml += renderConceptCard("M&A / PRIVATE EQUITY", data.interview_concepts.ma_pe);
+      if (prefs.mape && currentData.interview_concepts?.ma_pe) {
+        const c = currentData.interview_concepts.ma_pe;
+        cardsHtml += renderConceptCard("M&A / PRIVATE EQUITY", c);
       }
       document.getElementById("interview-cards").innerHTML = cardsHtml;
 
-      // Digest toutes newsletters
-      const filteredDigest = (data.all_newsletters_digest || []).filter(d => !d.region || prefs.regions.includes(d.region));
-      document.getElementById("digest-list").innerHTML = (filteredDigest.length ? filteredDigest : data.all_newsletters_digest).map(d => `
+      // Digest Newsletters
+      const digest = (currentData.all_newsletters_digest || []).filter(d => !d.region || prefs.regions.includes(d.region));
+      document.getElementById("digest-list").innerHTML = (digest.length ? digest : (currentData.all_newsletters_digest || [])).map(d => `
         <div class="p-3.5 space-y-1">
           <div class="flex justify-between items-center gap-2">
             <span class="mono text-[11px] font-semibold text-amber-400 truncate">${d.source}</span>
-            <span class="mono text-[10px] text-slate-500 shrink-0">${d.region || ''}</span>
+            <span class="mono text-[10px] text-slate-500 shrink-0">${d.region || ""}</span>
           </div>
           <div class="text-xs font-medium text-slate-200">${d.subject}</div>
           <p class="text-xs text-slate-400 leading-relaxed">${d.mini_summary}</p>
@@ -248,16 +476,9 @@
     }
 
     async function init() {
-      const prefs = getPrefs();
-      if (prefs.firstTime) openSettings();
-      try {
-        const res = await fetch("./briefing.json?t=" + Date.now());
-        if (!res.ok) throw new Error();
-        const data = await res.json();
-        renderApp(data);
-      } catch {
-        renderApp(fallbackData);
-      }
+      const res = await fetch("./briefing.json?t=" + Date.now());
+      currentData = await res.json();
+      renderAll();
     }
     init();
   </script>
