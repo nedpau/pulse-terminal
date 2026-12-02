@@ -1,271 +1,367 @@
-{
-  "date": "02/12/2026",
-  "market_analyses": {
-    "US 10Y": "Le rendement du 10 ans américain franchit le seuil symbolique des 5,05% (+13 bps), illustrant une résilience macroéconomique qui repousse les anticipations d'assouplissement monétaire. Cette tension comprime directement le coût moyen pondéré du capital (WACC) et force un réajustement à la baisse des multiples d'entrée sur les valorisations tech et growth.",
-    "DAX": "Le DAX clôture en hausse à 25 558,8 points (+0,73%), porté par les valeurs cycliques et exportatrices qui tirent parti du repli de la monnaie unique. Malgré ce dynamisme de façade, la morosité de la consommation intérieure allemande pèse sur les marges des pure players e-commerce et de la distribution.",
-    "S&P 500": "Le S&P 500 s'établit à 7 404,2 points (+0,81%), galvanisé par la tech large-cap et une détente marquée de l'aversion au risque. Le marché actions absorbe pour l'instant la hausse des taux longs grâce à des révisions bénéficiaires robustes, bien que le spread de rendement action/obligation devienne historiquement étroit.",
-    "EuroStoxx 50": "L'indice de référence européen progresse de 0,74% à 6 137,36 points, soutenu par les financières et le secteur de l'armement. Les investisseurs continuent d'arbitrer en faveur d'actifs de valeur générateurs de cash-flows immédiats face aux incertitudes géopolitiques régionales.",
-    "EUR/USD": "Le cross s'effrite à 1,0865 (-0,17%), pénalisé par l'élargissement du spread de taux transatlantique alors que les Treasuries US rémunèrent davantage le risque souverain. Cette faiblesse de l'euro renchérit le coût des approvisionnements libellés en dollars pour les plateformes e-commerce européennes mais soutient la compétitivité à l'export.",
-    "BTC": "Le Bitcoin stagne autour des 59 835 $ (+0,50%), consolidant sous la barre psychologique des 60 000 $ dans un volume institutionnel sélectif. La classe d'actifs fait face à des arbitrages défavorables induits par le portage sans risque offert par les maturités courtes et moyennes en dollars."
-  },
-  "yield_curve": {
-    "maturities": [
-      "3M",
-      "2Y",
-      "5Y",
-      "10Y",
-      "30Y"
-    ],
-    "us_rates": [
-      4.21,
-      4.62,
-      4.89,
-      5.05,
-      5.41
-    ],
-    "de_rates": [
-      3.15,
-      2.32,
-      2.41,
-      2.58,
-      2.79
-    ],
-    "commentary": "La courbe américaine affiche une ré-accentuation baissière ('bear steepening') marquée, avec un 30 ans à 5,41% et un 10 ans à 5,05% qui augmentent la prime de terme. En zone euro, le Bund 10 ans autour de 2,58% maintient des conditions de financement plus favorables qu'outre-Atlantique, mais les spreads de crédit High Yield s'écartent. Pour les sponsors financiers européens, le coût total de la dette LBO (Term Loan B) gravite désormais autour de Euribor + 425-475 bps, imposant des structures en capital intégrant 50% à 55% d'equity pour sécuriser les ratios d'intérêt."
-  },
-  "daily": {
-    "audio_script": "Bonjour Romain. Marchés sous tension ce matin côté taux avec un US 10 ans qui casse les 5,05 %, tirant toute la courbe vers le haut. Paradoxalement, les actions encaissent bien : S&P 500 à 7 404 points et un VIX qui s'effondre de 12 % sous les 20, signe d'une capitulation de la volatilité court terme. En Europe, le DAX tient à plus de 25 500 points, mais surveille de près l'EUR/USD à 1,0865 qui met la pression sur les marges brutes de l'e-commerce importateur. Côté deals et tech, Sifted met en lumière la guerre intestine entre cofondateurs chez Hoxton Ventures, rappel cinglant de l'importance des pactes d'actionnaires et des clauses de Bad Leaver dans les GPs. Dans la fintech B2B, Initiativ lève 4 millions d'euros pour digitaliser le trading de matières premières, un segment à forte marge d'intermédiation. Côté concept d'entretien, retiens impérativement la mécanique de la Dette Subordonnée PIK et son impact d'accrétion sans impact cash sur le DSCR. Bonne journée et bonnes négociations.",
-    "macro_takeaway": "L'expansion conjointe des taux longs américains (10Y à 5,05%) et la chute du VIX indiquent un régime de 'higher for longer' désormais assimilé par les actions mais punitif pour le Private Equity. Les comités d'investissement doivent modéliser des coûts de sortie plus prudents et limiter l'effet de levier à 4,5x-5,0x EBITDA sur les LBO mid-market. En Europe, la résilience du DAX contraste avec l'atonie de la consommation allemande, incitant les fonds Growth à privilégier les modèles B2B récurrents plutôt que le B2C exposé aux arbitrages des ménages.",
-    "top_2_picks": [
-      {
-        "source": "Sifted Daily",
-        "headline": "Bataille judiciaire ouverte entre cofondateurs du fonds Hoxton Ventures",
-        "region": "Europe",
-        "why_it_matters": "Ce litige souligne les risques opérationnels et de gouvernance majeurs inhérents aux structures de GP en venture et growth capital. Pour un investisseur PE, cela rappelle la nécessité de blinder les clauses de Key Person, les allocations de Carried Interest et les mécanismes de rachat de parts entre associés fondateurs."
-      },
-      {
-        "source": "Sifted Daily",
-        "headline": "Initiativ boucle 4M€ d'amorçage pour disrupter le trading de matières premières",
-        "region": "Europe",
-        "why_it_matters": "Cette levée démontre l'appétit persistant pour la désintermédiation logicielle des marchés de gré à gré (OTC) complexes. La création de plateformes transactionnelles type 'Revolut des commodities' offre des opportunités de build-up et de consolidation B2B SaaS particulièrement valorisables à terme par des stratégiques."
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PULSE TERMINAL // AI</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#090b0f" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #090b0f; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="pb-36">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#090b0f]/95 backdrop-blur border-b border-slate-800 px-4 py-3">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <h1 class="mono text-sm font-bold tracking-wider text-amber-400">PULSE TERMINAL // AI</h1>
+        </div>
+        <p id="briefing-date" class="mono text-xs text-slate-400 mt-0.5">Loading...</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <!-- Daily / Weekly Toggle -->
+        <div class="bg-slate-900 border border-slate-800 rounded-lg p-0.5 flex text-[11px] mono">
+          <button id="btn-daily" onclick="setTimeframe('daily')" class="px-2 py-1 rounded-md bg-amber-500 text-slate-950 font-bold">Daily</button>
+          <button id="btn-weekly" onclick="setTimeframe('weekly')" class="px-2 py-1 rounded-md text-slate-400">Weekly</button>
+        </div>
+        <!-- Audio -->
+        <button onclick="toggleAudio()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1 transition">
+          <span id="audio-icon">▶</span> <span id="audio-label">Audio</span>
+        </button>
+      </div>
+    </div>
+    <!-- Audio Progress Bar -->
+    <div id="audio-progress-wrap" class="hidden mt-2.5 bg-slate-900 rounded-full h-1.5 overflow-hidden">
+      <div id="audio-progress-bar" class="bg-amber-400 h-full w-0 transition-all duration-300"></div>
+    </div>
+  </header>
+
+  <!-- Clickable Markets Strip -->
+  <section class="border-b border-slate-800/80 bg-[#0d1017] py-3">
+    <div id="markets-strip" class="flex gap-2.5 overflow-x-auto px-4 no-scrollbar"></div>
+  </section>
+
+  <!-- 4 TABS CONTENT -->
+  <main class="max-w-xl mx-auto px-4 pt-4">
+
+    <!-- TAB 1: AI BRIEFING -->
+    <div id="tab-briefing" class="space-y-5">
+      <section id="sec-macro" class="bg-[#11151f] border border-slate-800 rounded-xl p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="mono text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Macro, Rates & Valuations</span>
+          <span id="tf-badge" class="mono text-[10px] text-slate-500">DAILY</span>
+        </div>
+        <p id="macro-text" class="text-sm text-slate-200 leading-relaxed"></p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="mono text-[11px] uppercase tracking-wider text-slate-400 px-1">AI Top 2 Picks (Newsletters & Deals)</h2>
+        <div id="top-picks-list" class="space-y-3"></div>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="mono text-[11px] uppercase tracking-wider text-amber-400 px-1">Interview Flash — Today's Concepts</h2>
+        <div id="interview-cards" class="space-y-3"></div>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="mono text-[11px] uppercase tracking-wider text-slate-400 px-1">Newsletter Radar (All Incoming)</h2>
+        <div id="digest-list" class="bg-[#11151f] border border-slate-800 rounded-xl divide-y divide-slate-800/80"></div>
+      </section>
+    </div>
+
+    <!-- TAB 2: YIELD CURVE & RATES -->
+    <div id="tab-rates" class="hidden space-y-4">
+      <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="mono text-xs font-bold text-amber-400">SOVEREIGN YIELD CURVE</span>
+          <div class="flex items-center gap-3 mono text-[10px]">
+            <span class="flex items-center gap-1 text-amber-400"><span class="w-2 h-2 rounded-full bg-amber-400"></span> US Treasuries</span>
+            <span class="flex items-center gap-1 text-sky-400"><span class="w-2 h-2 rounded-full bg-sky-400"></span> Bund DE</span>
+          </div>
+        </div>
+        <div id="yield-svg-box" class="w-full pt-2"></div>
+        <div id="spreads-box" class="grid grid-cols-2 gap-2.5 pt-1"></div>
+      </div>
+
+      <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-2">
+        <span class="mono text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Strategic Read & LBO Debt Cost</span>
+        <p id="curve-commentary" class="text-xs text-slate-300 leading-relaxed"></p>
+      </div>
+    </div>
+
+    <!-- TAB 3: DEAL RADAR -->
+    <div id="tab-deals" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="mono text-xs font-bold text-amber-400">DEAL FLOW & TRANSACTIONS</span>
+        <div class="flex gap-1.5 mono text-[11px]">
+          <button onclick="filterDeals('ALL')" class="deal-filter px-2.5 py-1 rounded bg-amber-500 text-slate-950 font-bold" data-type="ALL">All</button>
+          <button onclick="filterDeals('PE')" class="deal-filter px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800" data-type="PE">PE</button>
+          <button onclick="filterDeals('Growth')" class="deal-filter px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800" data-type="Growth">Growth</button>
+          <button onclick="filterDeals('M&A')" class="deal-filter px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800" data-type="M&A">M&A</button>
+        </div>
+      </div>
+      <div id="deals-list" class="space-y-3"></div>
+    </div>
+
+    <!-- TAB 4: STUDIO & SETTINGS -->
+    <div id="tab-studio" class="hidden space-y-4">
+      <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-4">
+        <h2 class="mono text-xs font-bold text-amber-400">WATCHLIST & SCOPE SETTINGS</h2>
+        <div class="space-y-2">
+          <p class="text-xs text-slate-400 font-semibold">Active Verticals:</p>
+          <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pref-markets" checked class="accent-amber-400"> Capital Markets (Rates, FX, Equities)</label>
+          <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pref-mape" checked class="accent-amber-400"> M&A / Private Equity / Corporate</label>
+        </div>
+        <div class="space-y-2">
+          <p class="text-xs text-slate-400 font-semibold">Geographies:</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label class="flex items-center gap-2 bg-slate-900 p-2.5 rounded-lg border border-slate-800"><input type="checkbox" value="Europe" class="reg-cb accent-amber-400" checked> Europe (EU/DACH)</label>
+            <label class="flex items-center gap-2 bg-slate-900 p-2.5 rounded-lg border border-slate-800"><input type="checkbox" value="North_America" class="reg-cb accent-amber-400" checked> North America</label>
+            <label class="flex items-center gap-2 bg-slate-900 p-2.5 rounded-lg border border-slate-800"><input type="checkbox" value="Asia" class="reg-cb accent-amber-400"> Asia-Pacific</label>
+            <label class="flex items-center gap-2 bg-slate-900 p-2.5 rounded-lg border border-slate-800"><input type="checkbox" value="MENA" class="reg-cb accent-amber-400"> Middle East (MENA)</label>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <p class="text-xs text-slate-400 font-semibold">Personal Thesis (injected into your AI prompts):</p>
+          <textarea id="pref-thesis" rows="2" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200" placeholder="e.g., Focus on DACH e-commerce/retail multiples and LBO debt financing..."></textarea>
+        </div>
+        <button onclick="saveSettings()" class="w-full bg-amber-500 text-slate-950 font-bold text-sm py-2.5 rounded-xl">Save Preferences</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Asset Detail Modal + 7D Sparkline -->
+  <div id="asset-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-4" onclick="if(event.target===this) closeAssetModal()">
+    <div class="bg-[#11151f] border border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span id="modal-asset-label" class="mono text-xs text-amber-400 font-bold"></span>
+          <div class="flex items-baseline gap-2 mt-0.5">
+            <span id="modal-asset-price" class="mono text-xl font-bold text-white"></span>
+            <span id="modal-asset-chg" class="mono text-xs font-semibold"></span>
+          </div>
+        </div>
+        <button onclick="closeAssetModal()" class="text-slate-400 hover:text-white text-lg px-2">✕</button>
+      </div>
+      <div id="modal-sparkline" class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3"></div>
+      <p id="modal-asset-analysis" class="text-xs text-slate-300 leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- Floating Ask AI Analyst Bar -->
+  <div class="fixed bottom-14 left-0 right-0 z-30 px-3 pointer-events-none">
+    <div class="max-w-xl mx-auto pointer-events-auto">
+      <form onsubmit="askAnalyst(event)" class="bg-[#151a26]/95 backdrop-blur border border-amber-500/40 rounded-xl p-1.5 flex items-center gap-2 shadow-xl">
+        <input id="analyst-input" type="text" placeholder="Ask the AI Analyst about today's briefing..." class="bg-transparent text-xs text-white placeholder-slate-400 px-2.5 py-1.5 flex-1 focus:outline-none" />
+        <button type="submit" class="mono text-[11px] bg-amber-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg shrink-0">Copy prompt ↗</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bottom 4-Tab Navigation -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#090b0f]/95 backdrop-blur border-t border-slate-800">
+    <div class="max-w-xl mx-auto grid grid-cols-4 text-[11px] mono">
+      <button onclick="switchTab('briefing')" id="nav-briefing" class="py-2.5 flex flex-col items-center gap-0.5 text-amber-400 font-bold">
+        <span>⚡</span><span>Briefing</span>
+      </button>
+      <button onclick="switchTab('rates')" id="nav-rates" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
+        <span>📈</span><span>Curve</span>
+      </button>
+      <button onclick="switchTab('deals')" id="nav-deals" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
+        <span>🎯</span><span>Deals</span>
+      </button>
+      <button onclick="switchTab('studio')" id="nav-studio" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
+        <span>⚙️</span><span>Studio</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    let currentData = null;
+    let timeframe = "daily";
+    let dealTypeFilter = "ALL";
+    let isSpeaking = false;
+    let progressTimer = null;
+
+    function getPrefs() {
+      const saved = localStorage.getItem("pulse_prefs");
+      if (!saved) return { markets: true, mape: true, regions: ["Europe", "North_America", "Asia", "MENA"], thesis: "Focus on DACH e-commerce/retail multiples and LBO debt financing." };
+      return JSON.parse(saved);
+    }
+
+    function saveSettings() {
+      const regions = Array.from(document.querySelectorAll(".reg-cb:checked")).map(cb => cb.value);
+      const prefs = {
+        markets: document.getElementById("pref-markets").checked,
+        mape: document.getElementById("pref-mape").checked,
+        regions: regions.length ? regions : ["Europe"],
+        thesis: document.getElementById("pref-thesis").value
+      };
+      localStorage.setItem("pulse_prefs", JSON.stringify(prefs));
+      renderAll();
+      switchTab("briefing");
+    }
+
+    function switchTab(tab) {
+      ["briefing", "rates", "deals", "studio"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+        const nav = document.getElementById("nav-" + t);
+        nav.classList.toggle("text-amber-400", t === tab);
+        nav.classList.toggle("font-bold", t === tab);
+        nav.classList.toggle("text-slate-400", t !== tab);
+      });
+    }
+
+    function setTimeframe(tf) {
+      timeframe = tf;
+      document.getElementById("btn-daily").className = tf === "daily" ? "px-2 py-1 rounded-md bg-amber-500 text-slate-950 font-bold" : "px-2 py-1 rounded-md text-slate-400";
+      document.getElementById("btn-weekly").className = tf === "weekly" ? "px-2 py-1 rounded-md bg-amber-500 text-slate-950 font-bold" : "px-2 py-1 rounded-md text-slate-400";
+      document.getElementById("tf-badge").textContent = tf === "daily" ? "DAILY" : "WEEKLY";
+      renderBriefingSection();
+    }
+
+    function toggleAudio() {
+      if (!currentData) return;
+      if (isSpeaking) {
+        window.speechSynthesis.cancel();
+        stopAudioUI();
+        return;
       }
-    ]
-  },
-  "weekly": {
-    "audio_script": "Synthèse de la semaine : nous assistons à une divergence critique entre la politique monétaire implicite et l'appétit pour le risque actions. Les rendements souverains se tendent vigoureusement aux États-Unis, fermant la porte à des refinancements opportunistes pour les portefeuilles sponsorisés les plus endettés. En revanche, le pipeline M&A européen montre des signes de déblocage tactique, en particulier sur l'axe Royaume-Uni et Benelux dans la tech appliquée, la défense et la robotique. Pour les fonds Growth et le corporate development, la baisse des valorisations d'entrée sur les séries B et C recrée des points d'entrée attractifs, à condition de privilégier des unit economics auditées et une trajectoire EBITDA positive sous 18 mois.",
-    "macro_takeaway": "La semaine confirme un durcissement des conditions financières globales via la composante taux d'intérêt, tandis que les spreads de crédit résistent grâce à des bilans d'entreprises globalement sains. La Banque Centrale Européenne conserve une marge de manœuvre plus accommodante que la Fed, ouvrant des fenêtres d'émissions obligataires corporate favorables en euros. Les acquéreurs stratégiques disposant de trésorerie nette bénéficient d'un avantage comparatif net face aux fonds LBO contraints par le coût de la dette syndiquée.",
-    "top_2_picks": [
-      {
-        "source": "Tendance Hebdo",
-        "headline": "Cartographie de 321 scale-ups britanniques : vers une sélectivité accrue des méga-tours Growth",
-        "region": "Europe",
-        "why_it_matters": "Seule une infime fraction des scale-ups parvient à répliquer les trajectoires de champions comme Revolut ou Arm. Les investisseurs exigent désormais une due diligence opérationnelle rigoureuse et imposent des structures de liquidation préférentielle non-participating avec multiples garantis pour mitiger le risque de baisse."
-      },
-      {
-        "source": "Tendance Hebdo",
-        "headline": "Émergence du Benelux et résilience des hubs secondaires européens face à Londres et Berlin",
-        "region": "Europe",
-        "why_it_matters": "La dispersion géographique des capitaux vers des écosystèmes comme la Belgique offre des multiples d'EBITDA/ARR 20 à 30% inférieurs aux places centrales. C'est un terrain de chasse privilégié pour des stratégies de 'buy-and-build' paneuropéennes menées par des fonds mid-market."
-      }
-    ]
-  },
-  "radar_deals": [
-    {
-      "target": "Initiativ",
-      "acquirer": "Fonds de capital-risque Early Stage (tour d'amorçage)",
-      "deal_type": "Growth",
-      "region": "Europe",
-      "metric": "4,0 M€ (Seed round)",
-      "thesis": "Numérisation et automatisation de l'exécution et de la compensation sur le marché physique et dérivé des matières premières. L'objectif est de capturer des marges de commission via une infrastructure logicielle scalable dans un secteur traditionnellement opaque."
-    },
-    {
-      "target": "Scaleups Tech UK & London AI Cohort (Top 24)",
-      "acquirer": "Syndicat VCs / Growth Equity UK & US",
-      "deal_type": "Growth",
-      "region": "Europe",
-      "metric": "~15M€ - 80M€ par tour / Multiples ARR 8x-14x",
-      "thesis": "Positionnement stratégique sur la prochaine génération de leaders européens en intelligence artificielle, fintech et défense. Les fonds cherchent à préempter les futurs dossiers pré-IPO en fournissant du capital d'expansion malgré la hausse globale du coût des capitaux."
-    },
-    {
-      "target": "Belgian Early-Stage Deeptech & B2B Startups (Sélection 11 cibles)",
-      "acquirer": "Fonds Early Stage / VCs Benelux",
-      "deal_type": "Growth",
-      "region": "Europe",
-      "metric": "1,5M€ - 5M€ par ticket (Early Stage)",
-      "thesis": "Arbitrage de valorisation sur l'écosystème belge offrant un ratio capital efficiency/talent technique supérieur aux standards londoniens ou parisiens. Les investisseurs misent sur une valorisation attractive avant passage à l'échelle pan-européenne."
+      const block = currentData[timeframe] || currentData.daily || currentData;
+      const script = block.audio_script || "";
+      const utter = new SpeechSynthesisUtterance(script);
+      utter.lang = "en-US";
+      utter.rate = 1.05;
+      utter.onend = stopAudioUI;
+      window.speechSynthesis.speak(utter);
+      isSpeaking = true;
+      document.getElementById("audio-icon").textContent = "⏹";
+      document.getElementById("audio-label").textContent = "Stop";
+      document.getElementById("audio-progress-wrap").classList.remove("hidden");
+      let pct = 0;
+      progressTimer = setInterval(() => {
+        pct = Math.min(pct + 1.2, 98);
+        document.getElementById("audio-progress-bar").style.width = pct + "%";
+      }, 1000);
     }
-  ],
-  "all_newsletters_digest": [
-    {
-      "source": "Sifted Daily <sifted@sifted.eu>",
-      "subject": "Hoxton founders legal battle",
-      "region": "Europe",
-      "mini_summary": "Conflit juridique ouvert entre les cofondateurs du fonds Hoxton Ventures et publication d'une cartographie des 24 scale-ups britanniques les plus prometteuses en IA, fintech et défense. En parallèle, la fintech Initiativ lève 4 millions d'euros pour moderniser le trading de matières premières."
+
+    function stopAudioUI() {
+      isSpeaking = false;
+      clearInterval(progressTimer);
+      document.getElementById("audio-icon").textContent = "▶";
+      document.getElementById("audio-label").textContent = "Audio";
+      document.getElementById("audio-progress-bar").style.width = "0%";
+      document.getElementById("audio-progress-wrap").classList.add("hidden");
     }
-  ],
-  "interview_concepts": {
-    "market_finance": {
-      "title": "Cross-Currency Basis Swap (Basis XCCY)",
-      "definition": "Dérivé de taux et de change permettant d'échanger des flux d'intérêts et de principal dans deux devises distinctes, reflétant le déséquilibre d'offre et de demande de liquidité entre ces deux monnaies.",
-      "mechanics": "Dans un XCCY swap standard EUR/USD, une contrepartie paie le taux Euribor flat contre le SOFR ajusté d'un spread appelé 'basis'. Un basis négatif sur l'EUR/USD signifie que les acteurs de marché sont prêts à payer une prime pour obtenir du dollar comptant contre de l'euro mis en collatéral. Cet outil est indispensable aux trésoreries corporate et fonds de PE mondiaux pour hedger les financements transfrontaliers et calibrer précisément le coût synthétique de la dette.",
-      "interview_trap": "L'erreur classique est de supposer que la parité des taux d'intérêt couverte (CIP) tient parfaitement en pratique : en réalité, le basis mesure justement la violation de la CIP due aux contraintes réglementaires de bilan des banques (Basel III, Leverage Ratio) et à la rareté relative des dollars offshore."
-    },
-    "ma_pe": {
-      "title": "Composante Dette PIK (Payment-in-Kind) et impact sur le Waterfall",
-      "definition": "Instrument de dette subordonnée où les intérêts périodiques ne sont pas réglés en cash mais capitalisés au principal dû, augmentant l'encours de la dette jusqu'à l'échéance finale.",
-      "mechanics": "Dans une structure de LBO, la dette PIK permet de maximiser le levier global sans alourdir le service de la dette à court terme (Debt Service Coverage Ratio - DSCR préservé), laissant l'intégralité du Free Cash Flow pour le désendettement senior ou le Capex. En contrepartie, son coupon est très élevé (10-15%) et l'effet boule de neige du principal capitalisé érode agressivement la valeur résiduelle de l'equity (Equity Value) si la croissance de l'EBITDA ou l'expansion de multiple de sortie ne compensent pas cette accumulation.",
-      "interview_trap": "L'omission fréquente des candidats en modélisation LBO est d'appliquer le taux du coupon PIK uniquement sur le principal initial, au lieu d'intégrer la composition des intérêts cumulés sur les périodes antérieures, ce qui sous-estime largement la dette nette à la sortie et gonfle artificiellement le Multiple on Invested Capital (MoIC)."
+
+    function openAssetModal(index) {
+      const m = currentData.markets[index];
+      if (!m) return;
+      const up = m.change_pct >= 0;
+      document.getElementById("modal-asset-label").textContent = m.label;
+      document.getElementById("modal-asset-price").textContent = m.price;
+      const chgEl = document.getElementById("modal-asset-chg");
+      chgEl.textContent = `${up ? "+" : ""}${m.change_pct}%`;
+      chgEl.className = `mono text-xs font-semibold ${up ? "text-emerald-400" : "text-rose-400"}`;
+      document.getElementById("modal-asset-analysis").textContent = m.analysis || "";
+
+      const pts = m.history_7d && m.history_7d.length > 1 ? m.history_7d : [m.price * 0.99, m.price];
+      const min = Math.min(...pts), max = Math.max(...pts), span = (max - min) || 1;
+      const coords = pts.map((v, i) => {
+        const x = (i / (pts.length - 1)) * 280 + 10;
+        const y = 65 - ((v - min) / span) * 50;
+        return `${x},${y}`;
+      }).join(" ");
+      const stroke = up ? "#34d399" : "#fb7185";
+      document.getElementById("modal-sparkline").innerHTML = `
+        <div class="mono text-[10px] text-slate-400 mb-1">7-SESSION PERFORMANCE</div>
+        <svg viewBox="0 0 300 75" class="w-full h-20">
+          <polyline fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${coords}" />
+        </svg>`;
+      document.getElementById("asset-modal").classList.remove("hidden");
     }
-  },
-  "markets": [
-    {
-      "label": "US 10Y",
-      "price": 5.05,
-      "change_pct": 2.64,
-      "history_7d": [
-        4.91,
-        4.92,
-        4.9,
-        4.85,
-        4.94,
-        4.92,
-        5.05
-      ],
-      "analysis": "Le rendement du 10 ans américain franchit le seuil symbolique des 5,05% (+13 bps), illustrant une résilience macroéconomique qui repousse les anticipations d'assouplissement monétaire. Cette tension comprime directement le coût moyen pondéré du capital (WACC) et force un réajustement à la baisse des multiples d'entrée sur les valorisations tech et growth."
-    },
-    {
-      "label": "US 5Y",
-      "price": 4.89,
-      "change_pct": 2.73,
-      "history_7d": [
-        4.7,
-        4.73,
-        4.71,
-        4.66,
-        4.75,
-        4.76,
-        4.89
-      ],
-      "analysis": "Mouvement suivi en séance selon les anticipations de taux et la liquidité globale."
-    },
-    {
-      "label": "US 30Y",
-      "price": 5.41,
-      "change_pct": 2.08,
-      "history_7d": [
-        5.3,
-        5.29,
-        5.29,
-        5.24,
-        5.32,
-        5.3,
-        5.41
-      ],
-      "analysis": "Mouvement suivi en séance selon les anticipations de taux et la liquidité globale."
-    },
-    {
-      "label": "US 3M",
-      "price": 4.21,
-      "change_pct": 1.45,
-      "history_7d": [
-        4.12,
-        4.15,
-        4.17,
-        4.16,
-        4.15,
-        4.15,
-        4.21
-      ],
-      "analysis": "Mouvement suivi en séance selon les anticipations de taux et la liquidité globale."
-    },
-    {
-      "label": "S&P 500",
-      "price": 7404.2,
-      "change_pct": 0.81,
-      "history_7d": [
-        6910.39,
-        7237.17,
-        7201.09,
-        7182.78,
-        7297.49,
-        7344.73,
-        7404.2
-      ],
-      "analysis": "Le S&P 500 s'établit à 7 404,2 points (+0,81%), galvanisé par la tech large-cap et une détente marquée de l'aversion au risque. Le marché actions absorbe pour l'instant la hausse des taux longs grâce à des révisions bénéficiaires robustes, bien que le spread de rendement action/obligation devienne historiquement étroit."
-    },
-    {
-      "label": "EuroStoxx 50",
-      "price": 6137.36,
-      "change_pct": 0.74,
-      "history_7d": [
-        6074.47,
-        6003.76,
-        5894.46,
-        6014.74,
-        6089.2,
-        6092.09,
-        6137.36
-      ],
-      "analysis": "L'indice de référence européen progresse de 0,74% à 6 137,36 points, soutenu par les financières et le secteur de l'armement. Les investisseurs continuent d'arbitrer en faveur d'actifs de valeur générateurs de cash-flows immédiats face aux incertitudes géopolitiques régionales."
-    },
-    {
-      "label": "DAX",
-      "price": 25558.8,
-      "change_pct": 0.73,
-      "history_7d": [
-        25337.27,
-        25017.81,
-        24702.13,
-        25215.52,
-        25441.24,
-        25373.68,
-        25558.8
-      ],
-      "analysis": "Le DAX clôture en hausse à 25 558,8 points (+0,73%), porté par les valeurs cycliques et exportatrices qui tirent parti du repli de la monnaie unique. Malgré ce dynamisme de façade, la morosité de la consommation intérieure allemande pèse sur les marges des pure players e-commerce et de la distribution."
-    },
-    {
-      "label": "VIX",
-      "price": 19.26,
-      "change_pct": -12.3,
-      "history_7d": [
-        26.62,
-        26.36,
-        28.29,
-        26.8,
-        23.81,
-        21.96,
-        19.26
-      ],
-      "analysis": "Mouvement suivi en séance selon les anticipations de taux et la liquidité globale."
-    },
-    {
-      "label": "EUR/USD",
-      "price": 1.0865,
-      "change_pct": -0.17,
-      "history_7d": [
-        1.0908,
-        1.0962,
-        1.097,
-        1.0972,
-        1.0933,
-        1.0883,
-        1.0865
-      ],
-      "analysis": "Le cross s'effrite à 1,0865 (-0,17%), pénalisé par l'élargissement du spread de taux transatlantique alors que les Treasuries US rémunèrent davantage le risque souverain. Cette faiblesse de l'euro renchérit le coût des approvisionnements libellés en dollars pour les plateformes e-commerce européennes mais soutient la compétitivité à l'export."
-    },
-    {
-      "label": "BTC",
-      "price": 59835.46,
-      "change_pct": 0.5,
-      "history_7d": [
-        60378.2,
-        60494.71,
-        59866.37,
-        59321.42,
-        59959.48,
-        59535.66,
-        59835.46
-      ],
-      "analysis": "Le Bitcoin stagne autour des 59 835 $ (+0,50%), consolidant sous la barre psychologique des 60 000 $ dans un volume institutionnel sélectif. La classe d'actifs fait face à des arbitrages défavorables induits par le portage sans risque offert par les maturités courtes et moyennes en dollars."
+
+    function closeAssetModal() {
+      document.getElementById("asset-modal").classList.add("hidden");
     }
-  ]
-}
+
+    function renderYieldCurve() {
+      const yc = currentData.yield_curve || {
+        maturities: ["3M", "2Y", "5Y", "10Y", "30Y"],
+        us_rates: [4.3, 4.15, 4.18, 4.28, 4.48],
+        de_rates: [2.75, 2.15, 2.22, 2.40, 2.62],
+        commentary: "Sovereign curves gradually steepening."
+      };
+      const all = [...yc.us_rates, ...yc.de_rates];
+      const min = Math.min(...all) - 0.2, max = Math.max(...all) + 0.2, span = (max - min) || 1;
+      const toPts = arr => arr.map((r, i) => {
+        const x = 35 + (i / (arr.length - 1)) * 250;
+        const y = 115 - ((r - min) / span) * 90;
+        return { x, y, val: r };
+      });
+      const usPts = toPts(yc.us_rates);
+      const dePts = toPts(yc.de_rates);
+
+      document.getElementById("yield-svg-box").innerHTML = `
+        <svg viewBox="0 0 310 140" class="w-full h-44">
+          <line x1="30" y1="115" x2="295" y2="115" stroke="#1e293b" stroke-width="1" />
+          <polyline fill="none" stroke="#f59e0b" stroke-width="2.5" points="${usPts.map(p => `${p.x},${p.y}`).join(" ")}" />
+          <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="${dePts.map(p => `${p.x},${p.y}`).join(" ")}" />
+          ${usPts.map((p, i) => `
+            <circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#f59e0b" />
+            <text x="${p.x}" y="${p.y - 7}" text-anchor="middle" fill="#fbbf24" font-size="8.5" font-family="monospace">${p.val}%</text>
+            <text x="${p.x}" y="132" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">${yc.maturities[i]}</text>
+          `).join("")}
+          ${dePts.map(p => `
+            <circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#38bdf8" />
+            <text x="${p.x}" y="${p.y + 13}" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="monospace">${p.val}%</text>
+          `).join("")}
+        </svg>`;
+
+      const spUS = Math.round((yc.us_rates[3] - yc.us_rates[1]) * 100);
+      const spDE = Math.round((yc.de_rates[3] - yc.de_rates[1]) * 100);
+      document.getElementById("spreads-box").innerHTML = `
+        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
+          <div class="mono text-[10px] text-slate-400">US 2s10s SPREAD</div>
+          <div class="mono text-sm font-bold text-amber-400 mt-0.5">${spUS >= 0 ? "+" : ""}${spUS} bps</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
+          <div class="mono text-[10px] text-slate-400">BUND 2s10s SPREAD</div>
+          <div class="mono text-sm font-bold text-sky-400 mt-0.5">${spDE >= 0 ? "+" : ""}${spDE} bps</div>
+        </div>`;
+      document.getElementById("curve-commentary").textContent = yc.commentary;
+    }
+
+    function filterDeals(type) {
+      dealTypeFilter = type;
+      document.querySelectorAll(".deal-filter").forEach(btn => {
+        const active = btn.dataset.type === type;
+        btn.className = active
+          ? "deal-filter px-2.5 py-1 rounded bg-amber-500 text-slate-950 font-bold"
+          : "deal-filter px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800";
+      });
+      renderDealsSection();
+    }
+
+    function renderDealsSection() {
+      const prefs = getPrefs();
+      const deals = (currentData.radar_deals || []).filter(d => {
+        const matchType = dealTypeFilter === "ALL" || d.deal_type === dealTypeFilter;
+        const matchReg = !d.region || prefs.regions.includes(d.region);
+        return matchType && matchReg;
+      });
+      document.getElementById("deals-list").innerHTML = deals.length ? deals.map(d => `
+        <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-bold">${d.deal_type}</span>
+            <span class="mono text-[11px] font-semibold text-emerald-400">${d.metric}</span>
+          </div
