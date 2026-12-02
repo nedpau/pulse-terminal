@@ -1,367 +1,262 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PULSE TERMINAL // AI</title>
-  <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#090b0f" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body { background-color: #090b0f; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-  </style>
-</head>
-<body class="pb-36">
-
-  <!-- Header -->
-  <header class="sticky top-0 z-30 bg-[#090b0f]/95 backdrop-blur border-b border-slate-800 px-4 py-3">
-    <div class="flex items-center justify-between">
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-          <h1 class="mono text-sm font-bold tracking-wider text-amber-400">PULSE TERMINAL // AI</h1>
-        </div>
-        <p id="briefing-date" class="mono text-xs text-slate-400 mt-0.5">Loading...</p>
-      </div>
-      <div class="flex items-center gap-2">
-        <!-- Daily / Weekly Toggle -->
-        <div class="bg-slate-900 border border-slate-800 rounded-lg p-0.5 flex text-[11px] mono">
-          <button id="btn-daily" onclick="setTimeframe('daily')" class="px-2 py-1 rounded-md bg-amber-500 text-slate-950 font-bold">Daily</button>
-          <button id="btn-weekly" onclick="setTimeframe('weekly')" class="px-2 py-1 rounded-md text-slate-400">Weekly</button>
-        </div>
-        <!-- Audio -->
-        <button onclick="toggleAudio()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1 transition">
-          <span id="audio-icon">▶</span> <span id="audio-label">Audio</span>
-        </button>
-      </div>
-    </div>
-    <!-- Audio Progress Bar -->
-    <div id="audio-progress-wrap" class="hidden mt-2.5 bg-slate-900 rounded-full h-1.5 overflow-hidden">
-      <div id="audio-progress-bar" class="bg-amber-400 h-full w-0 transition-all duration-300"></div>
-    </div>
-  </header>
-
-  <!-- Clickable Markets Strip -->
-  <section class="border-b border-slate-800/80 bg-[#0d1017] py-3">
-    <div id="markets-strip" class="flex gap-2.5 overflow-x-auto px-4 no-scrollbar"></div>
-  </section>
-
-  <!-- 4 TABS CONTENT -->
-  <main class="max-w-xl mx-auto px-4 pt-4">
-
-    <!-- TAB 1: AI BRIEFING -->
-    <div id="tab-briefing" class="space-y-5">
-      <section id="sec-macro" class="bg-[#11151f] border border-slate-800 rounded-xl p-4">
-        <div class="flex items-center justify-between mb-2">
-          <span class="mono text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Macro, Rates & Valuations</span>
-          <span id="tf-badge" class="mono text-[10px] text-slate-500">DAILY</span>
-        </div>
-        <p id="macro-text" class="text-sm text-slate-200 leading-relaxed"></p>
-      </section>
-
-      <section class="space-y-2.5">
-        <h2 class="mono text-[11px] uppercase tracking-wider text-slate-400 px-1">AI Top 2 Picks (Newsletters & Deals)</h2>
-        <div id="top-picks-list" class="space-y-3"></div>
-      </section>
-
-      <section class="space-y-2.5">
-        <h2 class="mono text-[11px] uppercase tracking-wider text-amber-400 px-1">Interview Flash — Today's Concepts</h2>
-        <div id="interview-cards" class="space-y-3"></div>
-      </section>
-
-      <section class="space-y-2.5">
-        <h2 class="mono text-[11px] uppercase tracking-wider text-slate-400 px-1">Newsletter Radar (All Incoming)</h2>
-        <div id="digest-list" class="bg-[#11151f] border border-slate-800 rounded-xl divide-y divide-slate-800/80"></div>
-      </section>
-    </div>
-
-    <!-- TAB 2: YIELD CURVE & RATES -->
-    <div id="tab-rates" class="hidden space-y-4">
-      <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="mono text-xs font-bold text-amber-400">SOVEREIGN YIELD CURVE</span>
-          <div class="flex items-center gap-3 mono text-[10px]">
-            <span class="flex items-center gap-1 text-amber-400"><span class="w-2 h-2 rounded-full bg-amber-400"></span> US Treasuries</span>
-            <span class="flex items-center gap-1 text-sky-400"><span class="w-2 h-2 rounded-full bg-sky-400"></span> Bund DE</span>
-          </div>
-        </div>
-        <div id="yield-svg-box" class="w-full pt-2"></div>
-        <div id="spreads-box" class="grid grid-cols-2 gap-2.5 pt-1"></div>
-      </div>
-
-      <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-2">
-        <span class="mono text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Strategic Read & LBO Debt Cost</span>
-        <p id="curve-commentary" class="text-xs text-slate-300 leading-relaxed"></p>
-      </div>
-    </div>
-
-    <!-- TAB 3: DEAL RADAR -->
-    <div id="tab-deals" class="hidden space-y-4">
-      <div class="flex items-center justify-between">
-        <span class="mono text-xs font-bold text-amber-400">DEAL FLOW & TRANSACTIONS</span>
-        <div class="flex gap-1.5 mono text-[11px]">
-          <button onclick="filterDeals('ALL')" class="deal-filter px-2.5 py-1 rounded bg-amber-500 text-slate-950 font-bold" data-type="ALL">All</button>
-          <button onclick="filterDeals('PE')" class="deal-filter px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800" data-type="PE">PE</button>
-          <button onclick="filterDeals('Growth')" class="deal-filter px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800" data-type="Growth">Growth</button>
-          <button onclick="filterDeals('M&A')" class="deal-filter px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800" data-type="M&A">M&A</button>
-        </div>
-      </div>
-      <div id="deals-list" class="space-y-3"></div>
-    </div>
-
-    <!-- TAB 4: STUDIO & SETTINGS -->
-    <div id="tab-studio" class="hidden space-y-4">
-      <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-4">
-        <h2 class="mono text-xs font-bold text-amber-400">WATCHLIST & SCOPE SETTINGS</h2>
-        <div class="space-y-2">
-          <p class="text-xs text-slate-400 font-semibold">Active Verticals:</p>
-          <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pref-markets" checked class="accent-amber-400"> Capital Markets (Rates, FX, Equities)</label>
-          <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pref-mape" checked class="accent-amber-400"> M&A / Private Equity / Corporate</label>
-        </div>
-        <div class="space-y-2">
-          <p class="text-xs text-slate-400 font-semibold">Geographies:</p>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <label class="flex items-center gap-2 bg-slate-900 p-2.5 rounded-lg border border-slate-800"><input type="checkbox" value="Europe" class="reg-cb accent-amber-400" checked> Europe (EU/DACH)</label>
-            <label class="flex items-center gap-2 bg-slate-900 p-2.5 rounded-lg border border-slate-800"><input type="checkbox" value="North_America" class="reg-cb accent-amber-400" checked> North America</label>
-            <label class="flex items-center gap-2 bg-slate-900 p-2.5 rounded-lg border border-slate-800"><input type="checkbox" value="Asia" class="reg-cb accent-amber-400"> Asia-Pacific</label>
-            <label class="flex items-center gap-2 bg-slate-900 p-2.5 rounded-lg border border-slate-800"><input type="checkbox" value="MENA" class="reg-cb accent-amber-400"> Middle East (MENA)</label>
-          </div>
-        </div>
-        <div class="space-y-1.5">
-          <p class="text-xs text-slate-400 font-semibold">Personal Thesis (injected into your AI prompts):</p>
-          <textarea id="pref-thesis" rows="2" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200" placeholder="e.g., Focus on DACH e-commerce/retail multiples and LBO debt financing..."></textarea>
-        </div>
-        <button onclick="saveSettings()" class="w-full bg-amber-500 text-slate-950 font-bold text-sm py-2.5 rounded-xl">Save Preferences</button>
-      </div>
-    </div>
-
-  </main>
-
-  <!-- Asset Detail Modal + 7D Sparkline -->
-  <div id="asset-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-4" onclick="if(event.target===this) closeAssetModal()">
-    <div class="bg-[#11151f] border border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <span id="modal-asset-label" class="mono text-xs text-amber-400 font-bold"></span>
-          <div class="flex items-baseline gap-2 mt-0.5">
-            <span id="modal-asset-price" class="mono text-xl font-bold text-white"></span>
-            <span id="modal-asset-chg" class="mono text-xs font-semibold"></span>
-          </div>
-        </div>
-        <button onclick="closeAssetModal()" class="text-slate-400 hover:text-white text-lg px-2">✕</button>
-      </div>
-      <div id="modal-sparkline" class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3"></div>
-      <p id="modal-asset-analysis" class="text-xs text-slate-300 leading-relaxed"></p>
-    </div>
-  </div>
-
-  <!-- Floating Ask AI Analyst Bar -->
-  <div class="fixed bottom-14 left-0 right-0 z-30 px-3 pointer-events-none">
-    <div class="max-w-xl mx-auto pointer-events-auto">
-      <form onsubmit="askAnalyst(event)" class="bg-[#151a26]/95 backdrop-blur border border-amber-500/40 rounded-xl p-1.5 flex items-center gap-2 shadow-xl">
-        <input id="analyst-input" type="text" placeholder="Ask the AI Analyst about today's briefing..." class="bg-transparent text-xs text-white placeholder-slate-400 px-2.5 py-1.5 flex-1 focus:outline-none" />
-        <button type="submit" class="mono text-[11px] bg-amber-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg shrink-0">Copy prompt ↗</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Bottom 4-Tab Navigation -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#090b0f]/95 backdrop-blur border-t border-slate-800">
-    <div class="max-w-xl mx-auto grid grid-cols-4 text-[11px] mono">
-      <button onclick="switchTab('briefing')" id="nav-briefing" class="py-2.5 flex flex-col items-center gap-0.5 text-amber-400 font-bold">
-        <span>⚡</span><span>Briefing</span>
-      </button>
-      <button onclick="switchTab('rates')" id="nav-rates" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
-        <span>📈</span><span>Curve</span>
-      </button>
-      <button onclick="switchTab('deals')" id="nav-deals" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
-        <span>🎯</span><span>Deals</span>
-      </button>
-      <button onclick="switchTab('studio')" id="nav-studio" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
-        <span>⚙️</span><span>Studio</span>
-      </button>
-    </div>
-  </nav>
-
-  <script>
-    let currentData = null;
-    let timeframe = "daily";
-    let dealTypeFilter = "ALL";
-    let isSpeaking = false;
-    let progressTimer = null;
-
-    function getPrefs() {
-      const saved = localStorage.getItem("pulse_prefs");
-      if (!saved) return { markets: true, mape: true, regions: ["Europe", "North_America", "Asia", "MENA"], thesis: "Focus on DACH e-commerce/retail multiples and LBO debt financing." };
-      return JSON.parse(saved);
-    }
-
-    function saveSettings() {
-      const regions = Array.from(document.querySelectorAll(".reg-cb:checked")).map(cb => cb.value);
-      const prefs = {
-        markets: document.getElementById("pref-markets").checked,
-        mape: document.getElementById("pref-mape").checked,
-        regions: regions.length ? regions : ["Europe"],
-        thesis: document.getElementById("pref-thesis").value
-      };
-      localStorage.setItem("pulse_prefs", JSON.stringify(prefs));
-      renderAll();
-      switchTab("briefing");
-    }
-
-    function switchTab(tab) {
-      ["briefing", "rates", "deals", "studio"].forEach(t => {
-        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
-        const nav = document.getElementById("nav-" + t);
-        nav.classList.toggle("text-amber-400", t === tab);
-        nav.classList.toggle("font-bold", t === tab);
-        nav.classList.toggle("text-slate-400", t !== tab);
-      });
-    }
-
-    function setTimeframe(tf) {
-      timeframe = tf;
-      document.getElementById("btn-daily").className = tf === "daily" ? "px-2 py-1 rounded-md bg-amber-500 text-slate-950 font-bold" : "px-2 py-1 rounded-md text-slate-400";
-      document.getElementById("btn-weekly").className = tf === "weekly" ? "px-2 py-1 rounded-md bg-amber-500 text-slate-950 font-bold" : "px-2 py-1 rounded-md text-slate-400";
-      document.getElementById("tf-badge").textContent = tf === "daily" ? "DAILY" : "WEEKLY";
-      renderBriefingSection();
-    }
-
-    function toggleAudio() {
-      if (!currentData) return;
-      if (isSpeaking) {
-        window.speechSynthesis.cancel();
-        stopAudioUI();
-        return;
+{
+  "date": "Dec 02, 2026",
+  "market_analyses": {
+    "US 10Y": "US 10Y yields surged 5 bps to 5.05%, reflecting persistent term premium expansion and fiscal supply absorption concerns. This higher-for-longer rate environment continues to pressure high-growth equity valuations and compress buyout leverage capacity.",
+    "DAX": "The DAX advanced 0.73% to 25,558.8, showing resilience despite broader macro tightening. Export-oriented industrials are finding support in global demand, keeping corporate earnings stable.",
+    "S&P 500": "The S&P 500 climbed 0.81% to 7,404.2, led by megacap momentum. The index shrugs off rising risk-free rates as tech earnings resilience trumps discounting headwinds.",
+    "EuroStoxx 50": "The EuroStoxx 50 gained 0.74% to 6,137.36, mirroring US sentiment despite sluggish regional GDP growth. Financials and industrials are holding the line amid steady ECB policy.",
+    "EUR/USD": "EUR/USD drifted lower by 0.08% to 1.0874, weighed down by widening transatlantic yield differentials in favor of USD assets. The structural rate advantage of US paper continues to cap euro appreciation.",
+    "BTC": "Bitcoin traded flat near $59,751.56, exhibiting a muted reaction to wider macro volatility and a falling VIX (19.26). Crypto remains range-bound as institutional flows await clearer regulatory catalysts."
+  },
+  "yield_curve": {
+    "maturities": [
+      "3M",
+      "2Y",
+      "5Y",
+      "10Y",
+      "30Y"
+    ],
+    "us_rates": [
+      4.21,
+      4.65,
+      4.89,
+      5.05,
+      5.41
+    ],
+    "de_rates": [
+      2.4,
+      2.15,
+      2.22,
+      2.4,
+      2.62
+    ],
+    "commentary": "The US yield curve exhibits significant upward pressure across the belly and long end, with the 10Y comfortably breaching 5%. This elevates the cost of floating and fixed-rate debt, forcing PE sponsors to rely on higher equity checks and private credit structures. Meanwhile, the Bund curve remains lower and flatter, providing a more palatable debt-financing environment for European cross-border M&A."
+  },
+  "daily": {
+    "audio_script": "Good morning. With the US 10Y pushing past 5% to 5.05% and the VIX dropping below 20, the market is pricing in structural fiscal expansion alongside steady risk appetite. In M&A, UK tech and scaleup ecosystems are booming, highlighted by Sifted's latest mapping of 321 scaleups, while niche verticals like commodity trading software see fresh venture backing. For our interview prep today, we look at SOFR discounting in derivatives and dividend recapitalizations in LBOs.",
+    "macro_takeaway": "US benchmark yields are testing new highs with the 10Y at 5.05%, directly driving up corporate borrowing costs and LBO debt pricing. Private equity sponsors must adjust entry multiples downward or inject substantially larger equity cushions to make deals pencil out. Simultaneously, falling volatility (VIX at 19.26) indicates equity markets are willingly absorbing these higher rates without an immediate liquidity panic.",
+    "top_2_picks": [
+      {
+        "source": "Sifted Daily",
+        "headline": "UK Tech and London AI Scaleups Map 321 High-Growth Companies",
+        "region": "Europe",
+        "why_it_matters": "A comprehensive directory of top-tier UK scaleups indicates robust deal flow pipelines for growth equity funds and corporate M&A teams hunting for AI and deeptech targets. Understanding where institutional capital is concentrating helps sponsors position early for upcoming late-stage rounds."
+      },
+      {
+        "source": "Sifted Daily",
+        "headline": "Initiativ Raises €4m to Disrupt Commodity Trading Infrastructure",
+        "region": "Europe",
+        "why_it_matters": "B2B fintech and verticalized SaaS continue to attract seed-to-growth capital despite broader macro headwinds. For e-commerce and logistics operators, modernizing legacy enterprise workflows represents a lucrative target subset for bolt-on acquisitions."
       }
-      const block = currentData[timeframe] || currentData.daily || currentData;
-      const script = block.audio_script || "";
-      const utter = new SpeechSynthesisUtterance(script);
-      utter.lang = "en-US";
-      utter.rate = 1.05;
-      utter.onend = stopAudioUI;
-      window.speechSynthesis.speak(utter);
-      isSpeaking = true;
-      document.getElementById("audio-icon").textContent = "⏹";
-      document.getElementById("audio-label").textContent = "Stop";
-      document.getElementById("audio-progress-wrap").classList.remove("hidden");
-      let pct = 0;
-      progressTimer = setInterval(() => {
-        pct = Math.min(pct + 1.2, 98);
-        document.getElementById("audio-progress-bar").style.width = pct + "%";
-      }, 1000);
+    ]
+  },
+  "weekly": {
+    "audio_script": "Welcome to your weekly briefing. Rates are structurally anchored at higher levels globally, forcing a permanent shift in underwriting assumptions for PE and corporate development teams. Deal origination is pivoting toward operationally distressed or cash-generative assets rather than high-multiple growth plays. As central banks maintain restrictive stances, sponsors are leaning heavily into continuation funds and minority growth stakes.",
+    "macro_takeaway": "The persistent elevation of the US 10Y above 5% signals the end of cheap leverage for the foreseeable future. Private equity is undergoing a structural rotation from valuation arbitrage to fundamental operational value creation. Consequently, sponsors with strong internal operating partners and deep industry playbooks are outperforming standard financial buyers.",
+    "top_2_picks": [
+      {
+        "source": "Weekly Theme",
+        "headline": "Flight to Quality in European Venture and Growth Deployments",
+        "region": "Europe",
+        "why_it_matters": "LPs are concentrating commitments in proven general partners with top-quartile track records, leaving first-time funds scrambling for capital. Valuation discipline is returning to Series B and C rounds as liquidity normalization takes hold."
+      },
+      {
+        "source": "Weekly Theme",
+        "headline": "Corporate M&A Resurgence via Strategic Divestitures",
+        "region": "North_America",
+        "why_it_matters": "Large corporates are actively pruning non-core divisions to shore up balance sheets against higher debt servicing costs. This dynamic is supplying PE houses with a steady pipeline of carve-out opportunities at sensible EBITDA multiples."
+      }
+    ]
+  },
+  "radar_deals": [
+    {
+      "target": "Initiativ",
+      "acquirer": "Early-stage VCs / Syndicate",
+      "deal_type": "Growth",
+      "region": "Europe",
+      "metric": "€4M Seed Round",
+      "thesis": "Targeting the archaic commodity trading infrastructure with a modern fintech interface. Demonstrates strong venture appetite for verticalized enterprise software solutions."
+    },
+    {
+      "target": "UK AI Scaleup Cohort (24 Selected Champions)",
+      "deal_type": "Growth",
+      "region": "Europe",
+      "metric": "Undisclosed Growth Capital",
+      "thesis": "Sifted's newly mapped cohort highlights prime targets for late-stage venture capital and cross-border tech buyouts. These companies represent the vanguard of European enterprise software consolidation."
     }
-
-    function stopAudioUI() {
-      isSpeaking = false;
-      clearInterval(progressTimer);
-      document.getElementById("audio-icon").textContent = "▶";
-      document.getElementById("audio-label").textContent = "Audio";
-      document.getElementById("audio-progress-bar").style.width = "0%";
-      document.getElementById("audio-progress-wrap").classList.add("hidden");
+  ],
+  "all_newsletters_digest": [
+    {
+      "source": "Sifted Daily <sifted@sifted.eu>",
+      "subject": "Hoxton founders legal battle",
+      "region": "Europe",
+      "mini_summary": "Sifted released a major report mapping 321 UK tech scaleups and highlighting top AI contenders alongside an exclusive report on internal cofounder disputes at Hoxton Ventures. Additionally, commodity trading startup Initiativ secured €4M in funding."
     }
-
-    function openAssetModal(index) {
-      const m = currentData.markets[index];
-      if (!m) return;
-      const up = m.change_pct >= 0;
-      document.getElementById("modal-asset-label").textContent = m.label;
-      document.getElementById("modal-asset-price").textContent = m.price;
-      const chgEl = document.getElementById("modal-asset-chg");
-      chgEl.textContent = `${up ? "+" : ""}${m.change_pct}%`;
-      chgEl.className = `mono text-xs font-semibold ${up ? "text-emerald-400" : "text-rose-400"}`;
-      document.getElementById("modal-asset-analysis").textContent = m.analysis || "";
-
-      const pts = m.history_7d && m.history_7d.length > 1 ? m.history_7d : [m.price * 0.99, m.price];
-      const min = Math.min(...pts), max = Math.max(...pts), span = (max - min) || 1;
-      const coords = pts.map((v, i) => {
-        const x = (i / (pts.length - 1)) * 280 + 10;
-        const y = 65 - ((v - min) / span) * 50;
-        return `${x},${y}`;
-      }).join(" ");
-      const stroke = up ? "#34d399" : "#fb7185";
-      document.getElementById("modal-sparkline").innerHTML = `
-        <div class="mono text-[10px] text-slate-400 mb-1">7-SESSION PERFORMANCE</div>
-        <svg viewBox="0 0 300 75" class="w-full h-20">
-          <polyline fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${coords}" />
-        </svg>`;
-      document.getElementById("asset-modal").classList.remove("hidden");
+  ],
+  "interview_concepts": {
+    "market_finance": {
+      "title": "OIS Discounting and SOFR Curve Construction",
+      "definition": "The methodology of using risk-free overnight index swap (OIS) rates to discount future cash flows of derivative contracts and structured debt.",
+      "mechanics": "Post-libor transition, SOFR has become the undisputed benchmark for US dollar funding and derivatives. Discounting cash flows with an OIS curve rather than LIBOR/EURIBOR removes credit risk pricing from the collateralized rate. This ensures derivative valuations accurately reflect daily collateral posting and liquidity costs.",
+      "interview_trap": "Candidates often confuse the forecasting curve (e.g., forward SOFR) with the discounting curve (OIS), missing how basis risk impacts cross-currency swaps."
+    },
+    "ma_pe": {
+      "title": "Dividend Recapitalization Mechanics and Credit Impact",
+      "definition": "A transaction where a private equity sponsor causes a portfolio company to issue new debt solely to fund a cash dividend payout back to the fund.",
+      "mechanics": "The portfolio company increases its leverage ratio by issuing high-yield bonds or securing a term loan B add-on. The proceeds bypass operational reinvestment and are distributed directly to the PE fund's limited partners, accelerating DPI (Distributed to Paid-In capital). While this boosts IRR through early cash return, it increases financial distress risk if the company's EBITDA contracts.",
+      "interview_trap": "Forgetting that a dividend recap does not alter enterprise value (EV), but simply shifts the capital structure by substituting equity value with higher debt liabilities."
     }
-
-    function closeAssetModal() {
-      document.getElementById("asset-modal").classList.add("hidden");
+  },
+  "markets": [
+    {
+      "label": "US 10Y",
+      "price": 5.05,
+      "change_pct": 2.64,
+      "history_7d": [
+        4.91,
+        4.92,
+        4.9,
+        4.85,
+        4.94,
+        4.92,
+        5.05
+      ],
+      "analysis": "US 10Y yields surged 5 bps to 5.05%, reflecting persistent term premium expansion and fiscal supply absorption concerns. This higher-for-longer rate environment continues to pressure high-growth equity valuations and compress buyout leverage capacity."
+    },
+    {
+      "label": "US 5Y",
+      "price": 4.89,
+      "change_pct": 2.73,
+      "history_7d": [
+        4.7,
+        4.73,
+        4.71,
+        4.66,
+        4.75,
+        4.76,
+        4.89
+      ],
+      "analysis": "Tracked intraday on rates expectations and global liquidity flows."
+    },
+    {
+      "label": "US 30Y",
+      "price": 5.41,
+      "change_pct": 2.08,
+      "history_7d": [
+        5.3,
+        5.29,
+        5.29,
+        5.24,
+        5.32,
+        5.3,
+        5.41
+      ],
+      "analysis": "Tracked intraday on rates expectations and global liquidity flows."
+    },
+    {
+      "label": "US 3M",
+      "price": 4.21,
+      "change_pct": 1.45,
+      "history_7d": [
+        4.12,
+        4.15,
+        4.17,
+        4.16,
+        4.15,
+        4.15,
+        4.21
+      ],
+      "analysis": "Tracked intraday on rates expectations and global liquidity flows."
+    },
+    {
+      "label": "S&P 500",
+      "price": 7404.2,
+      "change_pct": 0.81,
+      "history_7d": [
+        6910.39,
+        7237.17,
+        7201.09,
+        7182.78,
+        7297.49,
+        7344.73,
+        7404.2
+      ],
+      "analysis": "The S&P 500 climbed 0.81% to 7,404.2, led by megacap momentum. The index shrugs off rising risk-free rates as tech earnings resilience trumps discounting headwinds."
+    },
+    {
+      "label": "EuroStoxx 50",
+      "price": 6137.36,
+      "change_pct": 0.74,
+      "history_7d": [
+        6074.47,
+        6003.76,
+        5894.46,
+        6014.74,
+        6089.2,
+        6092.09,
+        6137.36
+      ],
+      "analysis": "The EuroStoxx 50 gained 0.74% to 6,137.36, mirroring US sentiment despite sluggish regional GDP growth. Financials and industrials are holding the line amid steady ECB policy."
+    },
+    {
+      "label": "DAX",
+      "price": 25558.8,
+      "change_pct": 0.73,
+      "history_7d": [
+        25337.27,
+        25017.81,
+        24702.13,
+        25215.52,
+        25441.24,
+        25373.68,
+        25558.8
+      ],
+      "analysis": "The DAX advanced 0.73% to 25,558.8, showing resilience despite broader macro tightening. Export-oriented industrials are finding support in global demand, keeping corporate earnings stable."
+    },
+    {
+      "label": "VIX",
+      "price": 19.26,
+      "change_pct": -12.3,
+      "history_7d": [
+        26.62,
+        26.36,
+        28.29,
+        26.8,
+        23.81,
+        21.96,
+        19.26
+      ],
+      "analysis": "Tracked intraday on rates expectations and global liquidity flows."
+    },
+    {
+      "label": "EUR/USD",
+      "price": 1.0874,
+      "change_pct": -0.08,
+      "history_7d": [
+        1.0908,
+        1.0962,
+        1.097,
+        1.0972,
+        1.0933,
+        1.0883,
+        1.0874
+      ],
+      "analysis": "EUR/USD drifted lower by 0.08% to 1.0874, weighed down by widening transatlantic yield differentials in favor of USD assets. The structural rate advantage of US paper continues to cap euro appreciation."
+    },
+    {
+      "label": "BTC",
+      "price": 59751.56,
+      "change_pct": 0.22,
+      "history_7d": [
+        60494.71,
+        59866.37,
+        59321.42,
+        59959.48,
+        59535.66,
+        59621.58,
+        59751.56
+      ],
+      "analysis": "Bitcoin traded flat near $59,751.56, exhibiting a muted reaction to wider macro volatility and a falling VIX (19.26). Crypto remains range-bound as institutional flows await clearer regulatory catalysts."
     }
-
-    function renderYieldCurve() {
-      const yc = currentData.yield_curve || {
-        maturities: ["3M", "2Y", "5Y", "10Y", "30Y"],
-        us_rates: [4.3, 4.15, 4.18, 4.28, 4.48],
-        de_rates: [2.75, 2.15, 2.22, 2.40, 2.62],
-        commentary: "Sovereign curves gradually steepening."
-      };
-      const all = [...yc.us_rates, ...yc.de_rates];
-      const min = Math.min(...all) - 0.2, max = Math.max(...all) + 0.2, span = (max - min) || 1;
-      const toPts = arr => arr.map((r, i) => {
-        const x = 35 + (i / (arr.length - 1)) * 250;
-        const y = 115 - ((r - min) / span) * 90;
-        return { x, y, val: r };
-      });
-      const usPts = toPts(yc.us_rates);
-      const dePts = toPts(yc.de_rates);
-
-      document.getElementById("yield-svg-box").innerHTML = `
-        <svg viewBox="0 0 310 140" class="w-full h-44">
-          <line x1="30" y1="115" x2="295" y2="115" stroke="#1e293b" stroke-width="1" />
-          <polyline fill="none" stroke="#f59e0b" stroke-width="2.5" points="${usPts.map(p => `${p.x},${p.y}`).join(" ")}" />
-          <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="${dePts.map(p => `${p.x},${p.y}`).join(" ")}" />
-          ${usPts.map((p, i) => `
-            <circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#f59e0b" />
-            <text x="${p.x}" y="${p.y - 7}" text-anchor="middle" fill="#fbbf24" font-size="8.5" font-family="monospace">${p.val}%</text>
-            <text x="${p.x}" y="132" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">${yc.maturities[i]}</text>
-          `).join("")}
-          ${dePts.map(p => `
-            <circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#38bdf8" />
-            <text x="${p.x}" y="${p.y + 13}" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="monospace">${p.val}%</text>
-          `).join("")}
-        </svg>`;
-
-      const spUS = Math.round((yc.us_rates[3] - yc.us_rates[1]) * 100);
-      const spDE = Math.round((yc.de_rates[3] - yc.de_rates[1]) * 100);
-      document.getElementById("spreads-box").innerHTML = `
-        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
-          <div class="mono text-[10px] text-slate-400">US 2s10s SPREAD</div>
-          <div class="mono text-sm font-bold text-amber-400 mt-0.5">${spUS >= 0 ? "+" : ""}${spUS} bps</div>
-        </div>
-        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
-          <div class="mono text-[10px] text-slate-400">BUND 2s10s SPREAD</div>
-          <div class="mono text-sm font-bold text-sky-400 mt-0.5">${spDE >= 0 ? "+" : ""}${spDE} bps</div>
-        </div>`;
-      document.getElementById("curve-commentary").textContent = yc.commentary;
-    }
-
-    function filterDeals(type) {
-      dealTypeFilter = type;
-      document.querySelectorAll(".deal-filter").forEach(btn => {
-        const active = btn.dataset.type === type;
-        btn.className = active
-          ? "deal-filter px-2.5 py-1 rounded bg-amber-500 text-slate-950 font-bold"
-          : "deal-filter px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800";
-      });
-      renderDealsSection();
-    }
-
-    function renderDealsSection() {
-      const prefs = getPrefs();
-      const deals = (currentData.radar_deals || []).filter(d => {
-        const matchType = dealTypeFilter === "ALL" || d.deal_type === dealTypeFilter;
-        const matchReg = !d.region || prefs.regions.includes(d.region);
-        return matchType && matchReg;
-      });
-      document.getElementById("deals-list").innerHTML = deals.length ? deals.map(d => `
-        <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-bold">${d.deal_type}</span>
-            <span class="mono text-[11px] font-semibold text-emerald-400">${d.metric}</span>
-          </div
+  ]
+}
