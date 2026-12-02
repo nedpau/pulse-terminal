@@ -15,7 +15,6 @@
 </head>
 <body class="pb-36">
 
-  <!-- Header -->
   <header class="sticky top-0 z-30 bg-[#090b0f]/95 backdrop-blur border-b border-slate-800 px-4 py-3">
     <div class="flex items-center justify-between">
       <div>
@@ -26,32 +25,25 @@
         <p id="briefing-date" class="mono text-xs text-slate-400 mt-0.5">Loading...</p>
       </div>
       <div class="flex items-center gap-2">
-        <!-- Daily / Weekly Toggle -->
         <div class="bg-slate-900 border border-slate-800 rounded-lg p-0.5 flex text-[11px] mono">
           <button id="btn-daily" onclick="setTimeframe('daily')" class="px-2 py-1 rounded-md bg-amber-500 text-slate-950 font-bold">Daily</button>
           <button id="btn-weekly" onclick="setTimeframe('weekly')" class="px-2 py-1 rounded-md text-slate-400">Weekly</button>
         </div>
-        <!-- Audio -->
         <button onclick="toggleAudio()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1 transition">
           <span id="audio-icon">▶</span> <span id="audio-label">Audio</span>
         </button>
       </div>
     </div>
-    <!-- Audio Progress Bar -->
     <div id="audio-progress-wrap" class="hidden mt-2.5 bg-slate-900 rounded-full h-1.5 overflow-hidden">
       <div id="audio-progress-bar" class="bg-amber-400 h-full w-0 transition-all duration-300"></div>
     </div>
   </header>
 
-  <!-- Clickable Markets Strip -->
   <section class="border-b border-slate-800/80 bg-[#0d1017] py-3">
     <div id="markets-strip" class="flex gap-2.5 overflow-x-auto px-4 no-scrollbar"></div>
   </section>
 
-  <!-- 4 TABS CONTENT -->
   <main class="max-w-xl mx-auto px-4 pt-4">
-
-    <!-- TAB 1: AI BRIEFING -->
     <div id="tab-briefing" class="space-y-5">
       <section id="sec-macro" class="bg-[#11151f] border border-slate-800 rounded-xl p-4">
         <div class="flex items-center justify-between mb-2">
@@ -77,30 +69,27 @@
       </section>
     </div>
 
-    <!-- TAB 2: YIELD CURVE & RATES -->
     <div id="tab-rates" class="hidden space-y-4">
       <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <span class="mono text-xs font-bold text-amber-400">SOVEREIGN YIELD CURVE</span>
           <div class="flex items-center gap-3 mono text-[10px]">
-            <span class="flex items-center gap-1 text-amber-400"><span class="w-2 h-2 rounded-full bg-amber-400"></span> US Treasuries</span>
+            <span class="flex items-center gap-1 text-amber-400"><span class="w-2 h-2 rounded-full bg-amber-400"></span> US</span>
             <span class="flex items-center gap-1 text-sky-400"><span class="w-2 h-2 rounded-full bg-sky-400"></span> Bund DE</span>
           </div>
         </div>
         <div id="yield-svg-box" class="w-full pt-2"></div>
         <div id="spreads-box" class="grid grid-cols-2 gap-2.5 pt-1"></div>
       </div>
-
       <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-2">
         <span class="mono text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Strategic Read & LBO Debt Cost</span>
         <p id="curve-commentary" class="text-xs text-slate-300 leading-relaxed"></p>
       </div>
     </div>
 
-    <!-- TAB 3: DEAL RADAR -->
     <div id="tab-deals" class="hidden space-y-4">
       <div class="flex items-center justify-between">
-        <span class="mono text-xs font-bold text-amber-400">DEAL FLOW & TRANSACTIONS</span>
+        <span class="mono text-xs font-bold text-amber-400">DEAL FLOW</span>
         <div class="flex gap-1.5 mono text-[11px]">
           <button onclick="filterDeals('ALL')" class="deal-filter px-2.5 py-1 rounded bg-amber-500 text-slate-950 font-bold" data-type="ALL">All</button>
           <button onclick="filterDeals('PE')" class="deal-filter px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800" data-type="PE">PE</button>
@@ -111,7 +100,6 @@
       <div id="deals-list" class="space-y-3"></div>
     </div>
 
-    <!-- TAB 4: STUDIO & SETTINGS -->
     <div id="tab-studio" class="hidden space-y-4">
       <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-4">
         <h2 class="mono text-xs font-bold text-amber-400">WATCHLIST & SCOPE SETTINGS</h2>
@@ -130,16 +118,14 @@
           </div>
         </div>
         <div class="space-y-1.5">
-          <p class="text-xs text-slate-400 font-semibold">Personal Thesis (injected into your AI prompts):</p>
-          <textarea id="pref-thesis" rows="2" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200" placeholder="e.g., Focus on DACH e-commerce/retail multiples and LBO debt financing..."></textarea>
+          <p class="text-xs text-slate-400 font-semibold">Personal Thesis:</p>
+          <textarea id="pref-thesis" rows="2" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200"></textarea>
         </div>
         <button onclick="saveSettings()" class="w-full bg-amber-500 text-slate-950 font-bold text-sm py-2.5 rounded-xl">Save Preferences</button>
       </div>
     </div>
-
   </main>
 
-  <!-- Asset Detail Modal + 7D Sparkline -->
   <div id="asset-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-4" onclick="if(event.target===this) closeAssetModal()">
     <div class="bg-[#11151f] border border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -157,7 +143,6 @@
     </div>
   </div>
 
-  <!-- Floating Ask AI Analyst Bar -->
   <div class="fixed bottom-14 left-0 right-0 z-30 px-3 pointer-events-none">
     <div class="max-w-xl mx-auto pointer-events-auto">
       <form onsubmit="askAnalyst(event)" class="bg-[#151a26]/95 backdrop-blur border border-amber-500/40 rounded-xl p-1.5 flex items-center gap-2 shadow-xl">
@@ -167,21 +152,12 @@
     </div>
   </div>
 
-  <!-- Bottom 4-Tab Navigation -->
   <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#090b0f]/95 backdrop-blur border-t border-slate-800">
     <div class="max-w-xl mx-auto grid grid-cols-4 text-[11px] mono">
-      <button onclick="switchTab('briefing')" id="nav-briefing" class="py-2.5 flex flex-col items-center gap-0.5 text-amber-400 font-bold">
-        <span>⚡</span><span>Briefing</span>
-      </button>
-      <button onclick="switchTab('rates')" id="nav-rates" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
-        <span>📈</span><span>Curve</span>
-      </button>
-      <button onclick="switchTab('deals')" id="nav-deals" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
-        <span>🎯</span><span>Deals</span>
-      </button>
-      <button onclick="switchTab('studio')" id="nav-studio" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
-        <span>⚙️</span><span>Studio</span>
-      </button>
+      <button onclick="switchTab('briefing')" id="nav-briefing" class="py-2.5 flex flex-col items-center gap-0.5 text-amber-400 font-bold"><span>⚡</span><span>Briefing</span></button>
+      <button onclick="switchTab('rates')" id="nav-rates" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400"><span>📈</span><span>Curve</span></button>
+      <button onclick="switchTab('deals')" id="nav-deals" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400"><span>🎯</span><span>Deals</span></button>
+      <button onclick="switchTab('studio')" id="nav-studio" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400"><span>⚙️</span><span>Studio</span></button>
     </div>
   </nav>
 
@@ -193,20 +169,21 @@
     let progressTimer = null;
 
     function getPrefs() {
-      const saved = localStorage.getItem("pulse_prefs");
-      if (!saved) return { markets: true, mape: true, regions: ["Europe", "North_America", "Asia", "MENA"], thesis: "Focus on DACH e-commerce/retail multiples and LBO debt financing." };
-      return JSON.parse(saved);
+      try {
+        const saved = JSON.parse(localStorage.getItem("pulse_prefs") || "null");
+        if (saved && Array.isArray(saved.regions)) return saved;
+      } catch (e) {}
+      return { markets: true, mape: true, regions: ["Europe", "North_America", "Asia", "MENA"], thesis: "Focus on DACH e-commerce/retail multiples and LBO debt financing." };
     }
 
     function saveSettings() {
       const regions = Array.from(document.querySelectorAll(".reg-cb:checked")).map(cb => cb.value);
-      const prefs = {
+      localStorage.setItem("pulse_prefs", JSON.stringify({
         markets: document.getElementById("pref-markets").checked,
         mape: document.getElementById("pref-mape").checked,
         regions: regions.length ? regions : ["Europe"],
         thesis: document.getElementById("pref-thesis").value
-      };
-      localStorage.setItem("pulse_prefs", JSON.stringify(prefs));
+      }));
       renderAll();
       switchTab("briefing");
     }
@@ -231,14 +208,9 @@
 
     function toggleAudio() {
       if (!currentData) return;
-      if (isSpeaking) {
-        window.speechSynthesis.cancel();
-        stopAudioUI();
-        return;
-      }
+      if (isSpeaking) { window.speechSynthesis.cancel(); stopAudioUI(); return; }
       const block = currentData[timeframe] || currentData.daily || currentData;
-      const script = block.audio_script || "";
-      const utter = new SpeechSynthesisUtterance(script);
+      const utter = new SpeechSynthesisUtterance(block.audio_script || "");
       utter.lang = "en-US";
       utter.rate = 1.05;
       utter.onend = stopAudioUI;
@@ -264,7 +236,7 @@
     }
 
     function openAssetModal(index) {
-      const m = currentData.markets[index];
+      const m = (currentData.markets || [])[index];
       if (!m) return;
       const up = m.change_pct >= 0;
       document.getElementById("modal-asset-label").textContent = m.label;
@@ -273,95 +245,53 @@
       chgEl.textContent = `${up ? "+" : ""}${m.change_pct}%`;
       chgEl.className = `mono text-xs font-semibold ${up ? "text-emerald-400" : "text-rose-400"}`;
       document.getElementById("modal-asset-analysis").textContent = m.analysis || "";
-
       const pts = m.history_7d && m.history_7d.length > 1 ? m.history_7d : [m.price * 0.99, m.price];
       const min = Math.min(...pts), max = Math.max(...pts), span = (max - min) || 1;
-      const coords = pts.map((v, i) => {
-        const x = (i / (pts.length - 1)) * 280 + 10;
-        const y = 65 - ((v - min) / span) * 50;
-        return `${x},${y}`;
-      }).join(" ");
-      const stroke = up ? "#34d399" : "#fb7185";
-      document.getElementById("modal-sparkline").innerHTML = `
-        <div class="mono text-[10px] text-slate-400 mb-1">7-SESSION PERFORMANCE</div>
-        <svg viewBox="0 0 300 75" class="w-full h-20">
-          <polyline fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${coords}" />
-        </svg>`;
+      const coords = pts.map((v, i) => `${(i / (pts.length - 1)) * 280 + 10},${65 - ((v - min) / span) * 50}`).join(" ");
+      document.getElementById("modal-sparkline").innerHTML = `<div class="mono text-[10px] text-slate-400 mb-1">7-SESSION PERFORMANCE</div><svg viewBox="0 0 300 75" class="w-full h-20"><polyline fill="none" stroke="${up ? "#34d399" : "#fb7185"}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${coords}" /></svg>`;
       document.getElementById("asset-modal").classList.remove("hidden");
     }
 
-    function closeAssetModal() {
-      document.getElementById("asset-modal").classList.add("hidden");
-    }
+    function closeAssetModal() { document.getElementById("asset-modal").classList.add("hidden"); }
 
     function renderYieldCurve() {
-      const yc = currentData.yield_curve || {
-        maturities: ["3M", "2Y", "5Y", "10Y", "30Y"],
-        us_rates: [4.3, 4.15, 4.18, 4.28, 4.48],
-        de_rates: [2.75, 2.15, 2.22, 2.40, 2.62],
-        commentary: "Sovereign curves gradually steepening."
-      };
-      const all = [...yc.us_rates, ...yc.de_rates];
+      const yc = currentData.yield_curve || { maturities: ["3M", "2Y", "5Y", "10Y", "30Y"], us_rates: [4.3, 4.15, 4.18, 4.28, 4.48], de_rates: [2.75, 2.15, 2.22, 2.40, 2.62], commentary: "" };
+      const us = yc.us_rates || [4.3, 4.15, 4.18, 4.28, 4.48];
+      const de = yc.de_rates || [2.75, 2.15, 2.22, 2.40, 2.62];
+      const mats = yc.maturities || ["3M", "2Y", "5Y", "10Y", "30Y"];
+      const all = [...us, ...de];
       const min = Math.min(...all) - 0.2, max = Math.max(...all) + 0.2, span = (max - min) || 1;
-      const toPts = arr => arr.map((r, i) => {
-        const x = 35 + (i / (arr.length - 1)) * 250;
-        const y = 115 - ((r - min) / span) * 90;
-        return { x, y, val: r };
-      });
-      const usPts = toPts(yc.us_rates);
-      const dePts = toPts(yc.de_rates);
+      const toPts = arr => arr.map((r, i) => ({ x: 35 + (i / (arr.length - 1)) * 250, y: 115 - ((r - min) / span) * 90, val: r }));
+      const usPts = toPts(us), dePts = toPts(de);
 
-      document.getElementById("yield-svg-box").innerHTML = `
-        <svg viewBox="0 0 310 140" class="w-full h-44">
-          <line x1="30" y1="115" x2="295" y2="115" stroke="#1e293b" stroke-width="1" />
-          <polyline fill="none" stroke="#f59e0b" stroke-width="2.5" points="${usPts.map(p => `${p.x},${p.y}`).join(" ")}" />
-          <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="${dePts.map(p => `${p.x},${p.y}`).join(" ")}" />
-          ${usPts.map((p, i) => `
-            <circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#f59e0b" />
-            <text x="${p.x}" y="${p.y - 7}" text-anchor="middle" fill="#fbbf24" font-size="8.5" font-family="monospace">${p.val}%</text>
-            <text x="${p.x}" y="132" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">${yc.maturities[i]}</text>
-          `).join("")}
-          ${dePts.map(p => `
-            <circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#38bdf8" />
-            <text x="${p.x}" y="${p.y + 13}" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="monospace">${p.val}%</text>
-          `).join("")}
-        </svg>`;
+      document.getElementById("yield-svg-box").innerHTML = `<svg viewBox="0 0 310 140" class="w-full h-44"><line x1="30" y1="115" x2="295" y2="115" stroke="#1e293b" stroke-width="1" /><polyline fill="none" stroke="#f59e0b" stroke-width="2.5" points="${usPts.map(p => `${p.x},${p.y}`).join(" ")}" /><polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="${dePts.map(p => `${p.x},${p.y}`).join(" ")}" />${usPts.map((p, i) => `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#f59e0b" /><text x="${p.x}" y="${p.y - 7}" text-anchor="middle" fill="#fbbf24" font-size="8.5" font-family="monospace">${p.val}%</text><text x="${p.x}" y="132" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">${mats[i] || ""}</text>`).join("")}${dePts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#38bdf8" /><text x="${p.x}" y="${p.y + 13}" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="monospace">${p.val}%</text>`).join("")}</svg>`;
 
-      const spUS = Math.round((yc.us_rates[3] - yc.us_rates[1]) * 100);
-      const spDE = Math.round((yc.de_rates[3] - yc.de_rates[1]) * 100);
-      document.getElementById("spreads-box").innerHTML = `
-        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
-          <div class="mono text-[10px] text-slate-400">US 2s10s SPREAD</div>
-          <div class="mono text-sm font-bold text-amber-400 mt-0.5">${spUS >= 0 ? "+" : ""}${spUS} bps</div>
-        </div>
-        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
-          <div class="mono text-[10px] text-slate-400">BUND 2s10s SPREAD</div>
-          <div class="mono text-sm font-bold text-sky-400 mt-0.5">${spDE >= 0 ? "+" : ""}${spDE} bps</div>
-        </div>`;
-      document.getElementById("curve-commentary").textContent = yc.commentary;
+      const spUS = Math.round(((us[3] || 0) - (us[1] || 0)) * 100);
+      const spDE = Math.round(((de[3] || 0) - (de[1] || 0)) * 100);
+      document.getElementById("spreads-box").innerHTML = `<div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5"><div class="mono text-[10px] text-slate-400">US 2s10s SPREAD</div><div class="mono text-sm font-bold text-amber-400 mt-0.5">${spUS >= 0 ? "+" : ""}${spUS} bps</div></div><div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5"><div class="mono text-[10px] text-slate-400">BUND 2s10s SPREAD</div><div class="mono text-sm font-bold text-sky-400 mt-0.5">${spDE >= 0 ? "+" : ""}${spDE} bps</div></div>`;
+      document.getElementById("curve-commentary").textContent = yc.commentary || "";
     }
 
     function filterDeals(type) {
       dealTypeFilter = type;
       document.querySelectorAll(".deal-filter").forEach(btn => {
         const active = btn.dataset.type === type;
-        btn.className = active
-          ? "deal-filter px-2.5 py-1 rounded bg-amber-500 text-slate-950 font-bold"
-          : "deal-filter px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800";
+        btn.className = active ? "deal-filter px-2.5 py-1 rounded bg-amber-500 text-slate-950 font-bold" : "deal-filter px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800";
       });
       renderDealsSection();
     }
 
     function renderDealsSection() {
       const prefs = getPrefs();
-      const deals = (currentData.radar_deals || []).filter(d => {
-        const matchType = dealTypeFilter === "ALL" || d.deal_type === dealTypeFilter;
-        const matchReg = !d.region || prefs.regions.includes(d.region);
-        return matchType && matchReg;
-      });
-      document.getElementById("deals-list").innerHTML = deals.length ? deals.map(d => `
-        <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-bold">${d.deal_type}</span>
-            <span class="mono text-[11px] font-semibold text-emerald-400">${d.metric}</span>
-          </div
+      const deals = (currentData.radar_deals || []).filter(d => (dealTypeFilter === "ALL" || d.deal_type === dealTypeFilter) && (!d.region || prefs.regions.includes(d.region)));
+      document.getElementById("deals-list").innerHTML = deals.length ? deals.map(d => `<div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-2"><div class="flex items-center justify-between"><span class="mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-bold">${d.deal_type}</span><span class="mono text-[11px] font-semibold text-emerald-400">${d.metric}</span></div><h3 class="text-sm font-bold text-white">${d.target} <span class="text-slate-400 font-normal">← ${d.acquirer}</span></h3><p class="text-xs text-slate-300 leading-relaxed">${d.thesis}</p><div class="mono text-[10px] text-slate-500">Region: ${d.region}</div></div>`).join("") : `<p class="text-xs text-slate-400">No transactions match this filter today.</p>`;
+    }
+
+    function renderBriefingSection() {
+      const prefs = getPrefs();
+      const block = currentData[timeframe] || currentData.daily || currentData;
+      document.getElementById("macro-text").textContent = block.macro_takeaway || "";
+      document.getElementById("sec-macro").style.display = prefs.markets ? "block" : "none";
+      const allPicks = block.top_2_picks || [];
+      const picks = allPicks.filter(p => !p.region || prefs.regions.includes(p.region));
+      document.getElementById("top-picks-list").innerHTML = (picks.length ? picks : allPicks).map(p => `<div class="bg-[#11151f] border border-amber-500/30 rounded-xl p-4 space-y-1.5"><div class="flex items-center justify-between"><span class="mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-semibold">${p.source}</span><span class="mono
