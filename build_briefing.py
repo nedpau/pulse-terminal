@@ -27,6 +27,8 @@ def clean_html(raw_html):
 def fetch_market_data():
     tickers = {
         "US 10Y": "^TNX",
+        "US 5Y": "^FVX",
+        "US 30Y": "^TYX",
         "US 3M": "^IRX",
         "S&P 500": "^GSPC",
         "EuroStoxx 50": "^STOXX50E",
@@ -38,15 +40,17 @@ def fetch_market_data():
     markets = []
     for label, symbol in tickers.items():
         try:
-            hist = yf.Ticker(symbol).history(period="5d")
+            hist = yf.Ticker(symbol).history(period="10d")
             if len(hist) >= 2:
-                last = float(hist["Close"].iloc[-1])
-                prev = float(hist["Close"].iloc[-2])
+                closes = [round(float(x), 4 if label == "EUR/USD" else 2) for x in hist["Close"].tail(7).tolist()]
+                last = closes[-1]
+                prev = closes[-2]
                 chg = ((last - prev) / prev) * 100
                 markets.append({
                     "label": label,
-                    "price": round(last, 2 if label != "EUR/USD" else 4),
-                    "change_pct": round(chg, 2)
+                    "price": last,
+                    "change_pct": round(chg, 2),
+                    "history_7d": closes
                 })
         except Exception:
             continue
@@ -61,11 +65,11 @@ def fetch_recent_newsletters():
         mail.logout()
         return []
 
-    since_date = (datetime.now() - timedelta(days=2)).strftime("%d-%b-%Y")
+    since_date = (datetime.now() - timedelta(days=4)).strftime("%d-%b-%Y")
     _, msg_nums = mail.search(None, f'(SINCE "{since_date}")')
 
     newsletters = []
-    for num in msg_nums[0].split()[-12:]:
+    for num in msg_nums[0].split()[-15:]:
         _, msg_data = mail.fetch(num, "(RFC822)")
         msg = email.message_from_bytes(msg_data[0][1])
 
@@ -95,7 +99,7 @@ def fetch_recent_newsletters():
         newsletters.append({
             "sender": sender,
             "subject": subject,
-            "content": content[:5500]
+            "content": content[:5000]
         })
 
     mail.logout()
@@ -108,9 +112,9 @@ def generate_briefing(markets, newsletters):
 
     prompt = f"""
     Tu es un directeur exécutif en Banque d'Affaires (M&A / Private Equity) et ancien stratège Taux/FX.
-    Rédige le briefing matinal en français pour un profil senior (ex-trader FX/Taux, actuellement Country Manager E-commerce Allemagne, préparant un retour en fonds Growth/PE ou Corporate M&A).
+    Rédige le briefing complet en français pour un profil senior (ex-trader FX/Taux, Country Manager E-commerce Allemagne, préparant un retour en fonds Growth/PE ou Corporate M&A).
 
-    DONNÉES DE MARCHÉ :
+    DONNÉES DE MARCHÉ RÉELLES :
     {json.dumps(markets, ensure_ascii=False)}
 
     NEWSLETTERS REÇUES (libellé veille-finance) :
@@ -119,14 +123,52 @@ def generate_briefing(markets, newsletters):
     Génère un JSON strict respectant exactement ce schéma :
     {{
       "date": "{today_str}",
-      "audio_script": "Script oral fluide de 90 secondes en français résumant la macro/taux, les deals clés et les concepts du jour.",
-      "macro_takeaway": "Analyse de 3-4 phrases sur les mouvements de taux/indices et leur impact sur le coût de la dette LBO et les multiples.",
-      "top_2_picks": [
+      "market_analyses": {{
+        "US 10Y": "Micro-analyse en 2 phrases de la dynamique du 10 ans US et impact valorisation.",
+        "DAX": "Micro-analyse en 2 phrases du marché actions allemand.",
+        "S&P 500": "Micro-analyse en 2 phrases du S&P 500.",
+        "EuroStoxx 50": "Micro-analyse en 2 phrases de l'indice européen.",
+        "EUR/USD": "Micro-analyse en 2 phrases de la paire EUR/USD et différentiel de taux.",
+        "BTC": "Micro-analyse en 2 phrases de la liquidité crypto / corrélation macro."
+      }},
+      "yield_curve": {{
+        "maturities": ["3M", "2Y", "5Y", "10Y", "30Y"],
+        "us_rates": [4.30, 4.15, 4.18, 4.28, 4.48],
+        "de_rates": [2.75, 2.15, 2.22, 2.40, 2.62],
+        "commentary": "Analyse de 3 phrases sur la pente des courbes US et Allemagne (Bund) et le coût du financement LBO/High Yield en Europe."
+      }},
+      "daily": {{
+        "audio_script": "Script oral fluide de 90 secondes en français résumant les taux, les deals clés et les concepts du jour.",
+        "macro_takeaway": "Analyse de 3-4 phrases sur les mouvements de taux/indices et leur impact sur le coût de la dette LBO et les multiples.",
+        "top_2_picks": [
+          {{
+            "source": "Nom propre de la newsletter",
+            "headline": "Titre percutant de l'info retenue",
+            "region": "Europe | North_America | Asia | MENA",
+            "why_it_matters": "Impact concret en 2-3 phrases (multiples, structuration, e-commerce/retail, dette)."
+          }}
+        ]
+      }},
+      "weekly": {{
+        "audio_script": "Script oral hebdomadaire de 90 secondes synthétisant la tendance de fond de la semaine sur les taux et le M&A.",
+        "macro_takeaway": "Synthèse hebdomadaire des grandes rotations sectorielles, annonces banques centrales (Fed/BCE) et fenêtres d'émission.",
+        "top_2_picks": [
+          {{
+            "source": "Tendance Hebdo",
+            "headline": "Thème structurel de la semaine en PE / M&A",
+            "region": "Europe",
+            "why_it_matters": "Ce qu'il faut retenir pour la valorisation et les levées de fonds."
+          }}
+        ]
+      }},
+      "radar_deals": [
         {{
-          "source": "Nom propre de la newsletter",
-          "headline": "Titre percutant de l'info retenue",
+          "target": "Nom de la cible / société",
+          "acquirer": "Fonds ou acquéreur",
+          "deal_type": "PE | Growth | M&A",
           "region": "Europe | North_America | Asia | MENA",
-          "why_it_matters": "Impact concret en 2-3 phrases (multiples, structuration, e-commerce/retail, dette)."
+          "metric": "Montant ou multiple estimé (ex: 450M€ / ~11x EBITDA)",
+          "thesis": "Thèse d'investissement ou logique stratégique en 2 phrases."
         }}
       ],
       "all_newsletters_digest": [
@@ -152,6 +194,7 @@ def generate_briefing(markets, newsletters):
         }}
       }}
     }}
+    Note : Utilise les vrais taux US (3M, 5Y, 10Y, 30Y) fournis dans DONNÉES DE MARCHÉ pour remplir us_rates (et estime le 2Y US de manière cohérente ainsi que la courbe Bund de_rates selon les données/newsletters). Extrais 3 à 5 deals concrets mentionnés dans les newsletters (ou deals majeurs très récents si peu de newsletters) pour radar_deals.
     """
 
     models_to_try = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3-flash-preview"]
@@ -186,6 +229,9 @@ def generate_briefing(markets, newsletters):
         raise last_error
 
     data = json.loads(response.text)
+    analyses = data.get("market_analyses", {})
+    for m in markets:
+        m["analysis"] = analyses.get(m["label"], "Mouvement suivi en séance selon les anticipations de taux et la liquidité globale.")
     data["markets"] = markets
     return data
 
