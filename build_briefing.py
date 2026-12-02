@@ -239,8 +239,7 @@ def generate_briefing(markets, newsletters):
 
 def generate_audio_file(script_text, filename="briefing.wav", voice_name="Charon"):
     client = genai.Client(api_key=GEMINI_API_KEY)
-    models = ["gemini-3.8-flash", "gemini-2.5-flash-preview-tts"]
-    for model_name in models:
+    for model_name in ["gemini-3.8-flash", "gemini-3-flash-preview", "gemini-2.5-flash-preview-tts"]:
         try:
             response = client.models.generate_content(
                 model=model_name,
@@ -260,10 +259,19 @@ def generate_audio_file(script_text, filename="briefing.wav", voice_name="Charon
                 wf.setsampwidth(2)
                 wf.setframerate(24000)
                 wf.writeframes(audio_bytes)
-            print("briefing.wav generated.")
+            print(f"briefing.wav generated via {model_name}.")
             return
         except Exception as e:
-            print(f"Audio attempt failed on {model_name}: {e}")
+            print(f"Gemini audio failed on {model_name}: {e}")
+
+    try:
+        import asyncio
+        import edge_tts
+        asyncio.run(edge_tts.Communicate(script_text, "en-US-AndrewNeural").save(filename))
+        print("briefing.wav generated via neural fallback.")
+    except Exception as e:
+        print(f"Fallback audio failed: {e}")
+
 
 if __name__ == "__main__":
     markets_data = fetch_market_data()
