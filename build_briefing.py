@@ -73,12 +73,12 @@ def fetch_recent_newsletters():
         _, msg_data = mail.fetch(num, "(RFC822)")
         msg = email.message_from_bytes(msg_data[0][1])
 
-        raw_subj, enc = decode_header(msg.get("Subject", "Sans titre"))[0]
+        raw_subj, enc = decode_header(msg.get("Subject", "Untitled"))[0]
         if isinstance(raw_subj, bytes):
             subject = raw_subj.decode(enc or "utf-8", errors="ignore")
         else:
             subject = raw_subj
-        sender = msg.get("From", "Inconnu")
+        sender = msg.get("From", "Unknown")
 
         plain_body, html_body = "", ""
         if msg.is_multipart():
@@ -108,93 +108,94 @@ def fetch_recent_newsletters():
 
 def generate_briefing(markets, newsletters):
     client = genai.Client(api_key=GEMINI_API_KEY)
-    today_str = datetime.now().strftime("%d/%m/%Y")
+    today_str = datetime.now().strftime("%b %d, %Y")
 
     prompt = f"""
-    Tu es un directeur exécutif en Banque d'Affaires (M&A / Private Equity) et ancien stratège Taux/FX.
-    Rédige le briefing complet en français pour un profil senior (ex-trader FX/Taux, Country Manager E-commerce Allemagne, préparant un retour en fonds Growth/PE ou Corporate M&A).
+    You are an Executive Director in Investment Banking (M&A / Private Equity) and former Rates/FX strategist.
+    Write a sharp, institutional morning briefing in English for a senior profile (former FX/Rates trader, currently Country Manager E-commerce Germany, preparing a move into Growth/PE funds or Corporate M&A).
 
-    DONNÉES DE MARCHÉ RÉELLES :
+    REAL MARKET DATA:
     {json.dumps(markets, ensure_ascii=False)}
 
-    NEWSLETTERS REÇUES (libellé veille-finance) :
+    RECEIVED NEWSLETTERS (label veille-finance):
     {json.dumps(newsletters, ensure_ascii=False)}
 
-    Génère un JSON strict respectant exactement ce schéma :
+    Return a strict JSON object matching this exact schema:
     {{
       "date": "{today_str}",
       "market_analyses": {{
-        "US 10Y": "Micro-analyse en 2 phrases de la dynamique du 10 ans US et impact valorisation.",
-        "DAX": "Micro-analyse en 2 phrases du marché actions allemand.",
-        "S&P 500": "Micro-analyse en 2 phrases du S&P 500.",
-        "EuroStoxx 50": "Micro-analyse en 2 phrases de l'indice européen.",
-        "EUR/USD": "Micro-analyse en 2 phrases de la paire EUR/USD et différentiel de taux.",
-        "BTC": "Micro-analyse en 2 phrases de la liquidité crypto / corrélation macro."
+        "US 10Y": "2-sentence micro-analysis of US 10Y yield dynamics and valuation impact.",
+        "DAX": "2-sentence micro-analysis of German equities.",
+        "S&P 500": "2-sentence micro-analysis of S&P 500.",
+        "EuroStoxx 50": "2-sentence micro-analysis of European equities.",
+        "EUR/USD": "2-sentence micro-analysis of EUR/USD and rate differential.",
+        "BTC": "2-sentence micro-analysis of crypto liquidity / macro correlation."
       }},
       "yield_curve": {{
         "maturities": ["3M", "2Y", "5Y", "10Y", "30Y"],
         "us_rates": [4.30, 4.15, 4.18, 4.28, 4.48],
         "de_rates": [2.75, 2.15, 2.22, 2.40, 2.62],
-        "commentary": "Analyse de 3 phrases sur la pente des courbes US et Allemagne (Bund) et le coût du financement LBO/High Yield en Europe."
+        "commentary": "3-sentence analysis of US vs German Bund curve slope and LBO/High Yield financing cost."
       }},
       "daily": {{
-        "audio_script": "Script oral fluide de 90 secondes en français résumant les taux, les deals clés et les concepts du jour.",
-        "macro_takeaway": "Analyse de 3-4 phrases sur les mouvements de taux/indices et leur impact sur le coût de la dette LBO et les multiples.",
+        "audio_script": "Smooth 90-second spoken script in English summarizing rates, key deals and daily interview concepts.",
+        "macro_takeaway": "3-4 sentence analysis of rate/index moves and impact on LBO debt cost and multiples.",
         "top_2_picks": [
           {{
-            "source": "Nom propre de la newsletter",
-            "headline": "Titre percutant de l'info retenue",
+            "source": "Clean newsletter name",
+            "headline": "Punchy headline",
             "region": "Europe | North_America | Asia | MENA",
-            "why_it_matters": "Impact concret en 2-3 phrases (multiples, structuration, e-commerce/retail, dette)."
+            "why_it_matters": "Concrete 2-3 sentence impact (multiples, structuring, e-commerce/retail, debt)."
           }}
         ]
       }},
       "weekly": {{
-        "audio_script": "Script oral hebdomadaire de 90 secondes synthétisant la tendance de fond de la semaine sur les taux et le M&A.",
-        "macro_takeaway": "Synthèse hebdomadaire des grandes rotations sectorielles, annonces banques centrales (Fed/BCE) et fenêtres d'émission.",
+        "audio_script": "Smooth 90-second weekly spoken script summarizing underlying weekly trends in rates and M&A.",
+        "macro_takeaway": "Weekly synthesis of sector rotations, central bank signals (Fed/ECB) and issuance windows.",
         "top_2_picks": [
           {{
-            "source": "Tendance Hebdo",
-            "headline": "Thème structurel de la semaine en PE / M&A",
+            "source": "Weekly Theme",
+            "headline": "Structural theme of the week in PE / M&A",
             "region": "Europe",
-            "why_it_matters": "Ce qu'il faut retenir pour la valorisation et les levées de fonds."
+            "why_it_matters": "Key takeaways for valuations and fundraising."
           }}
         ]
       }},
       "radar_deals": [
         {{
-          "target": "Nom de la cible / société",
-          "acquirer": "Fonds ou acquéreur",
+          "target": "Target company",
+          "acquirer": "Fund or acquirer",
           "deal_type": "PE | Growth | M&A",
           "region": "Europe | North_America | Asia | MENA",
-          "metric": "Montant ou multiple estimé (ex: 450M€ / ~11x EBITDA)",
-          "thesis": "Thèse d'investissement ou logique stratégique en 2 phrases."
+          "metric": "Amount or estimated multiple (e.g., €450M / ~11x EBITDA)",
+          "thesis": "Investment thesis or strategic rationale in 2 sentences."
         }}
       ],
       "all_newsletters_digest": [
         {{
-          "source": "Expéditeur",
-          "subject": "Sujet du mail",
+          "source": "Sender",
+          "subject": "Email subject",
           "region": "Europe | North_America | Asia | MENA",
-          "mini_summary": "Résumé ultra-clair en 2 phrases maximum."
+          "mini_summary": "Ultra-clear summary in 2 sentences max."
         }}
       ],
       "interview_concepts": {{
         "market_finance": {{
-          "title": "Nom d'un concept pointu de finance de marché (taux, dérivés, crédit, FX, vol)",
-          "definition": "Définition limpide en 1 phrase prête à dire en entretien.",
-          "mechanics": "Explication technique concise (3-4 phrases) de son fonctionnement et de son utilité.",
-          "interview_trap": "Le piège ou la nuance que les candidats ratent souvent."
+          "title": "Sharp capital markets concept (rates, derivatives, credit, FX, vol)",
+          "definition": "Crisp 1-sentence interview-ready definition.",
+          "mechanics": "Concise technical explanation (3-4 sentences) of how it works and why it matters.",
+          "interview_trap": "Common pitfall or nuance candidates miss."
         }},
         "ma_pe": {{
-          "title": "Nom d'un concept clé M&A / Private Equity / LBO / Valorisation",
-          "definition": "Définition limpide en 1 phrase prête à dire en entretien.",
-          "mechanics": "Explication technique concise (3-4 phrases) de son impact sur un deal ou un modèle LBO.",
-          "interview_trap": "Le piège classique en entretien sur ce sujet."
+          "title": "Key M&A / Private Equity / LBO / Valuation concept",
+          "definition": "Crisp 1-sentence interview-ready definition.",
+          "mechanics": "Concise technical explanation (3-4 sentences) of its impact on a deal or LBO model.",
+          "interview_trap": "Classic interview trap on this topic."
         }}
       }}
     }}
-    Note : Utilise les vrais taux US (3M, 5Y, 10Y, 30Y) fournis dans DONNÉES DE MARCHÉ pour remplir us_rates (et estime le 2Y US de manière cohérente ainsi que la courbe Bund de_rates selon les données/newsletters). Extrais 3 à 5 deals concrets mentionnés dans les newsletters (ou deals majeurs très récents si peu de newsletters) pour radar_deals.
+
+    Notes: Use the real US rates (3M, 5Y, 10Y, 30Y) from REAL MARKET DATA to populate us_rates (and coherently estimate 2Y US and German Bund de_rates). Extract 3 to 5 concrete deals from the newsletters (or very recent major deals if few newsletters) for radar_deals.
     """
 
     models_to_try = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3-flash-preview"]
@@ -217,9 +218,9 @@ def generate_briefing(markets, newsletters):
                 break
             except Exception as e:
                 last_error = e
-                print(f"[{model_name}] Tentative {attempt}/{max_attempts} échouée : {e}")
+                print(f"[{model_name}] Attempt {attempt}/{max_attempts} failed: {e}")
                 if attempt < max_attempts:
-                    print("Nouvelle tentative dans 2 minutes...")
+                    print("Retrying in 2 minutes...")
                     time.sleep(120)
 
         if response is not None:
@@ -231,7 +232,7 @@ def generate_briefing(markets, newsletters):
     data = json.loads(response.text)
     analyses = data.get("market_analyses", {})
     for m in markets:
-        m["analysis"] = analyses.get(m["label"], "Mouvement suivi en séance selon les anticipations de taux et la liquidité globale.")
+        m["analysis"] = analyses.get(m["label"], "Tracked intraday on rates expectations and global liquidity flows.")
     data["markets"] = markets
     return data
 
@@ -242,4 +243,4 @@ if __name__ == "__main__":
     briefing = generate_briefing(markets_data, mails_data)
     with open("briefing.json", "w", encoding="utf-8") as f:
         json.dump(briefing, f, ensure_ascii=False, indent=2)
-    print("briefing.json généré.")
+    print("briefing.json generated.")
