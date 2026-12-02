@@ -294,4 +294,67 @@
       document.getElementById("sec-macro").style.display = prefs.markets ? "block" : "none";
       const allPicks = block.top_2_picks || [];
       const picks = allPicks.filter(p => !p.region || prefs.regions.includes(p.region));
-      document.getElementById("top-picks-list").innerHTML = (picks.length ? picks : allPicks).map(p => `<div class="bg-[#11151f] border border-amber-500/30 rounded-xl p-4 space-y-1.5"><div class="flex items-center justify-between"><span class="mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-semibold">${p.source}</span><span class="mono
+      document.getElementById("top-picks-list").innerHTML = (picks.length ? picks : allPicks).map(p => `<div class="bg-[#11151f] border border-amber-500/30 rounded-xl p-4 space-y-1.5"><div class="flex items-center justify-between"><span class="mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-semibold">${p.source}</span><span class="mono text-[10px] text-slate-500">${p.region || "Global"}</span></div><h3 class="font-semibold text-sm text-white">${p.headline}</h3><p class="text-xs text-slate-300 leading-relaxed">${p.why_it_matters}</p></div>`).join("");
+    }
+
+    function copyCasePrompt(title) {
+      navigator.clipboard.writeText(`Give me a short numerical case study on "${title}" and ask me an interview question to test my understanding.`);
+      alert("Prompt copied! Paste it into Gemini.");
+    }
+
+    function askAnalyst(e) {
+      e.preventDefault();
+      const q = document.getElementById("analyst-input").value.trim();
+      if (!q || !currentData) return;
+      const prefs = getPrefs();
+      const mktStr = (currentData.markets || []).slice(0, 5).map(m => `${m.label}: ${m.price} (${m.change_pct}%)`).join(", ");
+      navigator.clipboard.writeText(`Market context on ${currentData.date} (${mktStr}). Thesis: ${prefs.thesis}. Question: ${q}`);
+      document.getElementById("analyst-input").value = "";
+      alert("Prompt copied! Paste it into Gemini.");
+    }
+
+    function renderAll() {
+      const prefs = getPrefs();
+      document.getElementById("pref-markets").checked = prefs.markets;
+      document.getElementById("pref-mape").checked = prefs.mape;
+      document.getElementById("pref-thesis").value = prefs.thesis || "";
+      document.querySelectorAll(".reg-cb").forEach(cb => cb.checked = prefs.regions.includes(cb.value));
+      document.getElementById("briefing-date").textContent = currentData.date || "Ready";
+
+      document.getElementById("markets-strip").innerHTML = (currentData.markets || []).map((m, idx) => {
+        const up = m.change_pct >= 0;
+        return `<button onclick="openAssetModal(${idx})" class="text-left shrink-0 bg-[#131824] hover:border-amber-500/50 border border-slate-800 rounded-lg px-3 py-2 min-w-[105px] transition"><div class="mono text-[10px] text-slate-400 flex justify-between"><span>${m.label}</span><span>↗</span></div><div class="mono text-sm font-bold text-white mt-0.5">${m.price}</div><div class="mono text-[11px] ${up ? "text-emerald-400" : "text-rose-400"}">${up ? "+" : ""}${m.change_pct}%</div></button>`;
+      }).join("");
+
+      renderBriefingSection();
+      renderYieldCurve();
+      renderDealsSection();
+
+      let cardsHtml = "";
+      if (prefs.markets && currentData.interview_concepts?.market_finance) cardsHtml += renderConceptCard("CAPITAL MARKETS", currentData.interview_concepts.market_finance);
+      if (prefs.mape && currentData.interview_concepts?.ma_pe) cardsHtml += renderConceptCard("M&A / PRIVATE EQUITY", currentData.interview_concepts.ma_pe);
+      document.getElementById("interview-cards").innerHTML = cardsHtml;
+
+      const allDigest = currentData.all_newsletters_digest || [];
+      const digest = allDigest.filter(d => !d.region || prefs.regions.includes(d.region));
+      document.getElementById("digest-list").innerHTML = (digest.length ? digest : allDigest).map(d => `<div class="p-3.5 space-y-1"><div class="flex justify-between items-center gap-2"><span class="mono text-[11px] font-semibold text-amber-400 truncate">${d.source}</span><span class="mono text-[10px] text-slate-500 shrink-0">${d.region || ""}</span></div><div class="text-xs font-medium text-slate-200">${d.subject}</div><p class="text-xs text-slate-400 leading-relaxed">${d.mini_summary}</p></div>`).join("");
+    }
+
+    function renderConceptCard(tag, c) {
+      return `<div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-2.5"><div class="flex items-center justify-between"><span class="mono text-[10px] text-sky-400 font-semibold">${tag}</span><button onclick="copyCasePrompt('${(c.title || "").replace(/'/g, "\\'")}')" class="mono text-[10px] bg-slate-800 hover:bg-slate-700 text-amber-400 px-2.5 py-1 rounded">Case study ↗</button></div><h3 class="font-bold text-sm text-white">${c.title}</h3><p class="text-xs text-slate-200"><strong class="text-slate-400">Definition:</strong> ${c.definition}</p><p class="text-xs text-slate-300 leading-relaxed"><strong class="text-slate-400">Mechanics:</strong> ${c.mechanics}</p><div class="bg-rose-950/30 border border-rose-900/50 rounded-lg p-2.5 text-xs text-rose-200"><strong>Interview trap:</strong> ${c.interview_trap}</div></div>`;
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("./briefing.json?t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        currentData = await res.json();
+        renderAll();
+      } catch (err) {
+        document.getElementById("briefing-date").textContent = "Read error: " + err.message;
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
