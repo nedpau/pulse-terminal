@@ -237,6 +237,33 @@ def generate_briefing(markets, newsletters):
     data["markets"] = markets
     return data
 
+def generate_audio_file(script_text, filename="briefing.wav", voice_name="Charon"):
+    client = genai.Client(api_key=GEMINI_API_KEY)
+    models = ["gemini-3.8-flash", "gemini-2.5-flash-preview-tts"]
+    for model_name in models:
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=f"Read this financial morning briefing naturally like a Bloomberg anchor:\n\n{script_text}",
+                config=types.GenerateContentConfig(
+                    response_modalities=["AUDIO"],
+                    speech_config=types.SpeechConfig(
+                        voice_config=types.VoiceConfig(
+                            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voice_name)
+                        )
+                    )
+                )
+            )
+            audio_bytes = response.candidates[0].content.parts[0].inline_data.data
+            with wave.open(filename, "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(24000)
+                wf.writeframes(audio_bytes)
+            print("briefing.wav generated.")
+            return
+        except Exception as e:
+            print(f"Audio attempt failed on {model_name}: {e}")
 
 if __name__ == "__main__":
     markets_data = fetch_market_data()
@@ -245,3 +272,8 @@ if __name__ == "__main__":
     with open("briefing.json", "w", encoding="utf-8") as f:
         json.dump(briefing, f, ensure_ascii=False, indent=2)
     print("briefing.json generated.")
+
+    audio_text = briefing.get("daily", {}).get("audio_script", "")
+    if audio_text:
+        generate_audio_file(audio_text, voice_name="Charon")
+        
