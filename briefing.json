@@ -1,12 +1,12 @@
 {
-  "date": "Dec 10, 2026",
+  "date": "Dec 11, 2026",
   "market_analyses": {
-    "US 10Y": "The US 10Y yield dropped 1.2% to 4.94%, reflecting lingering duration demand ahead of crucial macro prints. This minor easing offers slight relief to long-duration growth valuations and leveraged buyout debt structures.",
-    "DAX": "The DAX outperformed, rising 0.84% to 25,975.26 as European risk sentiment stabilized. German industrials and exporters continue to absorb high domestic wage pressures while benefiting from resilient global demand.",
-    "S&P 500": "The S&P 500 hovered flat at 7,258.07, indicating broad market consolidation ahead of the Fed's rate decision. Investors are weighing stretched tech multiples against a shifting macroeconomic and interest rate landscape.",
-    "EuroStoxx 50": "EuroStoxx 50 gained 0.59% to 6,210.30, supported by broad sectoral participation across European blue chips. Regional equities show strong underlying resilience despite structural headwinds in domestic manufacturing.",
-    "EUR/USD": "EUR/USD ticked up 0.18% to 1.0886, supported by a mild narrowing in transatlantic rate differentials. The currency pair remains range-bound as markets await definitive central bank policy signals from both Frankfurt and Washington.",
-    "BTC": "Bitcoin surged 2.91% to $48,672.50, reclaiming key technical levels amid shifting speculative liquidity flows. The crypto complex continues to decouple from traditional equities during periods of specific digital asset adoption."
+    "US 10Y": "US 10Y yields consolidated at 4.93%, printing down 2 bps on the session but hovering near cycle highs. Structural supply digestion and sticky term premia continue to enforce elevated hurdle rates across global DCF and LBO models.",
+    "DAX": "The DAX retreated 1.43% to 25,605, tracking broader European industrial de-risking amidst trade drag and domestic economic inertia. For German operators, margin compression and elevated energy/input costs reinforce the necessity of operational EBITDA defense over multiple expansion.",
+    "S&P 500": "The S&P 500 suffered a sharp 2.91% drawdown to 7,046 as a 26.5% spike in the VIX to 26.23 triggered algorithmic liquidations in high-beta tech. This multiple rerating underscores heightened sensitivity to discount rates, dampening immediate IPO and high-multiple exit windows.",
+    "EuroStoxx 50": "EuroStoxx 50 fell 1.44% to 6,120, caught between persistent transatlantic rate differentials and cyclicals selling off. Large-cap corporate M&A dialogue remains anchored around defensive carve-outs and accretive bolt-ons rather than transformational equity checks.",
+    "EUR/USD": "EUR/USD breached lower to 1.0778, down 1.05% on the day, driven by widening US-German real rate spreads and broad dollar safe-haven bids. A weakening euro increases imported COGS inflation for DACH e-commerce platforms while marginally supporting export-driven valuations.",
+    "BTC": "Bitcoin plunged 7.62% to $46,578, acting once again as a high-beta canary for marginal system liquidity during acute risk-off episodes. The correlation with duration sell-offs highlights that crypto assets remain tightly tethered to dollar liquidity rather than operating as independent macro hedges."
   },
   "yield_curve": {
     "maturities": [
@@ -20,300 +20,345 @@
       4.24,
       4.55,
       4.78,
-      4.94,
-      5.31
+      4.93,
+      5.3
     ],
     "de_rates": [
-      2.65,
-      2.3,
-      2.22,
-      2.4,
-      2.65
+      3.1,
+      2.25,
+      2.32,
+      2.48,
+      2.72
     ],
-    "commentary": "The US yield curve remains inverted at the short end while bearing steepening pressures at the long end, keeping base rates elevated for corporate borrowers. In contrast, the German Bund curve slopes more smoothly upward, providing a slightly more favorable cost of debt for Eurozone LBOs. Private equity sponsors must continue navigating higher base rates by structuring transactions with larger equity checks and tighter leverage multiples."
+    "commentary": "The US curve maintains an acute bear-steepening bias at the long end with 30Y yields printing at 5.30%, while German Bunds remain heavily anchored by ECB terminal rate realities. The transatlantic 10Y spread near 245 bps keeps EUR-denominated high yield issuance relatively competitive versus US institutional Term Loan B. However, sustained 8-9% all-in debt costs in Europe continue to constrain maximum LBO leverage turns to 4.0x-4.5x EBITDA for core assets."
   },
   "daily": {
-    "audio_script": "Good morning. Today on the desk, US 10Y yields ease back to 4.94% while European equities press higher, led by the DAX up near 25,975. In private markets, Bullhound Capital closes a massive €320 million fund shifting heavily into deeptech, while Dawn Capital reportedly scraps its next fundraising vehicle, highlighting a polarized VC landscape. Prepare your LBO models for persistent higher-for-longer base rates as we head into the Fed meeting.",
-    "macro_takeaway": "With the US 10Y hovering just below 5% and the Fed meeting in focus, debt financing costs for private equity LBOs remain structurally elevated compared to the zero-rate era. Sponsors are forced to underwrite transactions using lower leverage multiples and higher cash flow conversion requirements. Consequently, valuation arbitrage and operational value creation are driving deal activity rather than financial engineering.",
+    "audio_script": "Good morning. Real-rate pressure collided with macro risk aversion yesterday: the S&P tumbled nearly 3%, while the VIX rocketed 26% to cross 26. The US 10-year sits stubborn at 4.93%, cementing an environment where valuation multiples cannot rely on multiple expansion. Across private capital, a sharp bifurcation is unfolding: Dawn Capital shelved its flagship fund, while Bullhound successfully closed 320 million euros for deeptech, pivoting aggressively away from generic SaaS toward hardware-enabled IP. In our interview segment, we unpack the Mechanics of Floating Rate Swaps and Fixed-Charge Coverage Covenants. For any senior operator moving into private equity or corporate development, mastering the bridge between higher base rates and pro-forma debt sizing is non-negotiable.",
+    "macro_takeaway": "The surge in benchmark volatility alongside 10Y Treasury yields locked near 5.0% imposes a hard ceiling on private equity exit valuations. Senior direct lenders and syndicated desks are widening spreads, pushing all-in capital costs to levels that demand conservative 40-50% equity checks in European buyouts. Consequently, sponsor underwriting has shifted entirely from financial engineering to operational value creation and procurement synergies.",
     "top_2_picks": [
       {
         "source": "Sifted Daily",
-        "headline": "Bullhound Capital Closes €320M Fund VII with Deeptech Pivot",
+        "headline": "Bullhound closes €320m Fund VII targeting deeptech as Dawn Capital abandons new vehicle",
         "region": "Europe",
-        "why_it_matters": "Demonstrates a successful structural pivot away from traditional B2B software towards STEM-heavy deeptech, securing backing from the British Business Bank. Shows how growth-stage funds must adapt their talent and thesis to secure institutional LPs in a tight market."
+        "why_it_matters": "Illustrates the sharp bifurcation in European private capital: generalist enterprise SaaS fundraising is stalling, forcing sponsors to pivot toward capital-intensive deeptech and hardware defensibility. For German platforms and corporate M&A, non-synergistic pure-play software assets face steep multiple discounts."
       },
       {
-        "source": "The Daily Degen",
-        "headline": "Mantle Ecosystem Scales RWA Tokenization Past 1,555 Assets",
-        "region": "Asia",
-        "why_it_matters": "Highlights the rapid institutionalization of real-world asset tokenization, providing permissionless access to global capital markets. Relevant for fintech operators and growth investors monitoring the blurring lines between traditional capital markets and decentralized infrastructure."
+        "source": "Fintech by Sifted",
+        "headline": "Storonsky’s QuantumLight targets $1bn growth fund while Revolut battles compliance scrutiny",
+        "region": "Europe",
+        "why_it_matters": "Growth-stage tech execution is increasingly dependent on algorithmic capital deployment and institutional governance. As AML and operational compliance become primary regulatory deal-breakers, corporate M&A teams must conduct stringent due diligence on unit economics and compliance debt before signing."
       }
     ]
   },
   "weekly": {
-    "audio_script": "This week's overarching theme is the stark bifurcation in European venture capital and growth equity. While veteran firms like Bullhound successfully close record funds by pivoting to deeptech and hiring PhDs, others like Dawn Capital are abandoning new fundraises. Simultaneously, advanced materials and AI automation startups are commanding massive valuation premiums, forcing PE and M&A practitioners to deeply upgrade their technical due diligence capabilities.",
-    "macro_takeaway": "The weekly macro backdrop is dominated by the tension between sticky inflation expectations and high-yielding fixed income instruments offering stiff competition to private equity fundraising. Central banks are keeping markets on edge, resulting in selective capital deployment where only specialized, thesis-driven managers can successfully close funds.",
+    "audio_script": "Welcome to your weekly strategy rundown. Over the past five trading sessions, we have seen long-dated sovereign yields re-anchor higher, with the US 30-year testing 5.30% and European curves gradually steepening. The macro message is unambiguous: higher-for-longer capital costs are here to stay, choking off cheap leverage. In M&A, the dominant structural narrative is the polarization of sponsor fundraising. While traditional growth vehicles face elongated LP allocation cycles, specialized platforms targeting advanced materials, AI infrastructure, and sovereign tech are securing large anchor tickets from institutions like the British Business Bank. To stand out in senior buy-side interviews, connect these macro rate realities directly to operational restructuring and working capital optimization in core markets like Germany.",
+    "macro_takeaway": "Weekly central bank signals confirm that structural inflation dynamics and fiscal debt issuance will keep sovereign term premia elevated through 2027. This limits high-yield refinancing windows, compelling PE sponsors to rely on synthetic liquidity tools such as LPAC-approved secondary continuation vehicles, NAV loans, and structured earnouts to bridge wide bid-ask spreads.",
     "top_2_picks": [
       {
-        "source": "Sifted Weekly",
-        "headline": "Advanced Materials Startups Double Funding to Over €4B in Europe",
+        "source": "PitchBook & Sifted Synthesis",
+        "headline": "LPAC activism rises as GP fund-raising cycles polarize",
         "region": "Europe",
-        "why_it_matters": "Capital is aggressively rotating away from software hype into hard tech, synthetic materials, and chipmaking infrastructure. This structural shift requires corporate M&A teams to master technical IP evaluation rather than traditional SaaS metrics."
+        "why_it_matters": "LPs are exerting unprecedented control via Limited Partner Advisory Committees regarding valuation methodologies, continuation funds, and fee structures. Funds lacking clear DPI realizations are unable to return to market, directly benefiting deep-pocketed corporate buyers ready to carve out orphan portfolio assets."
       },
       {
-        "source": "Bloomberg Money Stuff",
-        "headline": "SEC Focuses on Microcap IPO Pump-and-Dumps and Gatekeeper Liability",
-        "region": "North_America",
-        "why_it_matters": "Regulatory scrutiny on underwriting standards and exchange listings highlights the tightening compliance environment for cross-border public listings. Impacts valuation expectations and regulatory risk assessments for small-cap equity issuance."
+        "source": "Materials & Hardware Briefing",
+        "headline": "Advanced materials and industrial neolabs double funding to €4.1bn",
+        "region": "Europe",
+        "why_it_matters": "European industrial capital is rotating heavily into physical IP—such as thin-film crystals, chip-scale manufacturing, and green cement. DACH industrial corporates and German Mittelstand consolidators will increasingly target these deeptech ventures for strategic M&A integration to defend domestic manufacturing moats."
       }
     ]
   },
   "radar_deals": [
     {
+      "target": "Mimic",
+      "acquirer": "Black Forest Labs",
+      "deal_type": "M&A",
+      "region": "Europe",
+      "metric": "Undisclosed (~€40M est. tech tuck-in)",
+      "thesis": "Strategic acqui-hire and intellectual property integration to accelerate proprietary generative vision models. Enhances technical moat and compute efficiency against US hyperscaler dominance."
+    },
+    {
       "target": "Arondite",
-      "acquirer": "HV Capital",
+      "acquirer": "HV Capital (lead)",
       "deal_type": "Growth",
       "region": "Europe",
-      "metric": "$30M",
-      "thesis": "Defence tech startup Arondite secured major UK contracts and a $30M funding round led by HV Capital. The deal underscores the surging institutional appetite for dual-use defence and security technologies in Europe."
+      "metric": "$30M Series A",
+      "thesis": "Expansion of dual-use and defense software following multi-year UK government procurement contracts. Capitalizes on structural sovereign defense spending tailwinds across NATO member states."
     },
     {
       "target": "White Circle",
-      "acquirer": "Undisclosed Growth Fund",
+      "acquirer": "Undisclosed Growth Syndicate",
       "deal_type": "Growth",
       "region": "Europe",
-      "metric": "$60M / $500M Valuation",
-      "thesis": "AI safety startup White Circle raised $60M at a $500M valuation, reflecting massive investor appetite for enterprise AI governance infrastructure. Validates premium pricing for foundational trust and safety layers in corporate AI stacks."
+      "metric": "$60M at $500M post-money valuation",
+      "thesis": "Monetization of AI safety, compliance, and governance frameworks for enterprise-grade LLM deployments. Directly addresses enterprise reluctance to deploy autonomous agents without verified security guardrails."
     },
     {
-      "target": "Lexroom",
-      "acquirer": "Venture Capital Consortium",
+      "target": "Callosum",
+      "acquirer": "Atomico / Plural / UK Sovereign AI Fund",
       "deal_type": "Growth",
       "region": "Europe",
-      "metric": "Unclosed Growth Round (~1,916% YoY Growth)",
-      "thesis": "Featured prominently in Sifted's Future 50, Milan-based legal AI drafting tool Lexroom exemplifies hyper-growth in workflow automation. Highlights how B2B software is rapidly pivoting toward verticalized AI agents that replace traditional billable hours."
+      "metric": "$100M Seed / Early Growth",
+      "thesis": "Infrastructure optimization platform dynamically mapping AI workloads across diverse hardware and compute architectures. Strategic collaboration with neolabs like Inherent validates commercial traction in deeptech ecosystems."
     }
   ],
   "all_newsletters_digest": [
     {
-      "source": "PitchBook News",
-      "subject": "VCs / 🏛️ / LPACs",
-      "region": "Global",
-      "mini_summary": "LPACs are being asked to shoulder heavier governance burdens as private market liquidity remains constrained. General partners are leaning on existing limited partners for creative portfolio restructuring solutions."
-    },
-    {
-      "source": "Matt Levine at Bloomberg Opinion",
-      "subject": "Money Stuff: The Stock Market Is Open Late Now",
-      "region": "North_America",
-      "mini_summary": "Examining the structural evolution of market hours and the traditional division between news time and trading time. Explores how extended trading windows impact fundamental price discovery and the overnight anomaly."
-    },
-    {
-      "source": "The Daily Degen",
-      "subject": "The Daily Degen - December 7th, 2026",
-      "region": "Global",
-      "mini_summary": "A comprehensive look at tokenized real-world assets scaling past 1,500 assets and upcoming macro rate decisions. Details crypto market structure developments alongside rising concerns over quantum computing threats."
-    },
-    {
       "source": "Sifted Daily",
       "subject": "Revolut denies pushing out staff",
+      "content": "Revolut pushed back against allegations of dismissing compliance personnel raising AML flags, while Sifted's Future 50 highlighted rapid top-line growth in European enterprise AI workflow startups.",
       "region": "Europe",
-      "mini_summary": "Sifted released its Future 50 ranking, highlighting Milan and Edinburgh legal AI startups leading revenue growth. Revolut publicly denied allegations regarding staff departures tied to money laundering compliance concerns."
+      "mini_summary": "Revolut rejects claims of firing compliance staff over AML alerts, while Sifted Future 50 highlights high-growth AI workflow automation startups."
+    },
+    {
+      "source": "Capital Pool (PitchBook)",
+      "subject": "LPACs are being asked to do more",
+      "region": "North_America",
+      "mini_summary": "Institutional LPs demand broader oversight via LPACs to audit conflict-heavy continuation vehicles, NAV lending, and asset valuations amid sluggish distributions."
     },
     {
       "source": "Fintech by Sifted",
-      "subject": "Revolut denies staff pushout",
+      "subject": "Revolut denies pushing staff out",
       "region": "Europe",
-      "mini_summary": "Dawn Capital reportedly scrapped plans for its next flagship fund, signaling severe fundraising headwinds in UK tech. Meanwhile, Nigerian fintech giants offer structural operational lessons for European SME banking and checkout infrastructure."
+      "mini_summary": "Covers Dawn Capital abandoning its latest B2B software vehicle alongside structural cross-border payments lessons observed across emerging fintech corridors."
     },
     {
-      "source": "Sifted Daily",
-      "subject": "New materials startups to watch",
+      "source": "PitchBook News",
+      "subject": "Our 2027 PE outlook",
+      "region": "North_America",
+      "mini_summary": "Projects prolonged liquidity gridlock in mid-market PE, forcing GPs to pivot aggressively toward platform buy-and-build consolidation and margin expansion."
+    },
+    {
+      "source": "The Europe Pitch",
+      "subject": "🌔Wealth",
       "region": "Europe",
-      "mini_summary": "Advanced materials startups in Europe doubled funding to €4.1B this year, replacing software as the new investor darling. Startups are focusing on ultrapure water for chips, thin-film lithium niobate, and low-carbon cement."
+      "mini_summary": "Analyzes private wealth democratization and feeder-fund penetration into private equity as institutional LP commitments soften."
     },
     {
       "source": "Matt Levine at Bloomberg Opinion",
       "subject": "Money Stuff: Gatekeeping the Pump-and-Dumps",
       "region": "North_America",
-      "mini_summary": "Analyzing SEC actions against Nasdaq for failing to screen microcap foreign IPO pump-and-dumps. Examines the historical role of underwriters as gatekeepers to public capital markets."
+      "mini_summary": "Examines the systemic breakdown of public market gatekeeping after the SEC penalized Nasdaq for permitting fraudulent low-float Asian microcap listings."
+    },
+    {
+      "source": "Sifted Daily",
+      "subject": "New materials startups to watch",
+      "region": "Europe",
+      "mini_summary": "European advanced materials funding more than doubled to €4.1bn this year, tracking high VC demand for semiconductor components, photonics, and industrial decarbonization."
+    },
+    {
+      "source": "PitchBook News",
+      "subject": "The Berkshire blueprint",
+      "region": "North_America",
+      "mini_summary": "Assesses permanent capital holding company structures as superior vehicles compared to traditional 10-year blind-pool PE funds in a volatile rate regime."
+    },
+    {
+      "source": "The Europe Pitch",
+      "subject": "⚖️",
+      "region": "Europe",
+      "mini_summary": "Covers regulatory tensions and cross-border antitrust scrutiny challenging European industrial consolidation and private equity roll-up plays."
     },
     {
       "source": "Matt Levine at Bloomberg Opinion",
       "subject": "Money Stuff: What If the Stocks Are Fake?",
       "region": "North_America",
-      "mini_summary": "Breaking down retail broker business models that profit from customer trading addiction, leverage, and liquidations. Contrasts legitimate brokerage execution with fraudulent operations where customer funds are directly misappropriated."
+      "mini_summary": "Breaks down retail speculative brokerage dynamics, offshore bucket shops, and the balance-sheet reality of internalizing client trading flow."
     },
     {
       "source": "Sifted Daily",
       "subject": "Where Bullhound plans to deploy its new fund",
       "region": "Europe",
-      "mini_summary": "Bullhound Capital successfully closed €320M for its seventh fund with a heavy strategic pivot toward deeptech and STEM talent. Dawn Capital's cancelled fundraise contrasts sharply with Bullhound's institutional fundraising success."
+      "mini_summary": "Bullhound closes €320m for Fund VII, shifting capital deployment toward deeptech and PhD-led ventures backed by the British Business Bank."
+    },
+    {
+      "source": "PitchBook News",
+      "subject": "PE raises the roof",
+      "region": "North_America",
+      "mini_summary": "Highlights mega-cap infrastructure and private credit funds capturing an outsized share of global commitments at the expense of traditional mid-market buyouts."
+    },
+    {
+      "source": "The Europe Pitch",
+      "subject": "💶 Bullhound's €320M,",
+      "region": "Europe",
+      "mini_summary": "Focuses on Bullhound's successful fundraising milestone, illustrating a decisive capital migration away from generalist B2B SaaS toward hardware and deeptech IP."
+    },
+    {
+      "source": "Matt Levine at Bloomberg Opinion",
+      "subject": "Money Stuff: You Can Text About Work Now",
+      "region": "North_America",
+      "mini_summary": "Details regulatory settlements concerning unmonitored communication channels and the historical enforcement of SEC broker-dealer recordkeeping rules."
+    },
+    {
+      "source": "Sifted Daily",
+      "subject": "Storonsky’s QuantumLight targets $1bn fund",
+      "region": "Europe",
+      "mini_summary": "Nik Storonsky's QuantumLight targets a $1bn algorithmic growth fund, while Inherent initiates the neolab commercialization phase via a Callosum partnership."
     }
   ],
   "interview_concepts": {
     "market_finance": {
-      "title": "Convexity in Fixed Income",
-      "definition": "Convexity is a measure of the curvature in the relationship between bond prices and bond yields, showing how the duration of a bond changes as interest rates fluctuate.",
-      "mechanics": "Because the price-yield relationship is a curve rather than a straight line, duration alone is insufficient for predicting price changes during large interest rate shifts. Positive convexity means bond prices increase at an accelerating rate when yields fall and decrease at a decelerating rate when yields rise. Investors and trading desks value high-convexity assets (like callable bonds or mortgage-backed securities) because they outperform traditional duration-matched bonds during volatile market shocks.",
-      "interview_trap": "Candidates often forget that while higher convexity is generally desirable, it usually comes at the cost of a lower initial yield (e.g., buying an option-free bond vs. a callable bond)."
+      "title": "Floating-to-Fixed Interest Rate Swaps (SOFR / Euribor) & Debt Structuring",
+      "definition": "An OTC derivative agreement where a corporate borrower exchanges floating reference benchmark obligations for a predetermined fixed rate over a specified tenor.",
+      "mechanics": "In sponsor-backed LBOs, syndicates rarely provide 100% fixed debt due to illiquid bond markets; instead, they issue floating Term Loan B facilities benchmarked to 3-month Euribor or Term SOFR plus a margin (e.g., E+425 bps). Credit agreements routinely mandate hedging at least 50% to 75% of drawn debt via interest rate swaps or interest rate caps for a 2-to-3-year window. This locks in the borrower's debt service cost, isolating EBITDA from benchmark spikes and satisfying lender-mandated Fixed-Charge Coverage Ratios (FCCR). Mark-to-market valuations on out-of-the-money swap liabilities can also severely impair enterprise value adjustments at transaction exit.",
+      "interview_trap": "Confusing an interest rate cap with a vanilla swap: caps require an upfront cash premium but preserve downside benefit if rates collapse, whereas vanilla swaps require no upfront premium but legally obligate the company to pay fixed if central banks aggressively slash rates."
     },
     "ma_pe": {
-      "title": "Leveraged Buyout (LBO) Value Creation Levers",
-      "definition": "The core operational and financial drivers that generate equity value and high internal rates of return (IRR) for a private equity sponsor over a typical 5-to-7-year holding period.",
-      "mechanics": "Value creation in an LBO traditionally rests on three main pillars: (1) EBITDA growth through organic expansion or strategic add-on acquisitions, (2) multiple expansion by buying at a low EV/EBITDA multiple and exiting at a higher one, and (3) debt paydown and cash generation, which shifts enterprise value from debt holders to equity holders. In a high-interest-rate environment where multiple expansion is restricted, sponsors must rely almost entirely on operational improvements and aggressive cash conversion.",
-      "interview_trap": "Assuming multiple expansion is a reliable and repeatable value creation lever; sophisticated PE interviewers will grill you on how you generate returns in a flat or compressing valuation multiple environment."
+      "title": "Fixed-Charge Coverage Ratio (FCCR) vs. Debt Sizing in Buyouts",
+      "definition": "A financial maintenance covenant measuring an operating company's capacity to cover all ongoing fixed financing charges, calculated as (EBITDA - CapEx - Cash Taxes) / (Debt Service + Cash Interest).",
+      "mechanics": "In high-rate environments with US 10Ys near 4.93% and Euribor elevated, debt sizing in LBOs has shifted from pure leverage turns (Total Debt / EBITDA) to cash-flow coverage constraints governed by FCCR. Even if a target company theoretically commands a 5.0x leverage multiple, an FCCR test set at a minimum 1.25x will drastically compress maximum borrowing capacity if the business requires heavy maintenance CapEx or working capital investments. In an LBO model, every 100 bps increase in the floating debt coupon directly inflates the cash interest denominator, forcing sponsors to plug the valuation gap with additional sponsor equity, seller notes, or earnouts.",
+      "interview_trap": "Forgetting to deduct maintenance CapEx and cash taxes from the EBITDA numerator, or confusing FCCR with the simple Interest Coverage Ratio (EBITDA / Cash Interest), which dangerously overlooks compulsory principal amortization schedules."
     }
   },
   "markets": [
     {
       "label": "US 10Y",
-      "price": 4.94,
-      "change_pct": -1.2,
+      "price": 4.93,
+      "change_pct": -0.2,
       "history_7d": [
-        5.05,
         5.08,
         5.08,
         5.02,
         5.0,
         5.0,
-        4.94
+        4.94,
+        4.93
       ],
-      "analysis": "The US 10Y yield dropped 1.2% to 4.94%, reflecting lingering duration demand ahead of crucial macro prints. This minor easing offers slight relief to long-duration growth valuations and leveraged buyout debt structures."
+      "analysis": "US 10Y yields consolidated at 4.93%, printing down 2 bps on the session but hovering near cycle highs. Structural supply digestion and sticky term premia continue to enforce elevated hurdle rates across global DCF and LBO models."
     },
     {
       "label": "US 5Y",
       "price": 4.78,
-      "change_pct": -1.44,
+      "change_pct": 0.0,
       "history_7d": [
-        4.89,
         4.92,
         4.92,
         4.86,
         4.84,
         4.85,
+        4.78,
         4.78
       ],
       "analysis": "Tracked intraday on rates expectations and global liquidity flows."
     },
     {
       "label": "US 30Y",
-      "price": 5.31,
-      "change_pct": -1.12,
+      "price": 5.3,
+      "change_pct": -0.19,
       "history_7d": [
-        5.41,
         5.43,
         5.42,
         5.38,
         5.37,
         5.37,
-        5.31
+        5.31,
+        5.3
       ],
       "analysis": "Tracked intraday on rates expectations and global liquidity flows."
     },
     {
       "label": "US 3M",
       "price": 4.24,
-      "change_pct": -0.24,
+      "change_pct": 0.0,
       "history_7d": [
-        4.21,
         4.22,
         4.21,
         4.22,
         4.23,
         4.25,
+        4.24,
         4.24
       ],
       "analysis": "Tracked intraday on rates expectations and global liquidity flows."
     },
     {
       "label": "S&P 500",
-      "price": 7258.07,
-      "change_pct": 0.01,
+      "price": 7046.57,
+      "change_pct": -2.91,
       "history_7d": [
-        7404.2,
         7401.26,
         7405.98,
         7297.07,
         7222.54,
         7257.08,
-        7258.07
+        7258.07,
+        7046.57
       ],
-      "analysis": "The S&P 500 hovered flat at 7,258.07, indicating broad market consolidation ahead of the Fed's rate decision. Investors are weighing stretched tech multiples against a shifting macroeconomic and interest rate landscape."
+      "analysis": "The S&P 500 suffered a sharp 2.91% drawdown to 7,046 as a 26.5% spike in the VIX to 26.23 triggered algorithmic liquidations in high-beta tech. This multiple rerating underscores heightened sensitivity to discount rates, dampening immediate IPO and high-multiple exit windows."
     },
     {
       "label": "EuroStoxx 50",
-      "price": 6210.3,
-      "change_pct": 0.59,
+      "price": 6120.96,
+      "change_pct": -1.44,
       "history_7d": [
-        6137.36,
         6210.59,
         6221.01,
         6201.54,
         6188.39,
         6173.87,
-        6210.3
+        6210.3,
+        6120.96
       ],
-      "analysis": "EuroStoxx 50 gained 0.59% to 6,210.30, supported by broad sectoral participation across European blue chips. Regional equities show strong underlying resilience despite structural headwinds in domestic manufacturing."
+      "analysis": "EuroStoxx 50 fell 1.44% to 6,120, caught between persistent transatlantic rate differentials and cyclicals selling off. Large-cap corporate M&A dialogue remains anchored around defensive carve-outs and accretive bolt-ons rather than transformational equity checks."
     },
     {
       "label": "DAX",
-      "price": 25975.26,
-      "change_pct": 0.84,
+      "price": 25605.05,
+      "change_pct": -1.43,
       "history_7d": [
-        25558.8,
         25801.24,
         25812.68,
         25917.05,
         25799.36,
         25758.99,
-        25975.26
+        25975.26,
+        25605.05
       ],
-      "analysis": "The DAX outperformed, rising 0.84% to 25,975.26 as European risk sentiment stabilized. German industrials and exporters continue to absorb high domestic wage pressures while benefiting from resilient global demand."
+      "analysis": "The DAX retreated 1.43% to 25,605, tracking broader European industrial de-risking amidst trade drag and domestic economic inertia. For German operators, margin compression and elevated energy/input costs reinforce the necessity of operational EBITDA defense over multiple expansion."
     },
     {
       "label": "VIX",
-      "price": 20.73,
-      "change_pct": -5.04,
+      "price": 26.23,
+      "change_pct": 26.53,
       "history_7d": [
-        19.26,
         18.38,
         18.46,
         21.67,
         23.26,
         21.83,
-        20.73
+        20.73,
+        26.23
       ],
       "analysis": "Tracked intraday on rates expectations and global liquidity flows."
     },
     {
       "label": "EUR/USD",
-      "price": 1.0886,
-      "change_pct": 0.18,
+      "price": 1.0778,
+      "change_pct": -1.05,
       "history_7d": [
-        1.0858,
         1.0844,
         1.0813,
         1.0822,
         1.0871,
         1.0866,
-        1.0886
+        1.0892,
+        1.0778
       ],
-      "analysis": "EUR/USD ticked up 0.18% to 1.0886, supported by a mild narrowing in transatlantic rate differentials. The currency pair remains range-bound as markets await definitive central bank policy signals from both Frankfurt and Washington."
+      "analysis": "EUR/USD breached lower to 1.0778, down 1.05% on the day, driven by widening US-German real rate spreads and broad dollar safe-haven bids. A weakening euro increases imported COGS inflation for DACH e-commerce platforms while marginally supporting export-driven valuations."
     },
     {
       "label": "BTC",
-      "price": 48672.5,
-      "change_pct": 2.91,
+      "price": 46578.83,
+      "change_pct": -7.62,
       "history_7d": [
-        52760.89,
         45358.29,
         43018.34,
         46408.95,
         47403.43,
         47297.52,
-        48672.5
+        50420.13,
+        46578.83
       ],
-      "analysis": "Bitcoin surged 2.91% to $48,672.50, reclaiming key technical levels amid shifting speculative liquidity flows. The crypto complex continues to decouple from traditional equities during periods of specific digital asset adoption."
+      "analysis": "Bitcoin plunged 7.62% to $46,578, acting once again as a high-beta canary for marginal system liquidity during acute risk-off episodes. The correlation with duration sell-offs highlights that crypto assets remain tightly tethered to dollar liquidity rather than operating as independent macro hedges."
     }
   ]
 }
