@@ -412,6 +412,113 @@
         </details>`).join("");
     }
 
+    const PAYOFF_STRATS = [
+      { name: "Bull Call Spread", legs: "Long C(95) / Short C(105)", cost: -4, greeks: "Δ+  Γ~  ν~  θ-", maxP: "Capped (+6)", maxL: "Premium (-4)", be: "99", fo: "Moderately bullish view while lowering premium & skew cost.", fn: s => Math.max(s - 95, 0) - Math.max(s - 105, 0) - 4 },
+      { name: "Bear Put Spread", legs: "Long P(105) / Short P(95)", cost: -4, greeks: "Δ-  Γ~  ν~  θ-", maxP: "Capped (+6)", maxL: "Premium (-4)", be: "101", fo: "Cost-effective hedge against a modest pullback.", fn: s => Math.max(105 - s, 0) - Math.max(95 - s, 0) - 4 },
+      { name: "Long Straddle", legs: "Long C(100) + Long P(100)", cost: -8, greeks: "Δ0  Γ+  ν+  θ-", maxP: "Unlimited", maxL: "Premium (-8)", be: "92 / 108", fo: "Long realized vol vs implied vol ahead of macro catalyst.", fn: s => Math.max(s - 100, 0) + Math.max(100 - s, 0) - 8 },
+      { name: "Long Strangle", legs: "Long P(95) + Long C(105)", cost: -4, greeks: "Δ0  Γ+  ν+  θ-", maxP: "Unlimited", maxL: "Premium (-4)", be: "91 / 109", fo: "Cheaper convex vol bet for tail moves in either direction.", fn: s => Math.max(95 - s, 0) + Math.max(s - 105, 0) - 4 },
+      { name: "Short Iron Condor", legs: "Long P(85) / Short P(92) / Short C(108) / Long C(115)", cost: 3, greeks: "Δ0  Γ-  ν-  θ+", maxP: "Credit (+3)", maxL: "Width-Credit (-4)", be: "89 / 111", fo: "Range-bound income trade with capped tail risk.", fn: s => Math.max(85 - s, 0) - Math.max(92 - s, 0) - Math.max(s - 108, 0) + Math.max(s - 115, 0) + 3 },
+      { name: "Long Call Butterfly", legs: "Long C(90) / 2× Short C(100) / Long C(110)", cost: -2, greeks: "Δ0  Γ-  ν-  θ+", maxP: "Peak (+8 at 100)", maxL: "Premium (-2)", be: "92 / 108", fo: "Low-cost pin trade targeting a specific strike at expiry.", fn: s => Math.max(s - 90, 0) - 2 * Math.max(s - 100, 0) + Math.max(s - 110, 0) - 2 },
+      { name: "Zero-Cost Collar", legs: "Long Stock(100) + Long P(92) / Short C(108)", cost: 0, greeks: "Δ+ (capped)  ν~", maxP: "Capped (+8)", maxL: "Floored (-8)", be: "100", fo: "Core Family Office hedge on a concentrated equity holding.", fn: s => (s - 100) + Math.max(92 - s, 0) - Math.max(s - 108, 0) },
+      { name: "Covered Call", legs: "Long Stock(100) / Short C(108)", cost: 3, greeks: "Δ+  Γ-  ν-  θ+", maxP: "Capped (+11)", maxL: "Stock-Premium (-97)", be: "97", fo: "Yield enhancement / overwriting on core long positions.", fn: s => (s - 100) - Math.max(s - 108, 0) + 3 },
+      { name: "Bull Risk Reversal", legs: "Short P(92) / Long C(108)", cost: 0, greeks: "Δ+  Γ~  skew+", maxP: "Unlimited", maxL: "Large downside", be: "92 / 108", fo: "Finances upside calls by monetizing rich downside put skew.", fn: s => Math.max(s - 108, 0) - Math.max(92 - s, 0) }
+    ];
+
+    let payoffMode = "explore";
+    let payoffIdx = 0;
+    let payoffQuizOpts = [];
+    let payoffAnswered = false;
+
+    function buildPayoffSvg(strat) {
+      const xs = [];
+      for (let s = 75; s <= 125; s += 1) xs.push({ s, y: strat.fn(s) });
+      const ys = xs.map(p => p.y);
+      const minY = Math.min(...ys, -12), maxY = Math.max(...ys, 12);
+      const mapX = s => 24 + ((s - 75) / 50) * 266;
+      const mapY = y => 128 - ((y - minY) / ((maxY - minY) || 1)) * 110;
+      const zeroY = mapY(0);
+      const pts = xs.map(p => `${mapX(p.s).toFixed(1)},${mapY(p.y).toFixed(1)}`).join(" ");
+      return `<svg viewBox="0 0 310 150" class="w-full h-44 bg-slate-950/70 rounded-xl border border-slate-800">
+        <line x1="24" y1="${zeroY}" x2="290" y2="${zeroY}" stroke="#475569" stroke-dasharray="3,3" stroke-width="1" />
+        <line x1="${mapX(100)}" y1="14" x2="${mapX(100)}" y2="134" stroke="#1e293b" stroke-width="1" />
+        <polyline fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round" points="${pts}" />
+        <text x="24" y="144" fill="#64748b" font-size="8" font-family="monospace">75</text>
+        <text x="${mapX(100)}" y="144" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="monospace">S=100</text>
+        <text x="290" y="144" text-anchor="end" fill="#64748b" font-size="8" font-family="monospace">125</text>
+        <text x="18" y="${zeroY + 3}" text-anchor="end" fill="#94a3b8" font-size="8" font-family="monospace">0</text>
+      </svg>`;
+    }
+
+    function startPayoffQuiz() {
+      payoffMode = "quiz";
+      payoffAnswered = false;
+      payoffIdx = Math.floor(Math.random() * PAYOFF_STRATS.length);
+      const picks = [payoffIdx];
+      while (picks.length < 4) {
+        const r = Math.floor(Math.random() * PAYOFF_STRATS.length);
+        if (!picks.includes(r)) picks.push(r);
+      }
+      payoffQuizOpts = picks.sort(() => Math.random() - 0.5);
+      renderPayoffs();
+    }
+
+    function pickPayoffAnswer(chosenIdx) {
+      if (payoffAnswered) return;
+      payoffAnswered = chosenIdx;
+      renderPayoffs();
+    }
+
+    function renderPayoffs() {
+      const box = document.getElementById("quiz-payoffs");
+      if (!box) return;
+      const st = PAYOFF_STRATS[payoffIdx];
+      const toggle = `<div class="flex gap-1.5 mono text-[10px]">
+        <button onclick="payoffMode='explore'; renderPayoffs()" class="flex-1 py-1.5 rounded-lg border ${payoffMode === 'explore' ? 'bg-sky-500/20 text-sky-300 border-sky-500/40 font-bold' : 'bg-slate-900 text-slate-400 border-slate-800'}">Explore (Revision)</button>
+        <button onclick="startPayoffQuiz()" class="flex-1 py-1.5 rounded-lg border ${payoffMode === 'quiz' ? 'bg-sky-500/20 text-sky-300 border-sky-500/40 font-bold' : 'bg-slate-900 text-slate-400 border-slate-800'}">Blind Quiz</button>
+      </div>`;
+
+      if (payoffMode === "explore") {
+        box.innerHTML = `${toggle}
+          <select onchange="payoffIdx=parseInt(this.value); renderPayoffs()" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-xs text-white mono">
+            ${PAYOFF_STRATS.map((s, i) => `<option value="${i}" ${i === payoffIdx ? 'selected' : ''}>${s.name}</option>`).join("")}
+          </select>
+          <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-3">
+            ${buildPayoffSvg(st)}
+            <div class="mono text-[11px] text-amber-400 font-bold">${st.legs}</div>
+            <div class="grid grid-cols-2 gap-2 mono text-[10px]">
+              <div class="bg-slate-900 p-2 rounded border border-slate-800"><span class="text-slate-400 block">MAX PROFIT</span><span class="text-emerald-400 font-semibold">${st.maxP}</span></div>
+              <div class="bg-slate-900 p-2 rounded border border-slate-800"><span class="text-slate-400 block">MAX LOSS</span><span class="text-rose-400 font-semibold">${st.maxL}</span></div>
+              <div class="bg-slate-900 p-2 rounded border border-slate-800"><span class="text-slate-400 block">BREAKEVEN</span><span class="text-white font-semibold">${st.be}</span></div>
+              <div class="bg-slate-900 p-2 rounded border border-slate-800"><span class="text-slate-400 block">GREEKS</span><span class="text-sky-400 font-semibold">${st.greeks}</span></div>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-slate-200">FO Use Case:</strong> ${st.fo}</p>
+          </div>`;
+      } else {
+        const done = payoffAnswered !== false;
+        box.innerHTML = `${toggle}
+          <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-3">
+            <div class="mono text-[10px] text-amber-400 font-bold">IDENTIFY THIS EXPIRY PAYOFF (S₀ = 100)</div>
+            ${buildPayoffSvg(st)}
+            <div class="space-y-1.5">
+              ${payoffQuizOpts.map(oi => {
+                let cls = "w-full text-left text-xs p-2.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-200";
+                if (done) {
+                  if (oi === payoffIdx) cls = "w-full text-left text-xs p-2.5 rounded-lg border border-emerald-500 bg-emerald-500/20 text-emerald-200 font-semibold";
+                  else if (oi === payoffAnswered) cls = "w-full text-left text-xs p-2.5 rounded-lg border border-rose-500 bg-rose-500/20 text-rose-200";
+                }
+                return `<button onclick="pickPayoffAnswer(${oi})" class="${cls}">${PAYOFF_STRATS[oi].name}</button>`;
+              }).join("")}
+            </div>
+            ${done ? `<div class="bg-slate-900 border border-slate-800 rounded-lg p-3 space-y-1.5 text-xs">
+              <div class="mono text-[11px] text-amber-400 font-bold">${st.legs}</div>
+              <div class="mono text-[10px] text-sky-400">${st.greeks} • BE: ${st.be}</div>
+              <p class="text-slate-300">${st.fo}</p>
+              <button onclick="startPayoffQuiz()" class="mt-1 mono text-[10px] bg-amber-500 text-slate-950 font-bold px-3 py-1.5 rounded">Next Payoff →</button>
+            </div>` : ""}
+          </div>`;
+      }
+    }
+    
     function renderAll() {
       updateCountdown();
       document.getElementById("briefing-date").textContent = currentData.date || "Ready";
