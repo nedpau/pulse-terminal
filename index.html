@@ -109,15 +109,17 @@
 
     <!-- TAB 5: QUIZ (FLASHCARDS + MCQ + TRAP Qs) -->
     <div id="tab-quiz" class="hidden space-y-4">
-      <div class="flex gap-1.5 mono text-[11px]">
-        <button id="qbtn-cards" onclick="setQuizMode('cards')" class="flex-1 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold">Flashcards</button>
+      <div class="flex gap-1.5 mono text-[10px]">
+        <button id="qbtn-cards" onclick="setQuizMode('cards')" class="flex-1 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold">Cards</button>
         <button id="qbtn-mcq" onclick="setQuizMode('mcq')" class="flex-1 py-2 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">QCM</button>
-        <button id="qbtn-traps" onclick="setQuizMode('traps')" class="flex-1 py-2 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">Trap Qs</button>
+        <button id="qbtn-traps" onclick="setQuizMode('traps')" class="flex-1 py-2 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">Traps</button>
+        <button id="qbtn-payoffs" onclick="setQuizMode('payoffs')" class="flex-1 py-2 rounded-lg bg-slate-900 text-slate-300 border border-slate-800">Payoffs</button>
       </div>
 
       <div id="quiz-cards" class="space-y-3"></div>
       <div id="quiz-mcq" class="hidden space-y-3"></div>
       <div id="quiz-traps" class="hidden space-y-3"></div>
+      <div id="quiz-payoffs" class="hidden space-y-3"></div>
     </div>
 
   </main>
