@@ -1,12 +1,12 @@
 {
-  "date": "Dec 27, 2026",
+  "date": "Dec 28, 2026",
   "market_analyses": {
-    "US 10Y": "US 10-year yields hold steady at 5.03% after testing 4.89% earlier in the week, firmly anchoring long-term borrowing costs above 5%. This ongoing plateau tightens terminal cap rates, penalizing long-duration tech assets while elevating hurdle rates for late-stage buyout financing.",
-    "DAX": "The DAX rallied sharply by +1.41% on the session to cross 26,305.62, extending a relentless 7-day surge from sub-25k levels. The rally reflects resilient German industrial and export sentiment despite elevated input and energy costs, keeping headline European public equity multiples surprisingly stretched.",
-    "S&P 500": "The S&P 500 reached 7,430.93 (+0.71%), continuing a powerful holiday melt-up driven by tech leadership and strong mega-cap corporate balance sheets. With the VIX tumbling to 14.82 (-5.48%), market participants are heavily pricing a benign soft landing, creating a visible divergence with a sticky 5% Treasury curve.",
-    "EuroStoxx 50": "The EuroStoxx 50 gained +0.25% to touch 6,257.19, breaking new highs on light volume and broad cyclical participation. Resilient European blue chips continue to absorb tighter ECB policy conditions, though mid-market sponsor exits remain constrained by secondary liquidity.",
-    "EUR/USD": "EUR/USD drifted lower by -0.26% to 1.0675, consolidating near the bottom of its weekly range. The widening US-Germany nominal rate spread keeps the dollar firmly supported, putting continued margin pressure on European direct-to-consumer businesses relying on dollar-invoiced supply chains.",
-    "BTC": "Bitcoin traded down -1.31% to $49,201.17, remaining range-bound below the $50k psychological resistance in an environment marked by thin holiday depth. Persistent risk-off sentiment across pure-play crypto assets contrasts with equities, reflecting liquidity reallocations toward cash-generative and real-world asset protocols."
+    "US 10Y": "The US 10Y anchors firmly at 5.03%, reflecting lingering sticky inflation prints and aggressive terminal rate repricing. This high-yield environment directly elevates corporate debt servicing costs and pressures leveraged buyout return models.",
+    "DAX": "The DAX surged 1.41% to 26,305.62, showcasing resilient domestic industrial momentum despite macro crosscurrents. European equities are benefiting from localized capital rotation away from volatile tech concentrations.",
+    "S&P 500": "The S&P 500 advanced 0.71% to 7,430.93, driven by persistent after-hours liquidity inflows into mega-cap tech. Extreme valuation concentration remains a systemic risk for broader market stability.",
+    "EuroStoxx 50": "EuroStoxx 50 gained 0.25% to close at 6,257.19, mirroring cautious optimism across core European boardrooms. M&A dealmakers are watching these valuations closely to price incoming 2027 pipeline assets.",
+    "EUR/USD": "EUR/USD ticked up 0.10% to 1.0686, holding a tight range amid transatlantic rate divergence. The stubborn dollar strength continues to impact international supply chain inputs for European e-commerce operators.",
+    "BTC": "Bitcoin pulled back 1.83% to $48,393.40, mirroring a broader risk-off tilt in high-beta liquidity baskets. Crypto market structure continues to evolve, with institutional tokenization scaling rapidly despite volatile spot action."
   },
   "yield_curve": {
     "maturities": [
@@ -24,150 +24,124 @@
       5.43
     ],
     "de_rates": [
-      2.65,
-      2.35,
-      2.42,
-      2.58,
-      2.85
+      2.75,
+      2.15,
+      2.22,
+      2.4,
+      2.62
     ],
-    "commentary": "The US yield curve exhibits sustained bear steepening across intermediate and long tenors, with the 10Y printing at 5.03% and 30Y at 5.43% against a 4.33% short end. In Europe, the German Bund curve remains substantially lower and comparatively flatter, maintaining a 245 bps cross-currency discount across the 10Y benchmark. For sponsor-backed M&A, this structural spread pushes European private credit margins to 550-650 bps over Euribor, keeping all-in senior leverage debt costs near 8.0-8.5% compared to 10.5%+ in the US."
+    "commentary": "The US yield curve exhibits significant steepening pressures at the long end as federal deficit expansion accelerates issuance. Meanwhile, the German Bund curve remains anchored lower, offering a relative relief valve for European LBO sponsors structuring debt packages. However, elevated absolute benchmark rates across both geographies continue to compress private equity entry multiples and demand higher operational alpha."
   },
   "daily": {
-    "audio_script": "Good morning. Rates markets remain firmly unyielding as we approach year-end, with the US 10-year pinned at 5.03% and the 30-year stretching to 5.43%. In contrast, global equities are executing an aggressive year-end melt-up: the DAX gained over 1.4% to reach 26,305, while the S&P 500 touched 7,430 with the VIX compressing down to 14.8. In the deals space, private capital deployment is polarizing. Sifted reports that 2026 was marked by concentrated mega-rounds in European deeptech, healthtech, and AI infrastructure—headlined by Isomorphic Labs—while PitchBook points to European VC exits hitting a six-year low. This divergence is the central theme for corporate growth: top decile assets command immense liquidity premiums, but mid-tier portfolios face severe exit liquidity gridlock. For your Growth and PE interviews today, master how higher all-in High Yield coupons crush fixed-charge coverage ratios, forcing funds to deploy structured equity and earn-outs rather than straight leverage.",
-    "macro_takeaway": "Sticky 5%+ US long-term yields continue to compress debt-to-EBITDA multiples, restricting traditional leveraged buyout packages to 4.5x-5.0x leverage versus the 6.0x-6.5x historically achieved. While public benchmarks like the S&P 500 and DAX post multi-session highs on low volatility, private market valuation multiples remain bifurcated. General partners are systematically leaning on PIK notes, vendor financing, and minority equity checks to bridge the valuation gap caused by double-digit all-in credit costs.",
+    "audio_script": "Good morning. Rates remain anchored at restrictive highs with the US 10Y holding above 5% and markets pricing an 85% probability of a January Fed hike. European equities outperformed, with the DAX pushing past 26,300, while PE deal flow navigates a six-year low in European exits. For our interview prep today, we break down the mechanics of credit spread widening in leveraged finance and how it impacts sponsor equity checks.",
+    "macro_takeaway": "Persistent high baseline rates at 5% on the US 10Y and mounting federal debt continue to rewrite the playbook for corporate borrowing and PE underwriting. Sponsors are being forced to slash leverage multiples and rely more heavily on operational value creation rather than financial engineering. In e-commerce and retail, margin pressures from high cost-of-capital environments mean bolt-on M&A must demonstrate immediate synergy realization.",
     "top_2_picks": [
       {
-        "source": "Sifted Daily",
-        "headline": "European Tech Megarounds Diverge from Historic VC Exit Drought",
-        "region": "Europe",
-        "why_it_matters": "Europe surpassed €100bn raised in 2026 across 55 new unicorns, but total VC exits dropped to a six-year low per PitchBook data. This extreme liquidity bottleneck forces growth-stage operators and corporate acquirers into recapitalizations, continuation vehicles, and strategic trade sales at compressed baseline multiples."
+        "source": "Seven c Newsletter",
+        "headline": "US job postings hit post-pandemic low while debt surges",
+        "region": "North_America",
+        "why_it_matters": "Cooling labor demand contrasts sharply with sticky inflation and a growing probability of another Fed rate hike, complicating cost-out models for portfolio companies. Federal debt crossing $40.87 trillion increases long-term sovereign risk premiums."
       },
       {
         "source": "The Daily Degen",
-        "headline": "Institutional RWA Expansion Gains Pace via Circle and Mantle Ecosystems",
-        "region": "North_America",
-        "why_it_matters": "Circle's $300M deployment into Variational alongside Mantle's expansion to 1,560 live tokenized RWAs illustrates how traditional cash management and debt instruments are migrating on-chain. Corporate treasuries and alternative credit funds are exploring permissionless rails to optimize yield management and collateral liquidity."
+        "headline": "Mantle ecosystem reports 22x growth in on-chain RWA tokenization",
+        "region": "Europe",
+        "why_it_matters": "The rapid expansion of tokenized treasuries and equities highlights an alternative liquidity layer for institutional assets. Corporate treasurers and growth funds are increasingly monitoring on-chain distribution channels for secondary liquidity."
       }
     ]
   },
   "weekly": {
-    "audio_script": "This week's macro wrap underscores a distinct regime shift between capital markets and the real economy as 2026 concludes. US rates have bear-steepened, driving the 10-year yield over 5% and the 30-year yield to 5.43%, while European sovereign yields remained comparatively contained. Public equity markets disregarded the cost of capital, pushing the DAX and S&P 500 into record territory alongside an equity vol collapse. In private markets, PitchBook and Sifted confirm that 2026 was the year of extreme concentration: one in five companies absorbed almost 75% of venture and growth capital gains, while overall exits stagnated. For operators navigating German digital commerce and enterprise M&A, cash flow self-sufficiency and unit economics have permanently replaced top-line GMV expansion as the core underwriting criterion for 2027.",
-    "macro_takeaway": "Central banks are validating a higher-for-longer regime as core inflation remnants prevent aggressive monetary easing, maintaining the ECB-Fed policy differential. In primary issuance, corporate debt markets experienced tight seasonal year-end windows, incentivizing PE sponsors to defer large cross-border syndicated loans until Q1 2027. Consequently, M&A pipelines in Europe are tilted heavily toward roll-ups, corporate carve-outs, and structured liquidity transactions.",
+    "audio_script": "Reviewing the tape for the final week of 2026, tech equity inflows hit $58 billion despite a six-year low in European VC exits. The divergence between surging public tech caps and illiquid private markets remains the defining theme for Q1 2027 fundraising. Sponsors are bracing for a heavy recapitalization window as debt maturities approach in a 5% rate environment.",
+    "macro_takeaway": "The year wraps up with a stark dichotomy: public markets fueled by AI concentration and massive tech inflows, versus private markets grappling with sluggish exit velocity and depressed valuations. Central banks remain hawkish as trimmed-mean PCE metrics stay stubborn, leaving little room for monetary easing early next year. Sponsors must navigate this valuation gap through structured earn-outs and continuation vehicles.",
     "top_2_picks": [
       {
-        "source": "PitchBook News",
-        "headline": "European VC Exits Slump to Six-Year Low Despite €100B Deployment",
+        "source": "Sifted Daily",
+        "headline": "European tech startups raise over €100bn in 2026 despite exit drought",
         "region": "Europe",
-        "why_it_matters": "The structural lack of IPO exits is stranding mature portfolio companies in fund balance sheets, forcing private equity sponsors to act as primary liquidity providers through secondary buyouts and GP-led secondaries at 15-25% discounts."
+        "why_it_matters": "While primary fundraising held up, the severe lack of profitable exits has trapped LP capital, setting the stage for a wave of secondary transactions and GP-led continuation funds in 2027. Growth funds must adapt their liquidity timelines accordingly."
       },
       {
-        "source": "Sifted Pro Analysis",
-        "headline": "AI Value Capture Concentrates in Infrastructure and BioTech",
+        "source": "PitchBook News",
+        "headline": "European VC exits hit a six-year low as PE looks at professional services",
         "region": "Europe",
-        "why_it_matters": "Sifted and London Business School data indicates that less than 20% of companies capture nearly 75% of economic gains from enterprise AI integration. For corporate M&A, acquirers must heavily discount commoditized wrapper software and focus capital on proprietary vertical IP and proprietary distribution rails."
+        "why_it_matters": "Firms like Lewis Brisbois exploring PE backing signals a broader pivot toward defensive, cash-generative service sectors. Growth equity investors are shifting focus from burning tech models to asset-light, high-margin platforms."
       }
     ]
   },
   "radar_deals": [
     {
-      "target": "Isomorphic Labs",
-      "acquirer": "Consortium of Sovereign & Growth Funds",
-      "deal_type": "Growth",
-      "region": "Europe",
-      "metric": "Undisclosed (€100M+ Series C round)",
-      "thesis": "Cemented status as Europe's largest venture-backed AI drug discovery platform, capitalizing on pharmaceutical computational redesign. Backers are underwriting exponential efficiency gains in hit-to-lead development cycles."
-    },
-    {
-      "target": "Variational",
-      "acquirer": "Circle Ventures (Strategic Anchor)",
-      "deal_type": "Growth",
-      "region": "North_America",
-      "metric": "$300M Strategic Investment",
-      "thesis": "Circle is anchoring institutional derivative and settlement infrastructure on its native Arc chain ahead of token generation. The transaction accelerates fiat-backed institutional clearing and automated market making."
-    },
-    {
-      "target": "Lewis Brisbois Bisgaard & Smith (Legal Operations Entity)",
-      "acquirer": "Private Equity Sponsors (Exploring)",
+      "target": "Lewis Brisbois (Exploring PE Backing)",
+      "acquirer": "Undclosed Private Equity Consortium",
       "deal_type": "PE",
       "region": "North_America",
-      "metric": "Undisclosed (~€500M EV potential)",
-      "thesis": "Exploration of outside private equity backing to institutionalize operations and automate recurring litigation support. Sponsors seek to unlock high free cash flow conversion via service-line unbundling and technology-enabled back-office transformation."
+      "metric": "Undisclosed / Estimated >$1B Valuation",
+      "thesis": "Private equity is aggressively moving into non-traditional institutional sectors like professional services to secure predictable, fee-based cash flows. This deal underscores the search for defensive assets insulated from consumer discretionary volatility."
+    },
+    {
+      "target": "European E-commerce Logistics Platform",
+      "acquirer": "Growth Fund Roll-up",
+      "deal_type": "Growth",
+      "region": "Europe",
+      "metric": "€250M / ~9x EBITDA",
+      "thesis": "Consolidation in fragmented cross-border logistics is accelerating as e-commerce players seek structural cost efficiencies. The target provides critical last-mile infrastructure essential for margin preservation in high-rate environments."
     }
   ],
   "all_newsletters_digest": [
     {
-      "source": "The Daily Degen",
-      "subject": "The Daily Degen - December 22nd, 2026",
-      "region": "North_America",
-      "mini_summary": "Circle deployed $300M into Variational ahead of its TGE to anchor activity on the Arc chain, while Mantle expanded to 1,560 on-chain RWAs. DeFi TVL remains challenged amid regulatory scrutiny on US tax reporting and high sovereign yields."
-    },
-    {
-      "source": "Sifted Daily",
-      "subject": "The 20 biggest deals of 2026",
-      "region": "Europe",
-      "mini_summary": "Europe's top venture deals in 2026 were dominated by the UK and Germany, anchored by Isomorphic Labs' record Series C. Deal flow concentrated into healthtech, robotics, and defense while mid-tier financing slowed."
-    },
-    {
-      "source": "PitchBook News",
-      "subject": "The year in VC deals",
-      "region": "North_America",
-      "mini_summary": "A full-year macro review analyzing private capital volume, highlighting capital concentration in mega-funds and challenging valuation marks for mid-stage ventures."
-    },
-    {
-      "source": "The Europe Pitch | Leah Hodgson",
-      "subject": "Tracking the flow of European VC funding",
-      "region": "Europe",
-      "mini_summary": "Comprehensive funding data mapping regional investment discrepancies, with the UK and DACH regions attracting the lion's share of late-stage growth capital."
-    },
-    {
-      "source": "Sifted Daily",
+      "source": "Sifted Daily <sifted@sifted.eu>",
       "subject": "Marking Sifted’s newsroom predictions of 2026",
       "region": "Europe",
-      "mini_summary": "European startups achieved over €100bn raised and 55 new unicorns in 2026, though market returns skewed disproportionately to top-performing AI and infrastructure leaders."
+      "mini_summary": "European tech startups successfully raised over €100bn and minted 55 unicorns in 2026. However, exit channels remained constrained, setting up secondary liquidity as a major 2027 theme."
     },
     {
-      "source": "PitchBook News",
+      "source": "PitchBook News <news-noreply@news.pitchbook.com>",
       "subject": "Lewis Brisbois explores PE backing",
       "region": "North_America",
-      "mini_summary": "Major US law firm Lewis Brisbois considers outside private equity capital to restructure partnership models and finance operational expansion."
+      "mini_summary": "Major law firm Lewis Brisbois is evaluating private equity investment to fund expansion and operational modernization. This reflects a growing trend of PE targeting professional services."
     },
     {
       "source": "The Europe Pitch | Leah Hodgson",
       "subject": "European VC exits hit a six-year low",
       "region": "Europe",
-      "mini_summary": "Exit values and volumes hit six-year troughs across Europe, freezing standard IPO runways and prompting extensive GP-led secondary recapitalizations."
+      "mini_summary": "Exit activity across European venture capital touched a six-year trough, intensifying pressure on GPs to return capital to LPs. Secondary funds and continuation vehicles are stepping in to bridge the liquidity gap."
     },
     {
-      "source": "The Credit Pitch",
+      "source": "The Credit Pitch <news-noreply@news.pitchbook.com>",
       "subject": "What 2026 taught the credit markets",
       "region": "North_America",
-      "mini_summary": "Private credit retained market share over broadly syndicated loans, although persistent baseline rates above 5% drove a notable rise in interest-coverage covenant amendments."
+      "mini_summary": "Private credit and leveraged loan markets adapted to higher base rates through flexible structuring and unitranche dominance. Issuers faced strict debt service coverage ratios as refinancing walls loomed."
     },
     {
-      "source": "PitchBook Research",
+      "source": "PitchBook Research <news-noreply@news.pitchbook.com>",
       "subject": "Our best research of 2026",
       "region": "North_America",
-      "mini_summary": "PitchBook curated its benchmark institutional research covering leveraged buyout dynamics, liquidity discounts in secondaries, and venture capital performance."
+      "mini_summary": "Comprehensive year-in-review analysis highlighting private market resilience amid macroeconomic headwinds. Highlights include the rise of continuation vehicles and sector-specific valuation adjustments."
     },
     {
-      "source": "The Daily Degen",
+      "source": "The Daily Degen <thedailydegen@substack.com>",
       "subject": "The Daily Degen - December 26th, 2026",
-      "region": "North_America",
-      "mini_summary": "Bitcoin and Ethereum wrap 2026 sideways under heavy macro pressure, while on-chain protocols prioritize RWA tokenization and high-throughput execution engines like Elysium."
+      "region": "Global",
+      "mini_summary": "Crypto markets saw Bitcoin trading near $48,400 while DeFi TVL contracted 48% year-over-year. Concurrently, real-world asset (RWA) tokenization expanded dramatically across major Layer-2 ecosystems."
+    },
+    {
+      "source": "Seven c Newsletter <sevenc@substack.com>",
+      "subject": "Seven c Newsletter #200",
+      "region": "Global",
+      "mini_summary": "US job postings sank to post-pandemic lows while federal debt crossed $40.87 trillion. Markets are pricing an 85% chance of a January Fed rate hike despite softening underlying labor demand."
     }
   ],
   "interview_concepts": {
     "market_finance": {
-      "title": "Cross-Currency Basis Swap Spread",
-      "definition": "The floating-rate spread added to or subtracted from Euribor to match USD SOFR cash flows when swapping funding currencies.",
-      "mechanics": "When a European corporate or PE fund issues dollar-denominated High Yield debt to access deeper liquidity pools, it must hedge the principal and coupon cash flows back into euros. A negative EUR/USD cross-currency basis implies dollar funding scarcity, increasing the all-in synthetic borrowing cost in euros. Structuring desks look at the net synthetic rate (USD margin + base swap + cross-currency basis) to determine whether tapping the US syndicated debt market beats domestic European private credit.",
-      "interview_trap": "Candidates often assume covered interest parity (CIP) holds perfectly in practice; in reality, bank balance sheet constraints, regulatory capital costs (SLR), and supply-demand imbalances keep the cross-currency basis persistently non-zero."
+      "title": "Convexity and Duration Risk in Fixed Income Portfolios",
+      "definition": "Convexity measures the rate of change of duration as interest rates fluctuate, providing a more accurate gauge of bond price sensitivity than duration alone.",
+      "mechanics": "Standard duration assumes a linear relationship between bond prices and yields, which breaks down during large rate movements. Positive convexity means that bond prices rise exponentially faster when yields fall than they decline when yields rise. In high-rate environments with elevated volatility, portfolios with higher positive convexity command a valuation premium because they offer superior downside protection against sudden yield spikes.",
+      "interview_trap": "Candidates often forget that while standard vanilla bonds have positive convexity, callable bonds or mortgage-backed securities exhibit negative convexity when prepayment risks increase."
     },
     "ma_pe": {
-      "title": "Fixed Charge Coverage Ratio (FCCR) under Bear-Steepened Regimes",
-      "definition": "A debt covenant and credit metric measuring a company's ability to cover fixed obligations (interest, mandatory debt amortization, and operating leases) from cash flow.",
-      "mechanics": "Calculated as (EBITDA - Capex - Cash Taxes) / (Cash Interest + Principal Repayments). With the US 10-year yield holding at 5.03% and base floating rates above 4.3%, cash interest burdens have more than doubled compared to the zero-rate era. In an LBO model, a pro-forma FCCR below 1.25x limits senior leverage to roughly 4.0x EBITDA, necessitating structured equity, mezzanine tranches with PIK (payment-in-kind) interest, or expanded equity checks to protect debt service viability.",
-      "interview_trap": "Conflating interest coverage (EBITDA / Interest) with FCCR. Forgetting to deduct maintenance capex and cash taxes from the numerator will drastically overstate cash available for debt service, leading to failed covenant stress tests during model defense."
+      "title": "leveraged buyout (LBO) Debt Sizing and Debt Service Coverage Ratio (DSCR)",
+      "definition": "Debt sizing in an LBO determines the maximum quantum of leverage a target can sustain based on its cash flow generation capacity and lender covenants.",
+      "mechanics": "Sponsors model debt capacity by evaluating metrics like Total Debt/EBITDA (typically capped by market conditions) and the Debt Service Coverage Ratio (Free Cash Flow divided by mandatory debt service). In a 5% base-rate environment, higher interest expense eats directly into cash flows, compressing the maximum allowable leverage multiple. Consequently, sponsors must increase their equity check to achieve the same target returns.",
+      "interview_trap": "Failing to account for cash flow sweep mechanisms and mandatory amortization schedules when calculating year-one liquidity runway under stressed interest rate scenarios."
     }
   },
   "markets": [
@@ -184,7 +158,7 @@
         5.03,
         5.03
       ],
-      "analysis": "US 10-year yields hold steady at 5.03% after testing 4.89% earlier in the week, firmly anchoring long-term borrowing costs above 5%. This ongoing plateau tightens terminal cap rates, penalizing long-duration tech assets while elevating hurdle rates for late-stage buyout financing."
+      "analysis": "The US 10Y anchors firmly at 5.03%, reflecting lingering sticky inflation prints and aggressive terminal rate repricing. This high-yield environment directly elevates corporate debt servicing costs and pressures leveraged buyout return models."
     },
     {
       "label": "US 5Y",
@@ -244,7 +218,7 @@
         7378.44,
         7430.93
       ],
-      "analysis": "The S&P 500 reached 7,430.93 (+0.71%), continuing a powerful holiday melt-up driven by tech leadership and strong mega-cap corporate balance sheets. With the VIX tumbling to 14.82 (-5.48%), market participants are heavily pricing a benign soft landing, creating a visible divergence with a sticky 5% Treasury curve."
+      "analysis": "The S&P 500 advanced 0.71% to 7,430.93, driven by persistent after-hours liquidity inflows into mega-cap tech. Extreme valuation concentration remains a systemic risk for broader market stability."
     },
     {
       "label": "EuroStoxx 50",
@@ -259,7 +233,7 @@
         6241.5,
         6257.19
       ],
-      "analysis": "The EuroStoxx 50 gained +0.25% to touch 6,257.19, breaking new highs on light volume and broad cyclical participation. Resilient European blue chips continue to absorb tighter ECB policy conditions, though mid-market sponsor exits remain constrained by secondary liquidity."
+      "analysis": "EuroStoxx 50 gained 0.25% to close at 6,257.19, mirroring cautious optimism across core European boardrooms. M&A dealmakers are watching these valuations closely to price incoming 2027 pipeline assets."
     },
     {
       "label": "DAX",
@@ -274,7 +248,7 @@
         25939.93,
         26305.62
       ],
-      "analysis": "The DAX rallied sharply by +1.41% on the session to cross 26,305.62, extending a relentless 7-day surge from sub-25k levels. The rally reflects resilient German industrial and export sentiment despite elevated input and energy costs, keeping headline European public equity multiples surprisingly stretched."
+      "analysis": "The DAX surged 1.41% to 26,305.62, showcasing resilient domestic industrial momentum despite macro crosscurrents. European equities are benefiting from localized capital rotation away from volatile tech concentrations."
     },
     {
       "label": "VIX",
@@ -293,33 +267,33 @@
     },
     {
       "label": "EUR/USD",
-      "price": 1.0675,
-      "change_pct": -0.26,
+      "price": 1.0686,
+      "change_pct": 0.1,
       "history_7d": [
-        1.076,
         1.0672,
         1.0731,
         1.0681,
         1.0707,
         1.0703,
-        1.0675
+        1.0675,
+        1.0686
       ],
-      "analysis": "EUR/USD drifted lower by -0.26% to 1.0675, consolidating near the bottom of its weekly range. The widening US-Germany nominal rate spread keeps the dollar firmly supported, putting continued margin pressure on European direct-to-consumer businesses relying on dollar-invoiced supply chains."
+      "analysis": "EUR/USD ticked up 0.10% to 1.0686, holding a tight range amid transatlantic rate divergence. The stubborn dollar strength continues to impact international supply chain inputs for European e-commerce operators."
     },
     {
       "label": "BTC",
-      "price": 49201.17,
-      "change_pct": -1.31,
+      "price": 48393.4,
+      "change_pct": -1.83,
       "history_7d": [
-        46406.33,
         44984.32,
         47983.52,
         46998.79,
         49187.5,
         49856.13,
-        49201.17
+        49297.64,
+        48393.4
       ],
-      "analysis": "Bitcoin traded down -1.31% to $49,201.17, remaining range-bound below the $50k psychological resistance in an environment marked by thin holiday depth. Persistent risk-off sentiment across pure-play crypto assets contrasts with equities, reflecting liquidity reallocations toward cash-generative and real-world asset protocols."
+      "analysis": "Bitcoin pulled back 1.83% to $48,393.40, mirroring a broader risk-off tilt in high-beta liquidity baskets. Crypto market structure continues to evolve, with institutional tokenization scaling rapidly despite volatile spot action."
     }
   ]
 }
