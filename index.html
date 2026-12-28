@@ -198,12 +198,13 @@
     }
 
     function setQuizMode(mode) {
-      ["cards", "mcq", "traps"].forEach(m => {
+      ["cards", "mcq", "traps", "payoffs"].forEach(m => {
         document.getElementById("quiz-" + m).classList.toggle("hidden", m !== mode);
         document.getElementById("qbtn-" + m).className = m === mode
           ? "flex-1 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold"
           : "flex-1 py-2 rounded-lg bg-slate-900 text-slate-300 border border-slate-800";
       });
+      if (mode === "payoffs") renderPayoffs();
     }
 
     function toggleAudio() {
