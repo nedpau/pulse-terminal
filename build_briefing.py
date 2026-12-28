@@ -1,28 +1,26 @@
 import os
-import wave
-import time
 import re
 import json
-import imaplib
-import email
-from html import unescape
-from email.header import decode_header
-from datetime import datetime, timedelta
+import wave
+import time
+from datetime import datetime
 import yfinance as yf
 from google import genai
 from google.genai import types
 
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
-GMAIL_USER = os.environ["GMAIL_USER"]
-GMAIL_APP_PASSWORD = os.environ["GMAIL_APP_PASSWORD"]
-GMAIL_LABEL = "veille-finance"
 
+MODELS_TEXT = ["gemini-3.8-flash", "gemini-3-flash-preview", "gemini-3.5-flash-lite"]
 
-def clean_html(raw_html):
-    text = re.sub(r"<(script|style).*?>.*?</\1>", "", raw_html, flags=re.DOTALL | re.IGNORECASE)
-    text = re.sub(r"<[^>]+>", " ", text)
-    text = unescape(text)
-    return re.sub(r"\s+", " ", text).strip()
+LAB_MODULES = [
+    ("Equities & Options", "Valuation, Greeks (Delta/Gamma/Vega/Theta), volatility skew, vanna/charm, and hedging/monetization strategies (collars, call overwriting, put spreads) on concentrated family office holdings."),
+    ("Fixed Income & Credit", "Sovereign and corporate bonds, modified duration & convexity, credit spreads (IG/HY), subordinated debt (AT1/CoCos, triggers, extension risk) and hybrid capital."),
+    ("Yield Curves & IR Derivatives", "US vs EU yield curve trades (steepeners/flatteners, butterflies), Interest Rate Swaps (IRS), Basis Swaps, Cross-Currency Swaps (XCCY), and Swaptions (payer/receiver, vol surface)."),
+    ("Advanced FX & Liquidity", "G10 spot/forwards, FX swaps & CIP basis, NDFs, vanilla and exotic FX options (barriers, risk reversals, strangles), and hedging multi-currency family office portfolios."),
+    ("Structured Products (OTC)", "Bespoke EMTNs, autocallables (barrier levels, worst-of, memory coupons), reverse convertibles, capital-protected notes, and issuer credit risk / pricing decomposition."),
+    ("Portfolio Construction & Risk", "Multi-asset sizing, VaR / Expected Shortfall, drawdown control, correlation regimes (stock-bond correlation), tail-risk hedging, and after-tax / liquidity budgeting for a Single Family Office."),
+    ("Cross-Asset Synthesis & Macro Trades", "Connecting central bank policy (Fed/ECB), inflation regimes, curve pricing, credit spreads and equity vol into asymmetric cross-asset expressions with strict capital preservation.")
+]
 
 
 def fetch_market_data():
@@ -36,6 +34,7 @@ def fetch_market_data():
         "DAX": "^GDAXI",
         "VIX": "^VIX",
         "EUR/USD": "EURUSD=X",
+        "USD/JPY": "USDJPY=X",
         "BTC": "BTC-USD"
     }
     markets = []
@@ -43,9 +42,9 @@ def fetch_market_data():
         try:
             hist = yf.Ticker(symbol).history(period="10d")
             if len(hist) >= 2:
-                closes = [round(float(x), 4 if label == "EUR/USD" else 2) for x in hist["Close"].tail(7).tolist()]
-                last = closes[-1]
-                prev = closes[-2]
+                decimals = 4 if label == "EUR/USD" else 2
+                closes = [round(float(x), decimals) for x in hist["Close"].tail(7).tolist()]
+                last, prev = closes[-1], closes[-2]
                 chg = ((last - prev) / prev) * 100
                 markets.append({
                     "label": label,
@@ -58,184 +57,209 @@ def fetch_market_data():
     return markets
 
 
-def fetch_recent_newsletters():
-    mail = imaplib.IMAP4_SSL("imap.gmail.com")
-    mail.login(GMAIL_USER, GMAIL_APP_PASSWORD)
-    status, _ = mail.select(f'"{GMAIL_LABEL}"')
-    if status != "OK":
-        mail.logout()
-        return []
-
-    since_date = (datetime.now() - timedelta(days=4)).strftime("%d-%b-%Y")
-    _, msg_nums = mail.search(None, f'(SINCE "{since_date}")')
-
-    newsletters = []
-    for num in msg_nums[0].split()[-15:]:
-        _, msg_data = mail.fetch(num, "(RFC822)")
-        msg = email.message_from_bytes(msg_data[0][1])
-
-        raw_subj, enc = decode_header(msg.get("Subject", "Untitled"))[0]
-        if isinstance(raw_subj, bytes):
-            subject = raw_subj.decode(enc or "utf-8", errors="ignore")
-        else:
-            subject = raw_subj
-        sender = msg.get("From", "Unknown")
-
-        plain_body, html_body = "", ""
-        if msg.is_multipart():
-            for part in msg.walk():
-                ctype = part.get_content_type()
-                if ctype == "text/plain" and not plain_body:
-                    plain_body = part.get_payload(decode=True).decode(errors="ignore")
-                elif ctype == "text/html" and not html_body:
-                    html_body = part.get_payload(decode=True).decode(errors="ignore")
-        else:
-            payload = msg.get_payload(decode=True).decode(errors="ignore")
-            if msg.get_content_type() == "text/html":
-                html_body = payload
-            else:
-                plain_body = payload
-
-        content = plain_body.strip() if plain_body.strip() else clean_html(html_body)
-        newsletters.append({
-            "sender": sender,
-            "subject": subject,
-            "content": content[:5000]
-        })
-
-    mail.logout()
-    return newsletters
-
-
-def generate_briefing(markets, newsletters):
+def call_gemini_json(prompt, use_search=False, temperature=0.25):
     client = genai.Client(api_key=GEMINI_API_KEY)
+    last_err = None
+    for model_name in MODELS_TEXT:
+        attempts = 2 if model_name == MODELS_TEXT[0] else 1
+        for attempt in range(1, attempts + 1):
+            try:
+                cfg_args = {"temperature": temperature}
+                if use_search:
+                    cfg_args["tools"] = [{"google_search": {}}]
+                else:
+                    cfg_args["response_mime_type"] = "application/json"
+                resp = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(**cfg_args)
+                )
+                raw = resp.text.strip()
+                raw = re.sub(r"^```json\s*|\s*```$", "", raw, flags=re.IGNORECASE)
+                raw = re.sub(r"^```\s*|\s*```$", "", raw)
+                return json.loads(raw)
+            except Exception as e:
+                last_err = e
+                print(f"[{model_name}] Attempt {attempt}/{attempts} failed: {e}")
+                if attempt < attempts:
+                    time.sleep(30)
+    raise last_err
+
+
+def generate_macro_and_ideas(markets):
     today_str = datetime.now().strftime("%b %d, %Y")
-
     prompt = f"""
-    You are an Executive Director in Investment Banking (M&A / Private Equity) and former Rates/FX strategist.
-    Write a sharp, institutional morning briefing in English for a senior profile (former FX/Rates trader, currently Country Manager E-commerce Germany, preparing a move into Growth/PE funds or Corporate M&A).
+    You are a Senior Multi-Asset Portfolio Manager / Trader at a premier Single Family Office (MeritInvest style: liquid multi-asset investing, capital preservation, asymmetric risk/reward, no benchmark constraint, strong drawdown sensitivity, no commodities or energy).
+    Current date: {today_str}.
+    Use Google Search for the latest 24h liquid market developments (Fed/ECB, inflation, growth, US/EU yield curves, G10 FX, equities, credit).
 
-    REAL MARKET DATA:
+    LIVE MARKET DATA:
     {json.dumps(markets, ensure_ascii=False)}
 
-    RECEIVED NEWSLETTERS (label veille-finance):
-    {json.dumps(newsletters, ensure_ascii=False)}
-
-    Return a strict JSON object matching this exact schema:
+    Return ONLY valid JSON (no markdown fences) matching this exact schema:
     {{
       "date": "{today_str}",
+      "market_regime": "2-4 word regime tag (e.g., Steepening & Selective Risk)",
+      "catalysts": [
+        "Key catalyst 1 with timing/context",
+        "Key catalyst 2",
+        "Key catalyst 3"
+      ],
+      "macro_takeaway": "4-5 sentence sharp synthesis of the last 24h in liquid markets (Fed/ECB, curves, credit, equities, G10 FX) focused on capital preservation and liquidity.",
+      "audio_script": "Smooth 90-second Bloomberg-style spoken briefing in English summarizing the market regime, key moves, and the 2 trade ideas below.",
       "market_analyses": {{
-        "US 10Y": "2-sentence micro-analysis of US 10Y yield dynamics and valuation impact.",
-        "DAX": "2-sentence micro-analysis of German equities.",
-        "S&P 500": "2-sentence micro-analysis of S&P 500.",
-        "EuroStoxx 50": "2-sentence micro-analysis of European equities.",
-        "EUR/USD": "2-sentence micro-analysis of EUR/USD and rate differential.",
-        "BTC": "2-sentence micro-analysis of crypto liquidity / macro correlation."
+        "US 10Y": "2-sentence trader takeaway on US 10Y dynamics and duration/valuation impact.",
+        "S&P 500": "2-sentence trader takeaway on S&P 500 positioning and vol.",
+        "EuroStoxx 50": "2-sentence trader takeaway on European equities.",
+        "DAX": "2-sentence trader takeaway on DAX and industrial/export beta.",
+        "EUR/USD": "2-sentence trader takeaway on EUR/USD rate differentials and carry.",
+        "VIX": "2-sentence trader takeaway on implied vs realized vol and hedging cost.",
+        "BTC": "2-sentence trader takeaway on BTC liquidity correlation."
       }},
       "yield_curve": {{
         "maturities": ["3M", "2Y", "5Y", "10Y", "30Y"],
         "us_rates": [4.30, 4.15, 4.18, 4.28, 4.48],
         "de_rates": [2.75, 2.15, 2.22, 2.40, 2.62],
-        "commentary": "3-sentence analysis of US vs German Bund curve slope and LBO/High Yield financing cost."
+        "commentary": "3-sentence read on US vs Bund curve slope, carry/roll-down, and duration risk."
       }},
-      "daily": {{
-        "audio_script": "Smooth 90-second spoken script in English summarizing rates, key deals and daily interview concepts.",
-        "macro_takeaway": "3-4 sentence analysis of rate/index moves and impact on LBO debt cost and multiples.",
-        "top_2_picks": [
-          {{
-            "source": "Clean newsletter name",
-            "headline": "Punchy headline",
-            "region": "Europe | North_America | Asia | MENA",
-            "why_it_matters": "Concrete 2-3 sentence impact (multiples, structuring, e-commerce/retail, debt)."
-          }}
-        ]
-      }},
-      "weekly": {{
-        "audio_script": "Smooth 90-second weekly spoken script summarizing underlying weekly trends in rates and M&A.",
-        "macro_takeaway": "Weekly synthesis of sector rotations, central bank signals (Fed/ECB) and issuance windows.",
-        "top_2_picks": [
-          {{
-            "source": "Weekly Theme",
-            "headline": "Structural theme of the week in PE / M&A",
-            "region": "Europe",
-            "why_it_matters": "Key takeaways for valuations and fundraising."
-          }}
-        ]
-      }},
-      "radar_deals": [
+      "trade_ideas": [
         {{
-          "target": "Target company",
-          "acquirer": "Fund or acquirer",
-          "deal_type": "PE | Growth | M&A",
-          "region": "Europe | North_America | Asia | MENA",
-          "metric": "Amount or estimated multiple (e.g., €450M / ~11x EBITDA)",
-          "thesis": "Investment thesis or strategic rationale in 2 sentences."
-        }}
-      ],
-      "all_newsletters_digest": [
-        {{
-          "source": "Sender",
-          "subject": "Email subject",
-          "region": "Europe | North_America | Asia | MENA",
-          "mini_summary": "Ultra-clear summary in 2 sentences max."
-        }}
-      ],
-      "interview_concepts": {{
-        "market_finance": {{
-          "title": "Sharp capital markets concept (rates, derivatives, credit, FX, vol)",
-          "definition": "Crisp 1-sentence interview-ready definition.",
-          "mechanics": "Concise technical explanation (3-4 sentences) of how it works and why it matters.",
-          "interview_trap": "Common pitfall or nuance candidates miss."
+          "asset_class": "Equities / Options",
+          "direction": "LONG | SHORT | RELATIVE VALUE | VOL",
+          "title": "Actionable equity or equity-options trade idea",
+          "structure": "Exact liquid expression (e.g., 3M Call Spread, Collar, Pair Trade)",
+          "entry": "Entry level / trigger",
+          "target": "Target level",
+          "stop": "Invalidation / stop-loss level",
+          "risk_reward": "e.g., 1 : 2.8",
+          "thesis": "3 sentences covering fundamental/macro catalyst and asymmetry.",
+          "drawdown_risk": "1-2 sentences on max loss, vol/decay, and risk management.",
+          "pitch_60s": "Concise 60-second oral pitch structured as: Thesis -> Expression -> Carry/Convexity -> Invalidation (ready to deliver in an interview with a CIO)."
         }},
-        "ma_pe": {{
-          "title": "Key M&A / Private Equity / LBO / Valuation concept",
-          "definition": "Crisp 1-sentence interview-ready definition.",
-          "mechanics": "Concise technical explanation (3-4 sentences) of its impact on a deal or LBO model.",
-          "interview_trap": "Classic interview trap on this topic."
+        {{
+          "asset_class": "Fixed Income / Rates / Credit",
+          "direction": "LONG | SHORT | STEEPENER | FLATTENER | SPREAD",
+          "title": "Actionable sovereign, credit, AT1, IRS or swaption trade idea",
+          "structure": "Exact liquid expression (e.g., 2s10s USD steepener via IRS, Senior/AT1, receiver swaption)",
+          "entry": "Entry level / bps",
+          "target": "Target level / bps",
+          "stop": "Invalidation / stop-loss",
+          "risk_reward": "e.g., 1 : 2.5",
+          "thesis": "3 sentences covering macro/curve/spread logic, carry and convexity.",
+          "drawdown_risk": "1-2 sentences on DV01, jump-to-default or curve risk.",
+          "pitch_60s": "Concise 60-second oral pitch structured as: Thesis -> Expression -> Carry/Convexity -> Invalidation."
         }}
-      }}
+      ]
     }}
-
-    Notes: Use the real US rates (3M, 5Y, 10Y, 30Y) from REAL MARKET DATA to populate us_rates (and coherently estimate 2Y US and German Bund de_rates). Extract 3 to 5 concrete deals from the newsletters (or very recent major deals if few newsletters) for radar_deals.
+    Note: Populate us_rates using real market data for 3M, 5Y, 10Y, 30Y and coherently estimate 2Y US and German Bund de_rates based on current search data.
     """
+    return call_gemini_json(prompt, use_search=True, temperature=0.25)
 
-    models_to_try = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3-flash-preview"]
-    response = None
-    last_error = None
 
-    for model_name in models_to_try:
-        max_attempts = 3 if model_name == "gemini-3.8-flash" else 1
+def generate_lab_and_quiz():
+    day_idx = datetime.now().timetuple().tm_yday % len(LAB_MODULES)
+    theme_title, theme_scope = LAB_MODULES[day_idx]
+    today_str = datetime.now().strftime("%b %d, %Y")
 
-        for attempt in range(1, max_attempts + 1):
-            try:
-                response = client.models.generate_content(
-                    model=model_name,
-                    contents=prompt,
-                    config=types.GenerateContentConfig(
-                        response_mime_type="application/json",
-                        temperature=0.25
-                    )
-                )
-                break
-            except Exception as e:
-                last_error = e
-                print(f"[{model_name}] Attempt {attempt}/{max_attempts} failed: {e}")
-                if attempt < max_attempts:
-                    print("Retrying in 2 minutes...")
-                    time.sleep(120)
+    prompt = f"""
+    You are a Head of Trading & Structuring coaching a Senior Trader candidate for a top-tier Single Family Office (MeritInvest / Saadé family holding).
+    Strictly liquid markets & OTC derivatives (NO commodities, NO energy).
+    Today's revision module: "{theme_title}"
+    Scope: {theme_scope}
 
-        if response is not None:
-            break
+    Return ONLY valid JSON matching this exact schema:
+    {{
+      "date": "{today_str}",
+      "theme": "{theme_title}",
+      "headline": "Sharp technical title for today's module",
+      "executive_summary": "3-4 sentence high-level takeaway tailored to a Family Office mandate.",
+      "key_mechanisms": [
+        {{
+          "title": "Mechanism / Formula 1",
+          "detail": "Clear 3-4 sentence technical explanation including valuation intuition or Greeks."
+        }},
+        {{
+          "title": "Mechanism / Formula 2",
+          "detail": "Clear 3-4 sentence technical explanation including valuation intuition or Greeks."
+        }},
+        {{
+          "title": "Mechanism / Formula 3",
+          "detail": "Clear 3-4 sentence technical explanation including valuation intuition or Greeks."
+        }}
+      ],
+      "practical_case": {{
+        "title": "Concrete Family Office allocation or structuring case",
+        "scenario": "Realistic numerical scenario (portfolio constraint, risk, tax/liquidity context).",
+        "solution": "Step-by-step structuring, pricing intuition, hedging, and P&L profile."
+      }},
+      "trap_questions": [
+        {{
+          "question": "Tough technical interview question 1",
+          "answer": "Precise, institutional answer (3-4 sentences) highlighting the exact trap."
+        }},
+        {{
+          "question": "Tough technical interview question 2",
+          "answer": "Precise, institutional answer (3-4 sentences) highlighting the exact trap."
+        }},
+        {{
+          "question": "Tough technical interview question 3",
+          "answer": "Precise, institutional answer (3-4 sentences) highlighting the exact trap."
+        }}
+      ],
+      "flashcards": [
+        {{"id": "{theme_title[:3].lower()}-1", "front": "Concise technical term or question 1", "back": "Crisp 1-2 sentence interview-ready answer."}},
+        {{"id": "{theme_title[:3].lower()}-2", "front": "Concise technical term or question 2", "back": "Crisp 1-2 sentence interview-ready answer."}},
+        {{"id": "{theme_title[:3].lower()}-3", "front": "Concise technical term or question 3", "back": "Crisp 1-2 sentence interview-ready answer."}},
+        {{"id": "{theme_title[:3].lower()}-4", "front": "Concise technical term or question 4", "back": "Crisp 1-2 sentence interview-ready answer."}},
+        {{"id": "{theme_title[:3].lower()}-5", "front": "Concise technical term or question 5", "back": "Crisp 1-2 sentence interview-ready answer."}},
+        {{"id": "{theme_title[:3].lower()}-6", "front": "Concise technical term or question 6", "back": "Crisp 1-2 sentence interview-ready answer."}}
+      ],
+      "mcqs": [
+        {{
+          "question": "Multiple choice technical question 1",
+          "options": ["Option A", "Option B", "Option C", "Option D"],
+          "correct_index": 0,
+          "explanation": "Concise 2-sentence technical explanation."
+        }},
+        {{
+          "question": "Multiple choice technical question 2",
+          "options": ["Option A", "Option B", "Option C", "Option D"],
+          "correct_index": 1,
+          "explanation": "Concise 2-sentence technical explanation."
+        }},
+        {{
+          "question": "Multiple choice technical question 3",
+          "options": ["Option A", "Option B", "Option C", "Option D"],
+          "correct_index": 2,
+          "explanation": "Concise 2-sentence technical explanation."
+        }},
+        {{
+          "question": "Multiple choice technical question 4",
+          "options": ["Option A", "Option B", "Option C", "Option D"],
+          "correct_index": 3,
+          "explanation": "Concise 2-sentence technical explanation."
+        }}
+      ]
+    }}
+    """
+    return call_gemini_json(prompt, use_search=False, temperature=0.3)
 
-    if response is None:
-        raise last_error
 
-    data = json.loads(response.text)
-    analyses = data.get("market_analyses", {})
-    for m in markets:
-        m["analysis"] = analyses.get(m["label"], "Tracked intraday on rates expectations and global liquidity flows.")
-    data["markets"] = markets
-    return data
+def update_history(lab_module, filename="history.json", max_items=14):
+    history = []
+    if os.path.exists(filename):
+        try:
+            with open(filename, "r", encoding="utf-8") as f:
+                history = json.load(f)
+        except Exception:
+            history = []
+    history = [h for h in history if h.get("date") != lab_module.get("date")]
+    history.insert(0, lab_module)
+    history = history[:max_items]
+    with open(filename, "w", encoding="utf-8") as f:
+        json.dump(history, f, ensure_ascii=False, indent=2)
+    return history
+
 
 def generate_audio_file(script_text, filename="briefing.wav", voice_name="Charon"):
     client = genai.Client(api_key=GEMINI_API_KEY)
@@ -243,7 +267,7 @@ def generate_audio_file(script_text, filename="briefing.wav", voice_name="Charon
         try:
             response = client.models.generate_content(
                 model=model_name,
-                contents=f"Read this financial morning briefing naturally like a Bloomberg anchor:\n\n{script_text}",
+                contents=f"Read this institutional trading desk morning briefing naturally and crisply:\n\n{script_text}",
                 config=types.GenerateContentConfig(
                     response_modalities=["AUDIO"],
                     speech_config=types.SpeechConfig(
@@ -268,20 +292,32 @@ def generate_audio_file(script_text, filename="briefing.wav", voice_name="Charon
         import asyncio
         import edge_tts
         asyncio.run(edge_tts.Communicate(script_text, "en-US-AndrewNeural").save(filename))
-        print("briefing.wav generated via neural fallback.")
+        print("briefing.wav generated via edge-tts fallback.")
     except Exception as e:
         print(f"Fallback audio failed: {e}")
 
 
 if __name__ == "__main__":
     markets_data = fetch_market_data()
-    mails_data = fetch_recent_newsletters()
-    briefing = generate_briefing(markets_data, mails_data)
+    briefing = generate_macro_and_ideas(markets_data)
+    lab = generate_lab_and_quiz()
+
+    analyses = briefing.get("market_analyses", {})
+    for m in markets_data:
+        m["analysis"] = analyses.get(m["label"], "Tracked on rates expectations, vol, and global liquidity.")
+    briefing["markets"] = markets_data
+    briefing["lab"] = lab
+
+    history = update_history(lab)
+    briefing["lab_history"] = [
+        {"date": h.get("date"), "theme": h.get("theme"), "headline": h.get("headline")}
+        for h in history
+    ]
+
     with open("briefing.json", "w", encoding="utf-8") as f:
         json.dump(briefing, f, ensure_ascii=False, indent=2)
     print("briefing.json generated.")
 
-    audio_text = briefing.get("daily", {}).get("audio_script", "")
+    audio_text = briefing.get("audio_script", "")
     if audio_text:
         generate_audio_file(audio_text, voice_name="Charon")
-        
