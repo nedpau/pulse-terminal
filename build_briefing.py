@@ -10,7 +10,7 @@ from google.genai import types
 
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 
-MODELS_TEXT = ["gemini-3.8-flash", "gemini-3-flash-preview", "gemini-3.5-flash-lite"]
+MODELS_TEXT = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
 
 LAB_MODULES = [
     ("Equities & Options", "Valuation, Greeks (Delta/Gamma/Vega/Theta), volatility skew, vanna/charm, and hedging/monetization strategies (collars, call overwriting, put spreads) on concentrated family office holdings."),
@@ -60,29 +60,34 @@ def fetch_market_data():
 def call_gemini_json(prompt, use_search=False, temperature=0.25):
     client = genai.Client(api_key=GEMINI_API_KEY)
     last_err = None
-    for model_name in MODELS_TEXT:
-        attempts = 2 if model_name == MODELS_TEXT[0] else 1
-        for attempt in range(1, attempts + 1):
-            try:
-                cfg_args = {"temperature": temperature}
-                if use_search:
-                    cfg_args["tools"] = [{"google_search": {}}]
-                else:
-                    cfg_args["response_mime_type"] = "application/json"
-                resp = client.models.generate_content(
-                    model=model_name,
-                    contents=prompt,
-                    config=types.GenerateContentConfig(**cfg_args)
-                )
-                raw = resp.text.strip()
-                raw = re.sub(r"^```json\s*|\s*```$", "", raw, flags=re.IGNORECASE)
-                raw = re.sub(r"^```\s*|\s*```$", "", raw)
-                return json.loads(raw)
-            except Exception as e:
-                last_err = e
-                print(f"[{model_name}] Attempt {attempt}/{attempts} failed: {e}")
-                if attempt < attempts:
-                    time.sleep(30)
+    search_modes = [True, False] if use_search else [False]
+
+    for search_flag in search_modes:
+        for model_name in MODELS_TEXT:
+            attempts = 2 if (model_name == MODELS_TEXT[0] and not search_flag) else 1
+            for attempt in range(1, attempts + 1):
+                try:
+                    cfg_args = {"temperature": temperature}
+                    if search_flag:
+                        cfg_args["tools"] = [{"google_search": {}}]
+                    else:
+                        cfg_args["response_mime_type"] = "application/json"
+                    resp = client.models.generate_content(
+                        model=model_name,
+                        contents=prompt,
+                        config=types.GenerateContentConfig(**cfg_args)
+                    )
+                    raw = resp.text.strip()
+                    raw = re.sub(r"^```json\s*|\s*```$", "", raw, flags=re.IGNORECASE)
+                    raw = re.sub(r"^```\s*|\s*```$", "", raw)
+                    return json.loads(raw)
+                except Exception as e:
+                    last_err = e
+                    print(f"[{model_name} | search={search_flag}] Attempt {attempt}/{attempts} failed: {e}")
+                    if "429" in str(e) and search_flag:
+                        break
+                    if attempt < attempts:
+                        time.sleep(20)
     raise last_err
 
 
