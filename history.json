@@ -1,5 +1,122 @@
 [
   {
+    "date": "Dec 31, 2026",
+    "theme": "Fixed Income & Credit",
+    "headline": "Asymmetric Convexity, Capital Structure Arbitrage & Subordinated Debt Structuring",
+    "executive_summary": "A sovereign and single family office credit mandate must balance multi-generational capital preservation with high-hurdle cash flow generation across liquid rates and credit markets. Without active negative convexity management, unhedged allocations to corporate hybrids and Additional Tier 1 (AT1) paper expose the balance sheet to catastrophic extension risk and regulatory bail-in drawdowns. Senior traders must deploy barbell structures—pairing high-convexity sovereign duration and receiver swaptions with high-reset subordinated capital—hedged dynamically via liquid CDS indices and key-rate duration overlays.",
+    "key_mechanisms": [
+      {
+        "title": "Modified Duration, Dollar Duration (DV01) & Convexity Expansion",
+        "detail": "Price sensitivity to yield is modeled via Taylor expansion: ΔP/P ≈ -D_mod(Δy) + 0.5*C*(Δy)^2, where modified duration D_mod = D_mac / (1 + y/m). Positive convexity (C > 0) accelerates price appreciation as yields fall and decelerates depreciation as yields rise, acting as an embedded long option. Conversely, callable bonds and subordinated debt exhibit severe negative convexity near call strikes, requiring effective duration (D_eff) to account for option delta shifts via Monte Carlo OAS engines."
+      },
+      {
+        "title": "Credit Spread Decomposition: Z-Spread, OAS, and CS01 Risk Attribution",
+        "detail": "The Z-spread represents the constant parallel spread over the zero-coupon benchmark curve needed to match a bond's discounted cash flows, whereas Option-Adjusted Spread (OAS) strips the price impact of embedded borrower options. CS01 (Credit Spread 01) measures absolute dollar P&L sensitivity to a 1 bp parallel widening of the credit curve (CS01 ≈ Spread Duration * Portfolio Market Value * 1e-4). Cross-market hedges between cash credit portfolios and CDS index tranches must adjust for cash-CDS basis divergence, roll decay, and single-name jump-to-default risk."
+      },
+      {
+        "title": "Subordinated Debt Mechanics: Mechanical Triggers, PONV & Extension Dynamics",
+        "detail": "Additional Tier 1 (AT1) and hybrid capital occupy the tranche directly senior to common equity, featuring discretionary non-cumulative coupons, mechanical CET1 triggers (e.g., 5.125% or 7.00%), and statutory Point of Non-Viability (PONV) write-down clauses. Extension risk occurs when an issuer's contractual post-call reset spread (e.g., 5Y Swap + 350 bps) is narrower than its prevailing secondary issuance spread. Rational economic issuers skip the call date, extending the instrument into an indefinite perpetual maturity and causing duration to instantly jump from near-zero to perpetual modified duration."
+      }
+    ],
+    "practical_case": {
+      "title": "€100M Hybrid & AT1 Portfolio Optimization with Macro Spread Overlay",
+      "scenario": "MeritInvest allocates €100M to European banking AT1s and Corporate Hybrids yielding an attractive 8.50% gross carry with an average 3.2-year horizon to first call. The mandate imposes a hard 5% maximum capital drawdown over any rolling 6-month period, while macro indicators signal rising Euribor volatility and potential credit spread widening. The candidate must structure the portfolio to eliminate catastrophic extension risk, neutralize curve steepening, and insulate against credit market contagion.",
+      "solution": "1) Asset Selection: Restrict allocation to 'high-reset' AT1s and corporate hybrids (backstop reset spread > 475 bps over 5Y swap rate), ensuring that refinancing disincentives remain low and pricing remains anchored near par. 2) Duration Immunization: Establish a short German Bund and Bobl futures overlay to eliminate pure benchmark rates duration, targeting an effective rate duration of 0.75 years. 3) Tail-Risk Credit Hedging: Allocate 45 bps of annual carry to buy 6-month out-of-the-money payer swaptions on iTraxx Europe Crossover (Subordinated Financials proxy) and purchase €25M notional iTraxx Europe Senior Financials CDS. 4) Resulting Profile: Portfolio achieves a 7.35% net yield after hedging costs, caps maximum theoretical drawdown at 3.2% under a +200 bps spread widening event, and prevents extension traps."
+    },
+    "trap_questions": [
+      {
+        "question": "An AT1 paper trades at 99.50 with a first call in 9 months and a reset of 5Y Mid-Swap + 210 bps. Secondary market spreads for a new issue from the same bank have blown out to +480 bps. What is the fundamental trading trap if your risk system reports a modified duration of 0.72 years?",
+        "answer": "The risk system assumes the bond will be called at par, calculating yield-to-call duration rather than effective duration. Because refinancing at +480 bps is economically punitive compared to resetting at +210 bps, the issuer will rationally not call the bond. The true duration immediately snaps from 0.72 years to perpetual duration (typically 7 to 9 years), triggering an instant 15% to 25% price write-down as the bond reprices on a yield-to-perpetuity basis."
+      },
+      {
+        "question": "Under what statutory conditions can an AT1 bond be written down to zero while common equity continues to trade with positive equity market capitalization?",
+        "answer": "Under Point of Non-Viability (PONV) statutory powers invoked by resolution authorities (such as the Swiss FINMA or EU Single Resolution Board), regulators can mandate a permanent principal write-down to absorb losses before public emergency liquidity is deployed. Even if accounting CET1 exceeds the contractual 5.125% trigger and common equity shares maintain positive market trading value, emergency legislation and contractual PONV clauses allow authorities to invert the standard absolute priority rule."
+      },
+      {
+        "question": "Why does a direct delta hedge of a High-Yield corporate bond portfolio using an equivalent notional of iTraxx Crossover CDS systematically fail during a systemic liquidity crunch?",
+        "answer": "The hedge fails due to negative cash-CDS basis dislocation, tracking error, and distinct recovery mechanics. In a systemic shock, liquid CDS indices trade at a significant premium (tighter spread) to physical cash paper because market participants short the index for macro hedging while selling physical illiquid cash bonds at steep secondary discounts. Additionally, high-yield cash bonds face idiosyncratic single-name default clustering that index baskets dilute."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "fix-1",
+        "front": "Modified Duration vs. Effective Duration",
+        "back": "Modified duration assumes static cash flows; effective duration calculates the price change from shifted yield curves accounting for cash flow changes from embedded options."
+      },
+      {
+        "id": "fix-2",
+        "front": "Option-Adjusted Spread (OAS)",
+        "back": "The constant spread over the benchmark curve after stripping the financial cost of embedded options (calls, puts) via stochastic option pricing models."
+      },
+      {
+        "id": "fix-3",
+        "front": "CS01 (Credit Spread Sensitivity)",
+        "back": "The dollar value change in a credit instrument or portfolio resulting from a 1 basis point (0.01%) parallel shift in the credit spread curve."
+      },
+      {
+        "id": "fix-4",
+        "front": "Extension Risk in Callable Debt",
+        "back": "The probability that an issuer fails to redeem a callable bond at its first call date because post-reset coupon terms are cheaper than current market refinancing rates."
+      },
+      {
+        "id": "fix-5",
+        "front": "Point of Non-Viability (PONV)",
+        "back": "A statutory regulatory trigger empowering authorities to permanently write down or convert subordinated bank capital to preserve banking system solvency."
+      },
+      {
+        "id": "fix-6",
+        "front": "Negative Convexity Implication",
+        "back": "As yields decrease, price appreciation caps and decelerates, but as yields increase, capital losses accelerate, worsening the asymmetric risk profile for the investor."
+      }
+    ],
+    "mcqs": [
+      {
+        "question": "A senior corporate bond has a modified duration of 6.2 and a convexity of 48. If market yields instantaneously widen by 120 basis points (+1.20%), what is the estimated percentage change in bond price?",
+        "options": [
+          "-7.09%",
+          "-7.44%",
+          "-6.80%",
+          "-7.78%"
+        ],
+        "correct_index": 0,
+        "explanation": "Using the Taylor expansion: ΔP/P ≈ -D_mod*(Δy) + 0.5*C*(Δy)^2 = -(6.2 * 0.012) + (0.5 * 48 * (0.012)^2) = -0.0744 + 0.003456 = -0.070944 or -7.09%."
+      },
+      {
+        "question": "An issuer is most economically incentivized to exercise the first call option on a perpetual subordinated AT1 bond when:",
+        "options": [
+          "Prevailing secondary market AT1 spreads for the issuer are substantially wider than the bond's backstop reset spread.",
+          "The contractual post-call reset spread is significantly higher than the bank's current secondary market AT1 refinancing spread.",
+          "Short-term benchmark risk-free reference rates (Euribor/SOFR) increase significantly.",
+          "The regulatory banking authority revokes the instrument's Tier 1 capital treatment while funding costs double."
+        ],
+        "correct_index": 1,
+        "explanation": "If the post-call reset coupon spread exceeds prevailing secondary issuance spreads, refinancing through a new issue is cheaper than paying the elevated reset coupon, motivating the bank to call."
+      },
+      {
+        "question": "A positive Cash-CDS basis (Basis = Cash Spread - CDS Spread > 0) indicates which market condition?",
+        "options": [
+          "The physical cash bond is trading at a premium compared to the synthetic default swap.",
+          "The CDS contract is overvalued relative to the underlying cash asset, making CDS buying attractive.",
+          "The cash bond is trading cheaper (wider spread) than the equivalent synthetic CDS protection after funding adjustments.",
+          "Counterparty credit risk at the central derivative clearinghouse has sharply deteriorated."
+        ],
+        "correct_index": 2,
+        "explanation": "A positive cash-CDS basis means the cash bond spread is wider than the CDS spread on the same reference entity, indicating the physical bond is cheaper relative to the synthetic instrument."
+      },
+      {
+        "question": "Under statutory European and Swiss Bank Resolution frameworks (BRRD / FINMA), what is the legal hierarchy of loss absorption for AT1 notes containing a PONV trigger?",
+        "options": [
+          "Senior debt must always be bailed-in before AT1 notes can suffer any principal reduction.",
+          "AT1 principal can only be written down if equity has been completely canceled and liquidated to zero value.",
+          "AT1 coupons must accumulate and be repaid once the bank achieves regulatory balance sheet compliance.",
+          "Resolution authorities can order a permanent write-down of AT1 principal while common equity retains residual trading value."
+        ],
+        "correct_index": 3,
+        "explanation": "Statutory Point of Non-Viability (PONV) resolution powers allow authorities to write down AT1 debt to zero to stabilize an institution even if common equity remains listed and active."
+      }
+    ]
+  },
+  {
     "date": "Dec 30, 2026",
     "theme": "Equities & Options",
     "headline": "Nonlinear Hedging, Second-Order Greeks, and Synthetic Monetization of Concentrated Stakes",
