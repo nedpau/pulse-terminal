@@ -538,8 +538,104 @@
       return Math.max(15, Math.min(95, Math.round(50 + pct * 8)));
     }
 
-    function renderShipping() {
-      // ... tout le reste de ta fonction renderShipping() ...
+function renderShipping() {
+      const box = document.getElementById("tab-shipping");
+      if (!box) return;
+      const meta = shippingMeta || { ebitda_as_of: "Set shipping_data.json", weights: { shipping: 68, logistics: 22, terminals: 10 }, manual_indicators: {} };
+      const shipChg = avgChg(["MAERSK", "HLAG", "ZIM", "BOAT ETF"]);
+      const brent = getMkt("BRENT");
+      const mi = meta.manual_indicators || {};
+
+      const indicators = [
+        {
+          label: "Shipping Equities Basket",
+          value: `${shipChg >= 0 ? "+" : ""}${shipChg.toFixed(2)}% (1D)`,
+          score: scoreFromMomentum(shipChg),
+          src: "Auto • yfinance",
+          summary: "Market-implied expectations for container earnings.",
+          detail: "Equities (Maersk, Hapag-Lloyd, ZIM, BOAT ETF) price earnings 6–12 months ahead. Sustained rallies with expanding multiples often occur before peak spot rates roll over, while breakdown on high earnings marks early cycle turn."
+        },
+        {
+          label: "Brent / Bunker Proxy",
+          value: brent ? `$${brent.price} (${brent.change_pct >= 0 ? "+" : ""}${brent.change_pct}%)` : "N/A",
+          score: brent ? scoreFromMomentum(-brent.change_pct) : 50,
+          src: "Auto • yfinance",
+          summary: "Fuel cost headwind affecting liner operating margins.",
+          detail: "Marine fuel (bunker) is one of the largest variable operating costs. Rising crude squeezes margins if freight surcharges (BAF) lag; falling crude relieves costs but can also reflect weakening global trade demand."
+        },
+        ...(mi.spot_freight ? [{ ...mi.spot_freight, src: `Manual • ${mi.spot_freight.updated_at}` }] : []),
+        ...(mi.spot_vs_contract ? [{ ...mi.spot_vs_contract, src: `Manual • ${mi.spot_vs_contract.updated_at}` }] : []),
+        ...(mi.orderbook_to_fleet ? [{ ...mi.orderbook_to_fleet, src: `Manual • ${mi.orderbook_to_fleet.updated_at}` }] : [])
+      ];
+
+      const totalScore = Math.round(indicators.reduce((a, x) => a + (x.score || 50), 0) / indicators.length);
+      let phase = "Mid-Cycle / Neutral", phaseCls = "text-sky-400 bg-sky-500/15";
+      if (totalScore >= 75) { phase = "Cycle Peak / Overheating"; phaseCls = "text-rose-400 bg-rose-500/15"; }
+      else if (totalScore >= 60) { phase = "Late-Cycle Heating"; phaseCls = "text-amber-400 bg-amber-500/15"; }
+      else if (totalScore <= 35) { phase = "Trough / Oversupply"; phaseCls = "text-emerald-400 bg-emerald-500/15"; }
+
+      const w = meta.weights || { shipping: 68, logistics: 22, terminals: 10 };
+      const pRow = (name, pct, items, note) => `
+        <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3 space-y-1.5">
+          <div class="flex justify-between mono text-[11px]"><span class="text-white font-bold">${name}</span><span class="text-amber-400 font-bold">${pct}% EBITDA</span></div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-amber-400" style="width:${pct}%"></div></div>
+          <div class="text-[11px] text-slate-300"><strong class="text-slate-400">Basket:</strong> ${items}</div>
+          <div class="text-[10px] text-slate-500">${note}</div>
+        </div>`;
+
+      box.innerHTML = `
+        <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="mono text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Shipping Cycle Gauge</span>
+            <span class="mono text-[10px] px-2 py-0.5 rounded font-bold ${phaseCls}">${phase}</span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <span class="mono text-2xl font-bold text-white">${totalScore}<span class="text-sm text-slate-500">/100</span></span>
+            <span class="text-[11px] text-slate-400">Click any indicator below for details</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full ${totalScore >= 75 ? 'bg-rose-400' : totalScore >= 60 ? 'bg-amber-400' : totalScore <= 35 ? 'bg-emerald-400' : 'bg-sky-400'}" style="width:${totalScore}%"></div>
+          </div>
+          <div class="space-y-2 pt-1">
+            ${indicators.map(ind => `
+              <details class="bg-slate-900/90 border border-slate-800 rounded-lg p-3">
+                <summary class="cursor-pointer list-none space-y-1">
+                  <div class="flex items-center justify-between mono text-[11px]">
+                    <span class="text-white font-semibold">${ind.label}</span>
+                    <span class="text-amber-400 font-bold">${ind.score}/100</span>
+                  </div>
+                  <div class="flex items-center justify-between text-[10px]">
+                    <span class="mono text-sky-400">${ind.value}</span>
+                    <span class="text-slate-500">${ind.src}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-300 leading-snug pt-0.5">${ind.summary} <span class="text-amber-400/90">+</span></p>
+                </summary>
+                <p class="text-xs text-slate-300 leading-relaxed mt-2 pt-2 border-t border-slate-800">${ind.detail}</p>
+              </details>`).join("")}
+          </div>
+        </div>
+
+        <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="mono text-[11px] uppercase tracking-wider text-amber-400 font-semibold">CMA CGM Synthetic Proxy</span>
+          </div>
+          <div class="mono text-[10px] text-slate-400">${meta.ebitda_as_of}</div>
+          ${pRow("Container Shipping", w.shipping, "Maersk (MAERSK-B.CO) • Hapag-Lloyd (HLAG.DE) • ZIM", "ETF BOAT simplifies basket execution")}
+          ${pRow("Logistics", w.logistics, "DSV (DSV.CO) • Kuehne+Nagel (KNIN.SW) • FedEx (FDX)", "Diversifies away from single-name earnings surprise")}
+          ${pRow("Port Terminals", w.terminals, "ICTSI (ICT.PS)", "Pure-play volume / throughput exposure")}
+        </div>
+
+        <div class="bg-[#11151f] border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <span class="mono text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Two-Regime Hedge Playbook</span>
+          <div class="bg-slate-900/90 border border-amber-500/30 rounded-lg p-3 space-y-1">
+            <div class="mono text-[10px] text-amber-400 font-bold">1. CYCLICAL HEDGE (ONLY AT OVERHEATING / PEAK)</div>
+            <p class="text-xs text-slate-300 leading-relaxed">Buy <strong>Put Spreads</strong> on <strong>2–3 liquid names max</strong> (e.g., <strong>BOAT ETF</strong> + <strong>MAERSK-B.CO</strong> + <strong>DSV.CO</strong>) to capture freight normalization without single-name basis risk or permanent carry bleed.</p>
+          </div>
+          <div class="bg-slate-900/90 border border-rose-500/30 rounded-lg p-3 space-y-1">
+            <div class="mono text-[10px] text-rose-400 font-bold">2. TAIL-RISK CRASH HEDGE (TINY PERMANENT BUDGET)</div>
+            <p class="text-xs text-slate-300 leading-relaxed">Keep a minimal premium budget in <strong>deep OTM Puts / Put Spreads</strong> on liquid macro indices (<strong>EuroStoxx 50 / S&P 500</strong>) to generate instant cash in a systemic shock where correlations converge to 1.</p>
+          </div>
+        </div>`;
     }
 
     function renderAll() {
