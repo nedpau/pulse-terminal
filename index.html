@@ -147,14 +147,15 @@
 
   <!-- Bottom Navigation (5 tabs) -->
   <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#090b0f]/95 backdrop-blur border-t border-slate-800">
-    <div class="max-w-xl mx-auto grid grid-cols-5 text-[10px] mono">
+    <div class="max-w-xl mx-auto grid grid-cols-6 text-[9.5px] mono">
       <button onclick="switchTab('macro')" id="nav-macro" class="py-2.5 flex flex-col items-center gap-0.5 text-amber-400 font-bold"><span>⚡</span><span>Macro</span></button>
       <button onclick="switchTab('ideas')" id="nav-ideas" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400"><span>🎯</span><span>Ideas</span></button>
       <button onclick="switchTab('curve')" id="nav-curve" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400"><span>📈</span><span>Curve</span></button>
+      <button onclick="switchTab('shipping')" id="nav-shipping" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400"><span>🚢</span><span>Ship</span></button>
       <button onclick="switchTab('lab')" id="nav-lab" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400"><span>📚</span><span>Lab</span></button>
       <button onclick="switchTab('quiz')" id="nav-quiz" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-400"><span>🧠</span><span>Quiz</span></button>
     </div>
-  </nav>
+   </nav>
 
   <script>
     let currentData = null;
@@ -191,7 +192,7 @@
     }
 
     function switchTab(tab) {
-      ["macro", "ideas", "curve", "lab", "quiz"].forEach(t => {
+      ["macro", "ideas", "curve", "shipping", "lab", "quiz"].forEach(t => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
         const nav = document.getElementById("nav-" + t);
         nav.classList.toggle("text-amber-400", t === tab);
@@ -521,7 +522,26 @@
           </div>`;
       }
     }
-    
+
+    let shippingMeta = null;
+
+    function getMkt(label) {
+      return (currentData?.markets || []).find(m => m.label === label) || null;
+    }
+
+    function avgChg(labels) {
+      const vals = labels.map(l => getMkt(l)?.change_pct).filter(v => typeof v === "number");
+      return vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length) : 0;
+    }
+
+    function scoreFromMomentum(pct) {
+      return Math.max(15, Math.min(95, Math.round(50 + pct * 8)));
+    }
+
+    function renderShipping() {
+      // ... tout le reste de ta fonction renderShipping() ...
+    }
+
     function renderAll() {
       updateCountdown();
       document.getElementById("briefing-date").textContent = currentData.date || "Ready";
@@ -536,6 +556,7 @@
 
       renderIdeas();
       renderYieldCurve();
+      renderShipping();
       renderLab();
       renderQuiz();
       updateMasteryStat();
@@ -551,7 +572,52 @@
           const hRes = await fetch("./history.json?t=" + Date.now());
           if (hRes.ok) labHistory = await hRes.json();
         } catch {}
+        try {
+          const sRes = await fetch("./shipping_data.json?t=" + Date.now());
+          if (sRes.ok) shippingMeta = await sRes.json();
+        } catch {}
         renderAll();
+      } catch (err) {
+        document.getElementById("briefing-date").textContent = "Read error: " + err.message;
+      }
+    }
+    init();
+    
+    function renderAll() {
+      updateCountdown();
+      document.getElementById("briefing-date").textContent = currentData.date || "Ready";
+      document.getElementById("regime-tag").textContent = currentData.market_regime || "LIVE";
+      document.getElementById("macro-text").textContent = currentData.macro_takeaway || "";
+      document.getElementById("catalysts-list").innerHTML = (currentData.catalysts || []).map(c => `<div>• ${c}</div>`).join("");
+
+      document.getElementById("markets-strip").innerHTML = (currentData.markets || []).map((m, idx) => {
+        const up = m.change_pct >= 0;
+        return `<button onclick="openAssetModal(${idx})" class="text-left shrink-0 bg-[#131824] hover:border-amber-500/50 border border-slate-800 rounded-lg px-3 py-1.5 min-w-[98px] transition"><div class="mono text-[10px] text-slate-400 flex justify-between"><span>${m.label}</span><span>↗</span></div><div class="mono text-sm font-bold text-white">${m.price}</div><div class="mono text-[10px] ${up ? "text-emerald-400" : "text-rose-400"}">${up ? "+" : ""}${m.change_pct}%</div></button>`;
+      }).join("");
+
+      renderIdeas();
+      renderYieldCurve();
+      renderShipping();
+      renderLab();
+      renderQuiz();
+      updateMasteryStat();
+    }
+
+async function init() {
+      try {
+        const res = await fetch("./briefing.json?t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        currentData = await res.json();
+        activeLab = currentData.lab || null;
+        try {
+          const hRes = await fetch("./history.json?t=" + Date.now());
+          if (hRes.ok) labHistory = await hRes.json();
+        } catch {}
+        try {
+          const sRes = await fetch("./shipping_data.json?t=" + Date.now());
+          if (sRes.ok) shippingMeta = await sRes.json();
+        } catch {}
+                renderAll();
       } catch (err) {
         document.getElementById("briefing-date").textContent = "Read error: " + err.message;
       }
