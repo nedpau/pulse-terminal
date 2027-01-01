@@ -1,0 +1,34 @@
+{
+  "ebitda_as_of": "FY 2025 Consolidated Accounts (update upon FY 2026 release)",
+  "weights": {
+    "shipping": 68,
+    "logistics": 22,
+    "terminals": 10
+  },
+  "manual_indicators": {
+    "spot_freight": {
+      "label": "Spot Freight (WCI / SCFI)",
+      "value": "Check latest Drewry WCI",
+      "updated_at": "Manual",
+      "score": 55,
+      "summary": "Immediate tension between container supply and demand.",
+      "detail": "Spot container rates reflect real-time vessel utilization. Historically, a rapid spike driven by congestion or rerouting signals overheating; when spot rates break sharply downward while capacity keeps arriving, operating leverage turns negative fast."
+    },
+    "spot_vs_contract": {
+      "label": "Spot vs Contract Spread",
+      "value": "Neutral",
+      "updated_at": "Manual",
+      "score": 50,
+      "summary": "Early warning signal when spot drops below annual contracts.",
+      "detail": "Carriers lock a large share of volume on 12-month contracts. At cycle peaks, spot trades well above contract. The turning point happens when spot falls below contract rates, signaling that the next annual contract reset will compress EBITDA."
+    },
+    "orderbook_to_fleet": {
+      "label": "Orderbook-to-Fleet Ratio",
+      "value": "~22%",
+      "updated_at": "Manual",
+      "score": 72,
+      "summary": "Measures future ship oversupply hitting the market in 2–3 years.",
+      "detail": "When liners earn peak profits, they order new ships aggressively. An orderbook above ~20% of the active fleet is a classic late-cycle warning: once those vessels are delivered 24–36 months later, excess capacity crushes freight rates regardless of steady demand."
+    }
+  }
+}
