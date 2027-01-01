@@ -35,7 +35,7 @@ def fetch_market_data():
         "VIX": "^VIX",
         "EUR/USD": "EURUSD=X",
         "USD/JPY": "USDJPY=X",
-        "BTC": "BTC-USD"
+        "BTC": "BTC-USD",
         "MAERSK": "MAERSK-B.CO",
         "HLAG": "HLAG.DE",
         "ZIM": "ZIM",
