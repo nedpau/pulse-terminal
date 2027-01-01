@@ -36,6 +36,15 @@ def fetch_market_data():
         "EUR/USD": "EURUSD=X",
         "USD/JPY": "USDJPY=X",
         "BTC": "BTC-USD"
+        "MAERSK": "MAERSK-B.CO",
+        "HLAG": "HLAG.DE",
+        "ZIM": "ZIM",
+        "BOAT ETF": "BOAT",
+        "DSV": "DSV.CO",
+        "KUEHNE": "KNIN.SW",
+        "FEDEX": "FDX",
+        "ICTSI": "ICT.PS",
+        "BRENT": "BZ=F"
     }
     markets = []
     for label, symbol in tickers.items():
