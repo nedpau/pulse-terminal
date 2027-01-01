@@ -583,46 +583,6 @@
     }
     init();
     
-    function renderAll() {
-      updateCountdown();
-      document.getElementById("briefing-date").textContent = currentData.date || "Ready";
-      document.getElementById("regime-tag").textContent = currentData.market_regime || "LIVE";
-      document.getElementById("macro-text").textContent = currentData.macro_takeaway || "";
-      document.getElementById("catalysts-list").innerHTML = (currentData.catalysts || []).map(c => `<div>• ${c}</div>`).join("");
-
-      document.getElementById("markets-strip").innerHTML = (currentData.markets || []).map((m, idx) => {
-        const up = m.change_pct >= 0;
-        return `<button onclick="openAssetModal(${idx})" class="text-left shrink-0 bg-[#131824] hover:border-amber-500/50 border border-slate-800 rounded-lg px-3 py-1.5 min-w-[98px] transition"><div class="mono text-[10px] text-slate-400 flex justify-between"><span>${m.label}</span><span>↗</span></div><div class="mono text-sm font-bold text-white">${m.price}</div><div class="mono text-[10px] ${up ? "text-emerald-400" : "text-rose-400"}">${up ? "+" : ""}${m.change_pct}%</div></button>`;
-      }).join("");
-
-      renderIdeas();
-      renderYieldCurve();
-      renderShipping();
-      renderLab();
-      renderQuiz();
-      updateMasteryStat();
-    }
-
-async function init() {
-      try {
-        const res = await fetch("./briefing.json?t=" + Date.now());
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        currentData = await res.json();
-        activeLab = currentData.lab || null;
-        try {
-          const hRes = await fetch("./history.json?t=" + Date.now());
-          if (hRes.ok) labHistory = await hRes.json();
-        } catch {}
-        try {
-          const sRes = await fetch("./shipping_data.json?t=" + Date.now());
-          if (sRes.ok) shippingMeta = await sRes.json();
-        } catch {}
-                renderAll();
-      } catch (err) {
-        document.getElementById("briefing-date").textContent = "Read error: " + err.message;
-      }
-    }
-    init();
   </script>
 </body>
 </html>
